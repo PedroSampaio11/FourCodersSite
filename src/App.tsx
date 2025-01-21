@@ -11,6 +11,8 @@ export const App: React.FC = () => {
     AOS.init();
   }, []);
 
+  // TODO: Remover depois
+
   return (
     <PageContainer>
       <Navbar title="Template React" />
