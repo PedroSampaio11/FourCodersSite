@@ -3,7 +3,12 @@ import styled from "styled-components";
 export const PageContainer = styled.div`
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  background-color: ${(props) => props.theme.colors.offBlack};
-  color: ${(props) => props.theme.colors.purple500};
+  align-items: center;
+
+  color: ${({ theme }) => theme.colors.purple500};
+  padding: 0 0;
+  background: ${({ theme }) => theme.colors.background};
+  @media (max-width: 1180px) {
+    padding: 0 1rem;
+  }
 `;

@@ -1,23 +1,49 @@
-import React, { useEffect } from "react";
+import { useEffect, useState } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import { Footer } from "./Components/Footer";
-import { Main } from "./Components/Main";
-import { Navbar } from "./Components/Navbar";
 import { PageContainer } from "./Components/PageContainer";
+import { Main } from "./Components/Main";
+import { Footer } from "./Components/Footer";
+import SplashScreen from "./Components/Splash";
+import { Redirect } from "./Pages/Redirect";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Navbar } from "./Components/Navbar";
 
-export const App: React.FC = () => {
+export function App() {
+  const [loading, setLoading] = useState(true);
+
   useEffect(() => {
-    AOS.init();
+    AOS.init({
+      once: false,
+      mirror: true,
+    });
+
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 1500); 
+
+    return () => clearTimeout(timer);
   }, []);
 
-  // TODO: Remover depois
+  if (loading) {
+    return <SplashScreen />;
+  }
 
   return (
-    <PageContainer>
-      <Navbar title="Template React" />
-      <Main />
-      <Footer />
-    </PageContainer>
+    <BrowserRouter>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <PageContainer>
+              <Navbar />
+              <Main />
+              <Footer />
+            </PageContainer>
+          }
+        />
+        <Route path="/redirect" element={<Redirect />} />
+      </Routes>
+    </BrowserRouter>
   );
-};
+}

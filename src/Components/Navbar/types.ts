@@ -1,3 +1,5 @@
-export type NavbarProps = {
-  title: string;
-};
+export interface NavLogoProps {
+  src: string;
+  alt?: string;
+  mobileSrc?: string;
+}

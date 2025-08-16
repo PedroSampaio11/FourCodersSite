@@ -1,10 +1,15 @@
-import { NavbarContainer } from "./styles";
-import { NavbarProps } from "./types";
-
-export const Navbar: React.FC<NavbarProps> = ({ title }) => {
+import { NavbarContainer,  NavLogo} from "./styles";
+export const Navbar: React.FC = () => {
   return (
-    <NavbarContainer data-aos="fade-up" data-aos-duration="500">
-      {title}
+    <NavbarContainer>
+      <NavLogo src="/logo.svg" alt="Logo" />
+      {/* <LinksContainer>
+        <a href="#about">About Us</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#cases">Cases</a>
+      </LinksContainer> */}
+      {/* <NavBtn>Vamos Conectar</NavBtn> */}
     </NavbarContainer>
   );
 };

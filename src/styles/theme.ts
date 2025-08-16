@@ -3,6 +3,7 @@ export const theme = {
     black: "#000000",
     white: "#FFFFFF",
     offBlack: "#1B1B1B",
+    background: "#000020",
     gray900: "#545454",
     gray600: "#A2A5AA",
     gray500: "#DFDEE3",
@@ -12,7 +13,11 @@ export const theme = {
     bluegray: "#464A55",
     purple900: "#720237",
     purple500: "#ED145B",
+    purple500Opacity55: "rgba(237, 20, 91, 0.55)",
     purple400: "#D10F43",
-    salmon: "#F95C5C"
-  }
-}; 
+    salmon: "#FA4F4F",
+    salmonOpacity33: "rgba(249, 92, 92, 0.33)",
+    complementary: "#00E0FF",
+    blue: "#000022",
+  },
+};
