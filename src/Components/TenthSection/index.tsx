@@ -16,9 +16,7 @@ export const TenthSection = () => {
     <TenthSectionContainer>
       <Info>
         <Logo src="logo.svg" />
-        <Text>
-          {String(t("footer.text"))} 
-        </Text>
+        <Text>{String(t("footer.text"))}</Text>
       </Info>
       <Container>
         <Button

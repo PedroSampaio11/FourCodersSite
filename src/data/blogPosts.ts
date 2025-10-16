@@ -71,5 +71,4 @@ export const posts: BlogPost[] = [
       "Muitas startups quebram por um motivo simples: a falta de validação. Cerca de 42% dos fracassos estão ligados a erros de mercado — ou seja, ninguém realmente precisa do produto.",
     link: "/blog/migracao-cloud",
   },
-
 ];

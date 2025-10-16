@@ -116,6 +116,24 @@ export const FirstTitle = styled.h1`
   transition: 0.3s ease-in-out;
   padding: 1.2rem 0;
   margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  .static-text {
+    font-size: 11rem;
+    letter-spacing: -4px;
+    line-height: 1.1;
+    background-image: linear-gradient(120deg, #fa4f4f, #ed145b);
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .dynamic-text {
+    font-size: 11rem;
+    letter-spacing: -3px;
+    line-height: 1.1;
+  }
 
   .highlight {
     background: linear-gradient(120deg, #fa4f4f, #ed145b);
@@ -128,6 +146,18 @@ export const FirstTitle = styled.h1`
     line-height: 1.2;
     letter-spacing: -1px;
     padding: 0.4rem 0;
+    gap: 0.2rem;
+
+    .static-text {
+      font-size: 3rem;
+      letter-spacing: -1px;
+    }
+
+    .dynamic-text {
+      font-size: 3rem;
+      letter-spacing: -1px;
+    }
+
     .highlight {
       font-size: 3rem;
       letter-spacing: -2px;
@@ -139,6 +169,18 @@ export const FirstTitle = styled.h1`
     line-height: 1.22;
     letter-spacing: -2px;
     padding: 1rem 0 1rem 0rem;
+    gap: 0.3rem;
+
+    .static-text {
+      font-size: 4rem;
+      letter-spacing: -2px;
+    }
+
+    .dynamic-text {
+      font-size: 4rem;
+      letter-spacing: -2px;
+    }
+
     .highlight {
       font-size: 4rem;
     }
@@ -148,6 +190,18 @@ export const FirstTitle = styled.h1`
     font-size: 5rem;
     line-height: 1.1;
     padding: 1rem 0 1rem 0.5rem;
+    gap: 0.4rem;
+
+    .static-text {
+      font-size: 5rem;
+      letter-spacing: -2px;
+    }
+
+    .dynamic-text {
+      font-size: 5rem;
+      letter-spacing: -2px;
+    }
+
     .highlight {
       font-size: 5rem;
     }
@@ -157,6 +211,18 @@ export const FirstTitle = styled.h1`
     line-height: 1.1;
     padding: 1rem 0 1rem 0.5rem;
     width: 70%;
+    gap: 0.4rem;
+
+    .static-text {
+      font-size: 5rem;
+      letter-spacing: -2px;
+    }
+
+    .dynamic-text {
+      font-size: 5rem;
+      letter-spacing: -2px;
+    }
+
     .highlight {
       font-size: 5rem;
     }
