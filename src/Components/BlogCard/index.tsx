@@ -88,13 +88,13 @@ const ImageContainer = styled.div<{ imageUrl: string }>`
   }
 
   @media (max-width: 768px) {
-    height: 45%;
-    min-height: 180px;
+    height: 70%;
+    min-height: 300px;
   }
 
   @media (max-width: 480px) {
-    height: 40%;
-    min-height: 160px;
+    height: 70%;
+    min-height: 300px;
   }
 `;
 
@@ -111,11 +111,13 @@ const ContentContainer = styled.div`
   @media (max-width: 768px) {
     padding: 1.25rem;
     gap: 0.875rem;
+    flex: 0.8;
   }
 
   @media (max-width: 480px) {
     padding: 1rem;
     gap: 0.75rem;
+    flex: 0.7;
   }
 `;
 
@@ -184,12 +186,14 @@ const Description = styled.p`
     font-size: 13px;
     line-height: 1.4;
     -webkit-line-clamp: 2;
+    flex: 0.6;
   }
 
   @media (max-width: 480px) {
     font-size: 12px;
     line-height: 1.3;
     -webkit-line-clamp: 2;
+    flex: 0.5;
   }
 `;
 
