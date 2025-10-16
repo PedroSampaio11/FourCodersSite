@@ -1,14 +1,23 @@
-import { Button, TenthSectionContainer, Info, Text, Logo, Container } from "./styles";
+import {
+  Button,
+  TenthSectionContainer,
+  Info,
+  Text,
+  Logo,
+  Container,
+} from "./styles";
 import { useNavigate } from "react-router-dom";
+import { useGlobalTranslation } from "../../hooks/useGlobalTranslation";
 
 export const TenthSection = () => {
+  const { t } = useGlobalTranslation();
   const navigate = useNavigate();
   return (
     <TenthSectionContainer>
       <Info>
         <Logo src="logo.svg" />
         <Text>
-          O Futuro Digital. <strong>Codificado.</strong>
+          {String(t("footer.text"))} 
         </Text>
       </Info>
       <Container>
@@ -17,7 +26,7 @@ export const TenthSection = () => {
           data-aos-duration="700"
           onClick={() => navigate("/redirect")}
         >
-          Crie seu futuro conosco
+          {String(t("footer.button"))}
         </Button>
       </Container>
     </TenthSectionContainer>

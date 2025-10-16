@@ -16,10 +16,12 @@ import {
   CTAButton,
   Sub,
 } from "./styles";
+import { useGlobalTranslation } from "../../hooks/useGlobalTranslation";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const HorizontalScrollSection: React.FC = () => {
+  const { t } = useGlobalTranslation();
   const navigate = useNavigate();
   const containerRef = useRef<HTMLDivElement>(null);
   const horizontalRef = useRef<HTMLDivElement>(null);
@@ -86,43 +88,29 @@ const HorizontalScrollSection: React.FC = () => {
       <ScrollContent ref={horizontalRef}>
         <Panel className="mobile-panel">
           <h2>
-            <GradientText>Creative DNA.</GradientText>
+            <GradientText>{String(t("horizontal.panel1.title"))}</GradientText>
           </h2>
-          <Sub>
-            Aqui a inovação é nossa assinatura. Transformamos visões em soluções
-            digitais de excelência que redefinem o mercado e moldam o futuro.
-          </Sub>
+          <Sub>{String(t("horizontal.panel1.subtitle"))}</Sub>
         </Panel>
         <Panel2 className="mobile-panel">
           <h2>
-            <WhiteText>Strategic Partnership.</WhiteText>
+            <WhiteText>{String(t("horizontal.panel2.title"))}</WhiteText>
           </h2>
-          <Sub>
-            Seu desafio, nossa cocriação estratégica. Somos parceiros integrais,
-            desde a concepção à construção e evolução do valor duradouro para o
-            seu negócio.
-          </Sub>
+          <Sub>{String(t("horizontal.panel2.subtitle"))}</Sub>
         </Panel2>
         <Panel3 className="mobile-panel">
           <h2>
-            <PinkText>Future-Proof Solutions.</PinkText>
+            <PinkText>{String(t("horizontal.panel3.title"))}</PinkText>
           </h2>
-          <Sub>
-            Construímos o futuro, hoje. Nossas soluções são inteligentes,
-            escaláveis e resilientes, prontas para os desafios de amanhã.
-            Inovação feita para evoluir.
-          </Sub>
+          <Sub>{String(t("horizontal.panel3.subtitle"))}</Sub>
         </Panel3>
         <Panel4 className="mobile-panel">
           <h2>
-            <DarkBlueText>Impact & Results.</DarkBlueText>
+            <DarkBlueText>{String(t("horizontal.panel4.title"))}</DarkBlueText>
           </h2>
-          <Sub>
-            Foco em resultados exponenciais. Suas ideias impulsionadas em
-            crescimento e impacto real, redefinindo sua liderança no mercado.
-          </Sub>
+          <Sub>{String(t("horizontal.panel4.subtitle"))}</Sub>
           <CTAButton onClick={() => navigate("/redirect")}>
-            Let’s Talk
+            {String(t("horizontal.panel4.button"))}
           </CTAButton>
         </Panel4>
       </ScrollContent>

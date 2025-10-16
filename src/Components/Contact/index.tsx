@@ -1,58 +1,75 @@
 import styled from "styled-components";
-import toast, { Toaster } from 'react-hot-toast'; // Importe o toast e o Toaster
+import toast, { Toaster } from "react-hot-toast";
+import { useGlobalTranslation } from "../../hooks/useGlobalTranslation";
 
 export const Contact = () => {
-  const FORMSPREE_FORM_URL = "https://formspree.io/f/xrbkvzlj"; // Seu endpoint Formspree
+  const { t } = useGlobalTranslation();
+  const FORMSPREE_FORM_URL = "https://formspree.io/f/xrbkvzlj";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault(); // MUITO IMPORTANTE: Previne o redirecionamento padrão do formulário
 
     // Coleta o valor do campo de e-mail
-    const emailInput = (e.target as HTMLFormElement).elements.namedItem('email') as HTMLInputElement;
+    const emailInput = (e.target as HTMLFormElement).elements.namedItem(
+      "email"
+    ) as HTMLInputElement;
     const email = emailInput.value;
 
     try {
       const response = await fetch(FORMSPREE_FORM_URL, {
-        method: 'POST',
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json', // Importante para o Formspree com AJAX
-          'Accept': 'application/json' // Indica que esperamos uma resposta JSON
+          "Content-Type": "application/json", // Importante para o Formspree com AJAX
+          Accept: "application/json", // Indica que esperamos uma resposta JSON
         },
         body: JSON.stringify({ email: email }), // Envia o e-mail como JSON
       });
 
       if (response.ok) {
-        toast.success("E-mail enviado com sucesso! Em breve entraremos em contato."); // Toast de sucesso
-        emailInput.value = ''; // Limpa o campo de e-mail
+        toast.success(
+          "E-mail enviado com sucesso! Em breve entraremos em contato."
+        ); // Toast de sucesso
+        emailInput.value = ""; // Limpa o campo de e-mail
       } else {
         // Tenta ler a resposta de erro do Formspree, se disponível
         const data = await response.json();
-        const errorMessage = data.errors ? data.errors.map((err: any) => err.message).join(", ") : "Erro desconhecido.";
-        toast.error(`Ocorreu um erro ao enviar o e-mail: ${errorMessage}. Por favor, tente novamente.`); // Toast de erro
+        const errorMessage = data.errors
+          ? data.errors.map((err: any) => err.message).join(", ")
+          : "Erro desconhecido.";
+        toast.error(
+          `Ocorreu um erro ao enviar o e-mail: ${errorMessage}. Por favor, tente novamente.`
+        ); // Toast de erro
         console.error("Erro no envio do Formspree:", data);
       }
     } catch (error) {
-      toast.error("Houve um problema de conexão. Por favor, verifique sua internet e tente novamente."); // Toast para erros de rede
+      toast.error(
+        "Houve um problema de conexão. Por favor, verifique sua internet e tente novamente."
+      ); // Toast para erros de rede
       console.error("Erro na requisição:", error);
     }
   };
 
   return (
-    <Container>
-      <Title>Nos envie seu e-mail para que possamos entrar em contato</Title>
+    <Container id="contact">
+      <Title>{String(t("contact.title"))}</Title>
       {/* O onSubmit agora chama nossa função handleSubmit */}
       <Form onSubmit={handleSubmit}>
         <Row>
           {/* O atributo 'name="email"' ainda é crucial para o Formspree */}
-          <EmailInput type="email" name="email" placeholder="Digite seu e-mail" required />
-          <SubmitButton type="submit">Enviar</SubmitButton>
+          <EmailInput
+            type="email"
+            name="email"
+            placeholder={String(t("contact.placeholder"))}
+            required
+          />
+          <SubmitButton type="submit">
+            {String(t("contact.button"))}
+          </SubmitButton>
         </Row>
-        <ConsentText>
-          Ao enviar, você concorda com nossa política de privacidade e dá
-          consentimento para receber atualizações da nossa empresa.
-        </ConsentText>
+        <ConsentText>{String(t("contact.consent"))}</ConsentText>
       </Form>
-      <Toaster /> {/* Adicione o Toaster em algum lugar do seu componente root ou onde o toast deve aparecer */}
+      <Toaster />{" "}
+      {/* Adicione o Toaster em algum lugar do seu componente root ou onde o toast deve aparecer */}
     </Container>
   );
 };
@@ -66,11 +83,7 @@ const Container = styled.section`
   text-align: center;
   margin-bottom: 4rem;
   background-color: #0d0d2b;
-  background: linear-gradient(
-    to bottom,
-    #0d0d2b,
-    transparent
-  );
+  background: linear-gradient(to bottom, #0d0d2b, transparent);
   color: #fff9f6;
   position: relative;
   overflow: hidden;

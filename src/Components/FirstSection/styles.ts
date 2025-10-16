@@ -69,19 +69,18 @@ export const FirstWrapper = styled.div`
 
 export const FirstContainer = styled.section`
   width: 100%;
-  margin: 0 auto;
-  padding: 0 2rem;
+  padding: 8rem 2rem 0 2rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  margin-top: 2rem;
+  margin-top: 0;
 
   @media (max-width: 900px) {
-    padding: 4rem 0.2rem;
+    padding: 10rem 0.2rem 4rem 0.2rem;
     margin-top: 0;
   }
   @media (min-width: 901px) and (max-width: 1200px) {
-    padding: 4rem 2rem;
+    padding: 6rem 2rem 4rem 2rem;
     margin-top: 0;
   }
 `;
@@ -103,32 +102,32 @@ export const FirstInfo = styled.div`
 `;
 
 export const FirstTitle = styled.h1`
-  font-size: 10rem;
+  font-size: 11rem;
   letter-spacing: -4px;
   margin: 0;
   text-align: center;
   font-weight: bold;
-  width: 90%;
-  line-height: 1.1;
+  width: 77%;
+  line-height: 1.22;
   background-image: linear-gradient(120deg, #fa4f4f, #ed145b);
   -webkit-background-clip: text;
   color: transparent;
   filter: brightness(1);
   transition: 0.3s ease-in-out;
-  padding: 1rem 0;
+  padding: 1.2rem 0;
   margin-bottom: 2rem;
 
   .highlight {
     background: linear-gradient(120deg, #fa4f4f, #ed145b);
     color: ${(props) => props.theme.colors.gray100};
-    font-size: 10rem;
-    letter-spacing: -4px;
+    font-size: 11rem;
+    letter-spacing: -3px;
   }
   @media (min-width: 319px) and (max-width: 398px) {
     font-size: 3rem;
-    line-height: 1;
+    line-height: 1.2;
     letter-spacing: -1px;
-    padding: .4rem 0;
+    padding: 0.4rem 0;
     .highlight {
       font-size: 3rem;
       letter-spacing: -2px;
@@ -137,7 +136,7 @@ export const FirstTitle = styled.h1`
   }
   @media (min-width: 399px) and (max-width: 499px) {
     font-size: 4rem;
-    line-height: 1.1;
+    line-height: 1.22;
     letter-spacing: -2px;
     padding: 1rem 0 1rem 0rem;
     .highlight {
@@ -147,7 +146,7 @@ export const FirstTitle = styled.h1`
 
   @media (min-width: 500px) and (max-width: 900px) {
     font-size: 5rem;
-    line-height: 1;
+    line-height: 1.1;
     padding: 1rem 0 1rem 0.5rem;
     .highlight {
       font-size: 5rem;
@@ -155,7 +154,7 @@ export const FirstTitle = styled.h1`
   }
   @media (min-width: 901px) and (max-width: 1200px) {
     font-size: 5rem;
-    line-height: 1;
+    line-height: 1.1;
     padding: 1rem 0 1rem 0.5rem;
     width: 70%;
     .highlight {
@@ -169,12 +168,12 @@ export const FirstSub = styled.p`
   font-weight: 300;
   color: ${(props) => props.theme.colors.gray100};
   width: 66%;
-  letter-spacing: -.4px;
+  letter-spacing: -0.4px;
   margin: 0;
   line-height: 1.1;
   text-align: center;
-  strong{
-    color:#ED145B;
+  strong {
+    color: #ed145b;
     font-weight: bold;
   }
   @media (min-width: 319px) and (max-width: 398px) {
@@ -195,7 +194,7 @@ export const FirstSub = styled.p`
 `;
 
 export const FirstButtonContainer = styled.div`
-  margin-top: 4rem;
+  margin-top: 2rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -220,14 +219,13 @@ export const EmpresasContainer = styled.div`
   @media (min-width: 901px) and (max-width: 1200px) {
     margin-bottom: 0;
   }
-
 `;
 
 export const CarrouselText = styled.p`
   font-size: 1.5rem;
   font-weight: 400;
   max-width: 35%;
-  color: #BBBAC3;
+  color: #bbbac3;
   padding: 0;
   margin: 0;
 
@@ -239,11 +237,9 @@ export const CarrouselText = styled.p`
   @media (min-width: 901px) and (max-width: 1200px) {
     max-width: 50%;
     font-size: 1.44rem;
-    padding: 0 ;
+    padding: 0;
   }
 `;
-
-
 
 export const CarrouselContainer = styled.div`
   display: flex;

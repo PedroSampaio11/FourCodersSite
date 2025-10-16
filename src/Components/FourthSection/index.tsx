@@ -12,8 +12,10 @@ import {
 } from "./styles";
 import { StageTemplate } from "./stage";
 import { Buttons } from "../Button/buttons";
+import { useGlobalTranslation } from "../../hooks/useGlobalTranslation";
 
 export const FourthSection = () => {
+  const { t } = useGlobalTranslation();
   const [activeStage, setActiveStage] = useState(0);
   const stagesRef = useRef<HTMLDivElement[]>([]);
 
@@ -56,13 +58,13 @@ export const FourthSection = () => {
     },
     {
       title: "Stage 6",
-      sub: "Strategic Launch", 
+      sub: "Strategic Launch",
       paragraph:
         "É o ápice da jornada: sua solução é disponibilizada ao mundo. Realizamos um deploy estratégico e seguro, com acompanhamento intensivo para garantir uma transição perfeita e o impacto inicial que sua inovação merece no mercado.",
     },
     {
       title: "Stage 7",
-      sub: "Evolution & Sustained Impact", 
+      sub: "Evolution & Sustained Impact",
       paragraph:
         "Nossa parceria prospera além do lançamento. Oferecemos suporte proativo, otimização contínua e direcionamento estratégico para futuras expansões. Garantimos que sua plataforma se mantenha atualizada, segura e impulsionada para o crescimento e relevância a longo prazo.",
     },
@@ -98,14 +100,8 @@ export const FourthSection = () => {
   return (
     <FourthContainer id="process">
       <FourthTitleContainer>
-        <FourthTitle>Our Process: Clarity in Every Step.</FourthTitle>
-        <FourthSub>
-          Transformamos sua visão em realidade através de uma jornada ágil e
-          colaborativa. Nossa metodologia criativa orquestra cada fase, desde a
-          concepção e o design estratégico até a construção técnica e a
-          implementação eficiente, garantindo que sua solução digital seja
-          entregue com excelência e preparada para o futuro.
-        </FourthSub>
+        <FourthTitle>{String(t("process.title"))}</FourthTitle>
+        <FourthSub>{String(t("process.subtitle"))}</FourthSub>
       </FourthTitleContainer>
 
       <ProgressContainer>
@@ -136,7 +132,7 @@ export const FourthSection = () => {
           ))}
         </StageContainer>
       </ProgressContainer>
-      <Buttons txt="Alcance o próximo nível" />
+      <Buttons txt={String(t("process.button"))} />
     </FourthContainer>
   );
 };

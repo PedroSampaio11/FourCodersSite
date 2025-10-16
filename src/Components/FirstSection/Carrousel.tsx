@@ -34,7 +34,7 @@ export const Carrousel: React.FC = () => {
   
 
   return (
-    <CarrouselContainer data-aos="fade-left" data-aos-duration="1000">
+    <CarrouselContainer >
       <CarrouselCardContainer ref={sliderRef} className="keen-slider">
         {EMPRESAS.map((empresa, index) => {
           return (

@@ -12,21 +12,46 @@ import {
   FirstWrapper,
 } from "./styles";
 import { Buttons } from "../Button/buttons";
+import { useGlobalTranslation } from "../../hooks/useGlobalTranslation";
+
 export const FirtsSection = () => {
+  const { t } = useGlobalTranslation();
+
+  const typewriterWords = {
+    pt: [
+      "Com Descoberta.",
+      "Com Estratégia.",
+      "Com Validação.",
+      "Com Resultado.",
+    ],
+    en: [
+      "With Discovery.",
+      "With Strategy.",
+      "With Validation.",
+      "With Results.",
+    ],
+    es: [
+      "Con Descubrimiento.",
+      "Con Estrategia.",
+      "Con Validación.",
+      "Con Resultados.",
+    ],
+  };
+
+  const currentWords =
+    typewriterWords[
+      String(t("common.language")).toLowerCase() as keyof typeof typewriterWords
+    ] || typewriterWords.pt;
+
   return (
     <FirstWrapper>
       <FirstContainer>
         <FirstInfo>
           <FirstTitle data-aos="fade-right" data-aos-duration="700">
-            Da Visão à Inovação Digital {""}
+            {String(t("hero.title1"))} {""}
             <span className="highlight">
               <Typewriter
-                words={[
-                  "Com Descoberta.",
-                  "Com Estratégia.",
-                  "Com Validação.",
-                  "Com Resultado.",
-                ]}
+                words={currentWords}
                 loop={0}
                 cursor
                 cursorStyle="|"
@@ -38,21 +63,16 @@ export const FirtsSection = () => {
           </FirstTitle>
 
           <FirstSub data-aos="fade-up-right" data-aos-duration="800">
-            Gerando o futuro das suas ideias em soluções digitais que inspiram,
-            inovam e lideram o mercado, do Discovery Estratégico à Evolução
-            Contínua.
+            {String(t("hero.subtitle"))}
           </FirstSub>
 
           <FirstButtonContainer>
-            <Buttons txt="Inove conosco" />
+            <Buttons txt={String(t("hero.button"))} />
           </FirstButtonContainer>
         </FirstInfo>
 
         <EmpresasContainer>
-          <CarrouselText data-aos="fade-right" data-aos-duration="400">
-            Nossas soluções são moldadas por estratégia e tecnologias de escala
-            global, entregando inovação de impacto e criatividade.
-          </CarrouselText>
+          <CarrouselText>{String(t("hero.carrousel"))}</CarrouselText>
           <Carrousel />
         </EmpresasContainer>
       </FirstContainer>

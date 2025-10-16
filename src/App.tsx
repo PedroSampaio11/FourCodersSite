@@ -7,7 +7,7 @@ import { Footer } from "./Components/Footer";
 import SplashScreen from "./Components/Splash";
 import { Redirect } from "./Pages/Redirect";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { Navbar } from "./Components/Navbar";
+import { NewNavbar } from "./Components/NewNavbar";
 
 export function App() {
   const [loading, setLoading] = useState(true);
@@ -20,7 +20,7 @@ export function App() {
 
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 1500); 
+    }, 1500);
 
     return () => clearTimeout(timer);
   }, []);
@@ -36,7 +36,7 @@ export function App() {
           path="/"
           element={
             <PageContainer>
-              <Navbar />
+              <NewNavbar />
               <Main />
               <Footer />
             </PageContainer>
