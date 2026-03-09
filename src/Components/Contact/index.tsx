@@ -4,7 +4,7 @@ import { useGlobalTranslation } from "../../hooks/useGlobalTranslation";
 
 export const Contact = () => {
   const { t } = useGlobalTranslation();
-  const FORMSPREE_FORM_URL = "https://formspree.io/f/xrbkvzlj";
+  const FORMSPREE_FORM_URL = "https://formspree.io/f/mgonojkd";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault(); // MUITO IMPORTANTE: Previne o redirecionamento padrão do formulário

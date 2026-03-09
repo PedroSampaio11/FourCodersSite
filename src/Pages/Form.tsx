@@ -3,13 +3,13 @@ import styled, { keyframes } from "styled-components"; // Adicionamos o keyframe
 import toast, { Toaster } from "react-hot-toast";
 
 export const Form = () => {
-  const FORMSPREE_FORM_URL = "https://formspree.io/f/xrbkvzlj";
+  const FORMSPREE_FORM_URL = "https://formspree.io/f/mgonojkd";
 
   const [formState, setFormState] = useState({
     name: "",
     phone: "",
     email: "",
-    projectType: "aplicaçao web",
+    projectType: "aplicação web",
     urgency: "o quanto antes",
     budget: "R$3.000 - R$10.000",
     projectFor: "Próprio",
@@ -91,6 +91,8 @@ export const Form = () => {
             <Input
               id="phone"
               name="phone"
+              type="tel"
+              maxLength={11}
               value={formState.phone}
               onChange={handleChange}
               required
@@ -189,7 +191,7 @@ const Main = styled.main`
 
 const GlassSection = styled.section`
   width: 100%;
-  max-width: 720px;
+  max-width: 770px;
   background: rgba(255, 255, 255, 0.02);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -227,7 +229,8 @@ const GlassSection = styled.section`
   }
 
   @media (max-width: 650px) {
-    padding: 2.5rem 1.5rem;
+    padding: 4rem 2rem;
+    max-width: 100%;
   }
 `;
 
