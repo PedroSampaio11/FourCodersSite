@@ -6,6 +6,7 @@ import { Main } from "./Components/Main";
 import { Footer } from "./Components/Footer";
 import SplashScreen from "./Components/Splash";
 import { Redirect } from "./Pages/Redirect";
+import { Form } from "./Pages/Form";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { NewNavbar } from "./Components/NewNavbar";
 
@@ -43,6 +44,14 @@ export function App() {
           }
         />
         <Route path="/redirect" element={<Redirect />} />
+        <Route
+          path="/form"
+          element={
+            <PageContainer>
+              <Form />
+            </PageContainer>
+          }
+        />
       </Routes>
     </BrowserRouter>
   );
