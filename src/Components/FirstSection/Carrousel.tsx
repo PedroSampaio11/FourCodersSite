@@ -1,12 +1,12 @@
 import {
   CarrouselCardContainer,
   CarrouselCardImage,
-  CarrouselContainer
+  CarrouselContainer,
 } from "./styles";
 import "keen-slider/keen-slider.min.css";
 import { useKeenSlider } from "keen-slider/react";
 import { EMPRESAS } from "../../constants/empresas";
-import { useWindowDimensions } from "../../../utils/useWindowDimensions";
+import { useWindowDimensions } from "../../utils/useWindowDimensions";
 
 const animation = { duration: 18000, easing: (t: number) => t };
 
@@ -16,7 +16,7 @@ export const Carrousel: React.FC = () => {
   const [sliderRef] = useKeenSlider({
     slides: {
       perView: width > 932 ? 11 : 5,
-      spacing: 11
+      spacing: 11,
     },
     loop: true,
     renderMode: "performance",
@@ -29,12 +29,11 @@ export const Carrousel: React.FC = () => {
     },
     animationEnded(s) {
       s.moveToIdx(s.track.details.abs + numberOfCards - 1, true, animation);
-    }
+    },
   });
-  
 
   return (
-    <CarrouselContainer >
+    <CarrouselContainer>
       <CarrouselCardContainer ref={sliderRef} className="keen-slider">
         {EMPRESAS.map((empresa, index) => {
           return (

@@ -3,13 +3,12 @@ import {
   FooterInformation,
   FooterSocialMediaIcon,
   FooterSocialMediaLink,
-  FooterSocialMediasContainer,
-  LastImage,
+  FooterSocialMediasContainer
 } from "./styles";
 
 export const Footer: React.FC = () => {
   return (
-    <FooterContainer id="footer" data-aos="fade-up" data-aos-duration="500">
+    <FooterContainer id="footer" >
       <FooterInformation>
         © {new Date().getFullYear().toString()} Made with ❤️ by FourCoders Studios
       </FooterInformation>
@@ -24,7 +23,6 @@ export const Footer: React.FC = () => {
           <FooterSocialMediaIcon src="/icons/whatsapp.svg" alt="Whatsapp" />
         </FooterSocialMediaLink>
       </FooterSocialMediasContainer>
-      <LastImage src="images/lightImage.png" />
     </FooterContainer>
   );
 };

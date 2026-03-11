@@ -12,7 +12,7 @@ import {
   TitleContainer,
   Button,
 } from "./styles";
-import { useWindowDimensions } from "../../../utils/useWindowDimensions";
+import { useWindowDimensions } from "../../utils/useWindowDimensions";
 import { useGlobalTranslation } from "../../hooks/useGlobalTranslation";
 const animation = { duration: 25000, easing: (t: number) => t };
 

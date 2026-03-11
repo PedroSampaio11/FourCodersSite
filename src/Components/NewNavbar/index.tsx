@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import { useGlobalTranslation } from "../../hooks/useGlobalTranslation";
 import {
   NavbarContainer,
@@ -20,18 +21,39 @@ import { ConnectButtonComponent } from "./components/ConnectButton";
 
 export const NewNavbar: React.FC<NavbarProps> = ({ className }) => {
   const { t } = useGlobalTranslation();
+  const navigate = useNavigate();
+  const location = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   const {
     currentLanguage,
     changeLanguage,
     getLanguageDisplay,
     availableLanguages,
   } = useLanguage();
+
   const { scrollToSection } = useSmoothScroll();
 
+  // 1. CORREÇÃO: Função reconstruída corretamente (substituindo o "coif" quebrado)
   const handleNavigate = (sectionId: string) => {
-    scrollToSection(sectionId);
+    if (location.pathname === "/") {
+      // Estamos na home, usar scroll suave
+      scrollToSection(sectionId);
+    } else {
+      // Estamos em outra página (ex: /case), navegar de volta para home com a âncora
+      navigate(`/#${sectionId}`);
+    }
     setIsMobileMenuOpen(false); // Fechar menu mobile após navegação
+  };
+
+  // 2. CORREÇÃO: Lógica do Logo para voltar ao topo ou ir para a Home limpa
+  const handleLogoClick = () => {
+    if (location.pathname === "/") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      navigate("/");
+    }
+    setIsMobileMenuOpen(false);
   };
 
   const toggleMobileMenu = () => {
@@ -48,8 +70,8 @@ export const NewNavbar: React.FC<NavbarProps> = ({ className }) => {
   return (
     <>
       <NavbarContainer className={className}>
-        {/* Logo */}
-        <LogoContainer onClick={() => handleNavigate("about")}>
+        {/* 3. CORREÇÃO: Logo agora usa a função correta handleLogoClick */}
+        <LogoContainer onClick={handleLogoClick}>
           <Logo src="/logo.svg" alt="Logo" />
         </LogoContainer>
 

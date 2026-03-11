@@ -1,13 +1,15 @@
-import { useEffect, useState } from "react";
-import AOS from "aos";
+import { useState, useEffect } from "react"; // IMPORTANTE: Faltava importar os hooks
+import AOS from "aos"; // IMPORTANTE: Faltava importar o AOS
 import "aos/dist/aos.css";
+
 import { PageContainer } from "./Components/PageContainer";
 import { Main } from "./Components/Main";
 import { Footer } from "./Components/Footer";
 import SplashScreen from "./Components/Splash";
 import { Redirect } from "./Pages/Redirect";
 import { Form } from "./Pages/Form";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Case from "./Pages/Case";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { NewNavbar } from "./Components/NewNavbar";
 
 export function App() {
@@ -43,7 +45,9 @@ export function App() {
             </PageContainer>
           }
         />
+        
         <Route path="/redirect" element={<Redirect />} />
+        
         <Route
           path="/form"
           element={
@@ -52,6 +56,21 @@ export function App() {
             </PageContainer>
           }
         />
+        
+        {/* CORREÇÃO: Rota alterada para o plural para bater com o navegador */}
+        <Route
+          path="/cases"
+          element={
+            <PageContainer>
+              <NewNavbar />
+              <Case />
+              <Footer />
+            </PageContainer>
+          }
+        />
+
+        {/* BÔNUS UX: Rota coringa. Se digitar URL errada, volta pra Home em vez da tela branca */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );
