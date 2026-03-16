@@ -12,7 +12,7 @@ export const OrbitContainer = styled.div`
 
   /* reduzimos ainda mais nos tamanhos menores para caber na janela sem scroll */
   @media (max-width: 768px) { height: 450px; }
-  @media (max-width: 480px) { height: 300px; border:1px solid; }
+  @media (max-width: 480px) { height: 300px;  }
 `;
 
 export const OrbitBackground = styled.div`
@@ -33,17 +33,13 @@ export const OrbitRing = styled.div`
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 1;
-
-  @media (max-width: 768px) {
-    --orbit-size: calc(var(--orbit-size) * 0.8) !important;
-  }
-  @media (max-width: 480px) {
-    --orbit-size: calc(var(--orbit-size) * 0.6) !important;
-  }
+  
+  /* REMOVIDAS AS MEDIA QUERIES DAQUI */
 `;
 
 export const OrbitSatellite = styled.div`
   position: absolute;
+  /* Largura padrão, podemos deixar fixa pois a órbita diminui e eles ficam proporcionais, ou usar media query só pra width/height */
   width: 45px;
   height: 45px;
   top: 50%;
@@ -52,21 +48,13 @@ export const OrbitSatellite = styled.div`
     calc(-50% + var(--orbit-x, 0px)),
     calc(-50% + var(--orbit-y, 0px))
   );
-  
-  /* Ajuste responsivo da posição do satélite */
+
+  /* Mantemos apenas a redução do tamanho do ÍCONE nas media queries, não do transform! */
   @media (max-width: 768px) {
-    transform: translate(
-      calc(-50% + (var(--orbit-x) * 0.8)),
-      calc(-50% + (var(--orbit-y) * 0.8))
-    );
     width: 38px;
     height: 38px;
   }
   @media (max-width: 480px) {
-    transform: translate(
-      calc(-50% + (var(--orbit-x) * 0.6)),
-      calc(-50% + (var(--orbit-y) * 0.6))
-    );
     width: 32px;
     height: 32px;
   }

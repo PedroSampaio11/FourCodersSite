@@ -146,25 +146,16 @@ const CaseContainer = styled.div`
 
 const HeroSection = styled.section`
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   padding: 8rem 2rem 4rem;
   max-width: 1200px;
   margin: 0 auto;
 
-  /* reduzir espaçamento em telas pequenas, garantindo que o componente caiba
-     na janela inicial quando o scroll vertical estiver bloqueado */
   @media (max-width: 768px) {
-    padding: 4rem 1rem 2rem;
-  }
-  @media (max-width: 480px) {
-    padding: 3rem 1rem 1rem;
-  }
-
-  @media (min-width: 768px) {
-    flex-direction: row;
     padding: 12rem 4rem 6rem;
     gap: 4rem;
+    flex-direction: column;
   }
 `;
 
@@ -189,8 +180,8 @@ const HeroTitle = styled.h1`
     color: ${({ theme }) => theme?.colors?.purple500 || "#a855f7"};
   }
 
-  @media (min-width: 768px) {
-    font-size: 5rem;
+  @media (max-width: 768px) {
+    font-size: 3.2rem;
   }
 `;
 
@@ -206,12 +197,13 @@ const HeroSubtitle = styled.p`
 `;
 
 const HeroImage = styled.div`
-  flex: 1;
+flex: 1;
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 300px; /* evita colapso quando o conteúdo for pequeno */
-
+  min-height: 300px; 
+  width: 100%; /* 🔥 ADICIONE ISTO: Força o container a não colapsar */
+  max-width: 100vw; /* Garante que não vaze da tela */
   .placeholder-image {
     width: 100%;
     max-width: 400px;
