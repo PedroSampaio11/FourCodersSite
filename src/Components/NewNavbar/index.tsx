@@ -36,7 +36,10 @@ export const NewNavbar: React.FC<NavbarProps> = ({ className }) => {
 
   // 1. CORREÇÃO: Função reconstruída corretamente (substituindo o "coif" quebrado)
   const handleNavigate = (sectionId: string) => {
-    if (location.pathname === "/") {
+    if (sectionId === "cases") {
+      // Para cases, navegar para a página /cases
+      navigate("/cases");
+    } else if (location.pathname === "/") {
       // Estamos na home, usar scroll suave
       scrollToSection(sectionId);
     } else {
