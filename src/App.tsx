@@ -9,6 +9,7 @@ import SplashScreen from "./Components/Splash";
 import { Redirect } from "./Pages/Redirect";
 import { Form } from "./Pages/Form";
 import Case from "./Pages/Case";
+import BlogPost from "./Pages/BlogPost";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { NewNavbar } from "./Components/NewNavbar";
 
@@ -45,9 +46,9 @@ export function App() {
             </PageContainer>
           }
         />
-        
+
         <Route path="/redirect" element={<Redirect />} />
-        
+
         <Route
           path="/form"
           element={
@@ -56,7 +57,9 @@ export function App() {
             </PageContainer>
           }
         />
-        
+
+        <Route path="/case" element={<Navigate to="/cases" replace />} />
+
         {/* CORREÇÃO: Rota alterada para o plural para bater com o navegador */}
         <Route
           path="/cases"
@@ -68,6 +71,8 @@ export function App() {
             </PageContainer>
           }
         />
+
+        <Route path="/blog/:slug" element={<BlogPost />} />
 
         {/* BÔNUS UX: Rota coringa. Se digitar URL errada, volta pra Home em vez da tela branca */}
         <Route path="*" element={<Navigate to="/" replace />} />

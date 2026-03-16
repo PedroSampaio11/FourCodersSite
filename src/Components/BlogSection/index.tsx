@@ -84,13 +84,13 @@ const HeaderContainer = styled.div`
 const Title = styled.h2`
   font-size: 3rem;
   font-weight: 800;
-  color: #ffffff;
+  color: #fff9f6;
   margin: 0;
   line-height: 1.1;
   max-width: 600px;
   background: linear-gradient(
     135deg,
-    #ffffff 0%,
+    #fff9f6 0%,
     rgba(255, 255, 255, 0.8) 100%
   );
   -webkit-background-clip: text;
@@ -123,7 +123,7 @@ const NavButton = styled.button`
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #ffffff;
+  color: #fff9f6;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -187,10 +187,12 @@ const NavButton = styled.button`
 
 const SwiperContainer = styled.div`
   margin-bottom: 4rem;
+  height: 550px;
 
   .swiper {
     padding: 1rem 0;
     overflow: visible;
+    height: 100%;
   }
 
   .swiper-slide {
@@ -209,6 +211,8 @@ const SwiperContainer = styled.div`
   }
 
   @media (max-width: 768px) {
+    height: 530px;
+
     .swiper-slide {
       width: 100% !important;
       height: 100%;
@@ -332,7 +336,9 @@ export const BlogSection: React.FC = () => {
                 <BlogCard
                   imagePlaceholder={post.imagePlaceholder}
                   tags={post.tags}
-                  description={post.description}
+                  title={post.title || ""}
+                  description={post.description || ""}
+                  link={post.link || "#"}
                 />
               </SwiperSlide>
             ))}

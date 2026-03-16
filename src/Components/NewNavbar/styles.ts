@@ -11,7 +11,7 @@ export const NavbarContainer = styled.nav`
   width: 70%;
   max-width: 1200px;
   border-radius: 50px;
-  background: rgba(26, 26, 46, 0.44);
+  background: rgba(26, 26, 46, 0.33);
   backdrop-filter: blur(15px);
   border: 1px solid rgba(255, 255, 255, 0.11);
   display: flex;
@@ -65,13 +65,15 @@ export const NavLink = styled.button`
   border: none;
   color: ${({ theme }) => theme.colors.gray100};
   font-size: 1.7rem;
-  font-weight: 400;
+  font-weight: 400 !important;
   font-family: "Manrope", sans-serif;
   cursor: pointer;
-  transition: color 0.3s ease;
+  transition: all 0.3s ease-in-out;
 
   &:hover {
     color: ${({ theme }) => theme.colors.purple500};
+    font-weight: 500 !important;
+ 
   }
 `;
 // Container dos botões da direita
@@ -93,11 +95,11 @@ export const ConnectButton = styled.button`
   font-family: "Manrope", sans-serif;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(237, 20, 91, 0.3);
+  box-shadow: 0 4px 15px rgba(237, 20, 91, 0.11);
 
   &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(237, 20, 91, 0.4);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(237, 20, 91, 0.1);
   }
 
   @media (max-width: 1024px) {

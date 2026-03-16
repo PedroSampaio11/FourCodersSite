@@ -3,7 +3,9 @@ import styled from "styled-components";
 interface BlogCardProps {
   imagePlaceholder: string;
   tags: string[];
+  title: string;
   description: string;
+  link: string;
 }
 
 const CardContainer = styled.div`
@@ -14,12 +16,23 @@ const CardContainer = styled.div`
   backdrop-filter: blur(20px);
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
-  height: 100%;
+  height: 550px;
   width: 100%;
+  max-width: 400px;
   display: flex;
   flex-direction: column;
   position: relative;
   flex-shrink: 0;
+  margin: 0 auto;
+
+  @media (max-width: 768px) {
+    height: 530px;
+    max-width: 100%;
+  }
+
+  @media (max-width: 480px) {
+    height: 500px;
+  }
 
   &::before {
     content: "";
@@ -55,8 +68,7 @@ const CardContainer = styled.div`
 
 const ImageContainer = styled.div<{ imageUrl: string }>`
   width: 100%;
-  height: 50%;
-  min-height: 303px;
+  height: 300px;
   background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
   background-image: url(${(props) => props.imageUrl});
   background-size: cover;
@@ -88,13 +100,11 @@ const ImageContainer = styled.div<{ imageUrl: string }>`
   }
 
   @media (max-width: 768px) {
-    height: 70%;
-    min-height: 300px;
+    height: 280px;
   }
 
   @media (max-width: 480px) {
-    height: 70%;
-    min-height: 300px;
+    height: 250px;
   }
 `;
 
@@ -167,6 +177,28 @@ const Tag = styled.span`
   @media (max-width: 480px) {
     padding: 0.25rem 0.5rem;
     font-size: 11px;
+  }
+`;
+
+const Title = styled.h3`
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+
+  @media (max-width: 768px) {
+    font-size: 16px;
+    line-height: 1.2;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 14px;
+    line-height: 1.2;
   }
 `;
 
@@ -243,10 +275,12 @@ const ReadMore = styled.div`
 export const BlogCard: React.FC<BlogCardProps> = ({
   imagePlaceholder,
   tags,
+  title,
   description,
+  link,
 }) => {
   const handleClick = () => {
-    window.open("https://www.instagram.com/fourcoders_/", "_blank");
+    window.open(link, "_blank");
   };
 
   return (
@@ -259,6 +293,8 @@ export const BlogCard: React.FC<BlogCardProps> = ({
             <Tag key={index}>{tag}</Tag>
           ))}
         </TagsContainer>
+
+        <Title>{title}</Title>
 
         <Description>{description}</Description>
 

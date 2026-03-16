@@ -69,7 +69,7 @@ export const FirstWrapper = styled.div`
 
 export const FirstContainer = styled.section`
   width: 100%;
-  padding: 8rem 2rem 0 2rem;
+  padding: 12rem 2rem 0 2rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
