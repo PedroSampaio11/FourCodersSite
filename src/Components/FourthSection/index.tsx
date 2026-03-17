@@ -12,10 +12,8 @@ import {
 } from "./styles";
 import { StageTemplate } from "./stage";
 import { Buttons } from "../Button/buttons";
-import { useGlobalTranslation } from "../../hooks/useGlobalTranslation";
 
 export const FourthSection = () => {
-  const { t } = useGlobalTranslation();
   const [activeStage, setActiveStage] = useState(0);
   const stagesRef = useRef<HTMLDivElement[]>([]);
 
@@ -75,14 +73,14 @@ export const FourthSection = () => {
       const visibleStages = entries
         .filter((entry) => entry.isIntersecting)
         .map((entry) =>
-          stagesRef.current.indexOf(entry.target as HTMLDivElement)
+          stagesRef.current.indexOf(entry.target as HTMLDivElement),
         );
 
       if (visibleStages.length > 0) {
         setActiveStage(Math.max(...visibleStages) + 1);
       }
     },
-    []
+    [],
   );
 
   useEffect(() => {
@@ -100,8 +98,12 @@ export const FourthSection = () => {
   return (
     <FourthContainer id="process">
       <FourthTitleContainer>
-        <FourthTitle>{String(t("process.title"))}</FourthTitle>
-        <FourthSub>{String(t("process.subtitle"))}</FourthSub>
+        <FourthTitle>Our Process: Clarity in Every Step.</FourthTitle>
+        <FourthSub>
+          Transformamos sua visão em realidade através de uma jornada ágil e
+          colaborativa. Nossa metodologia criativa orquestra cada fase, desde a
+          concepção estratégica até a materialização impecável.
+        </FourthSub>
       </FourthTitleContainer>
 
       <ProgressContainer>
@@ -132,7 +134,7 @@ export const FourthSection = () => {
           ))}
         </StageContainer>
       </ProgressContainer>
-      <Buttons txt={String(t("process.button"))} />
+      <Buttons txt="Alcance o próximo nível" />
     </FourthContainer>
   );
 };

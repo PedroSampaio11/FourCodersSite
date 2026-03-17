@@ -13,7 +13,6 @@ import {
   Button,
 } from "./styles";
 import { useWindowDimensions } from "../../utils/useWindowDimensions";
-import { useGlobalTranslation } from "../../hooks/useGlobalTranslation";
 const animation = { duration: 25000, easing: (t: number) => t };
 
 type FixCardsAnimationType = {
@@ -37,7 +36,6 @@ const fixCardsAnimation: Record<number, FixCardsAnimationType> = {
 };
 
 export const EighthSection = () => {
-  const { t } = useGlobalTranslation();
   const { width } = useWindowDimensions();
   const navigate = useNavigate();
   const numberOfCards = FEEDBACKS.length;
@@ -66,10 +64,13 @@ export const EighthSection = () => {
       <TitleContainer>
         <TitleBox>
           <Title data-aos="fade-right" data-aos-duration="600">
-            {String(t("cases.title"))}
+            Our Clients: Success Stories.
           </Title>
           <SubTitle data-aos="fade-right" data-aos-duration="700">
-            {String(t("cases.subtitle"))}
+            Na FourCoders, cada parceria é uma história de sucesso. Veja o que
+            clientes reais dizem sobre as soluções digitais inovadoras que
+            criamos para impulsionar seus negócios, gerando impacto e
+            performance que se destacam no mercado.
           </SubTitle>
         </TitleBox>
       </TitleContainer>
@@ -107,7 +108,7 @@ export const EighthSection = () => {
         )}
       </FeedbacksCarrouselContainer>
       <Button onClick={() => navigate("/redirect")}>
-        {String(t("cases.button"))}
+        Construa seu sucesso.
       </Button>
     </EighthSectionContainer>
   );

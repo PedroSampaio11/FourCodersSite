@@ -6,7 +6,6 @@ import type { Swiper as SwiperType } from "swiper";
 
 import { BlogCard } from "../BlogCard";
 import { posts } from "../../data/blogPosts";
-import { useGlobalTranslation } from "../../hooks/useGlobalTranslation";
 
 const BlogSectionContainer = styled.section`
   width: 100%;
@@ -276,7 +275,6 @@ const ViewMoreButton = styled.button`
 `;
 
 export const BlogSection: React.FC = () => {
-  const { t } = useGlobalTranslation();
   const swiperRef = useRef<SwiperType | null>(null);
 
   const handlePrev = () => {
@@ -295,7 +293,7 @@ export const BlogSection: React.FC = () => {
     <BlogSectionContainer>
       <ContentWrapper>
         <HeaderContainer>
-          <Title>{String(t("blog.title"))}</Title>
+          <Title>Aprenda com nosso estúdio criativo de tecnologia</Title>
 
           <NavigationContainer>
             <NavButton onClick={handlePrev}>‹</NavButton>
@@ -345,9 +343,7 @@ export const BlogSection: React.FC = () => {
           </Swiper>
         </SwiperContainer>
 
-        <ViewMoreButton onClick={handleViewMore}>
-          {String(t("blog.viewMore"))}
-        </ViewMoreButton>
+        <ViewMoreButton onClick={handleViewMore}>Ver mais</ViewMoreButton>
       </ContentWrapper>
     </BlogSectionContainer>
   );

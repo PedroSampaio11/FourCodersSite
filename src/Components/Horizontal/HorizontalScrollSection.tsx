@@ -16,12 +16,10 @@ import {
   CTAButton,
   Sub,
 } from "./styles";
-import { useGlobalTranslation } from "../../hooks/useGlobalTranslation";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const HorizontalScrollSection: React.FC = () => {
-  const { t } = useGlobalTranslation();
   const navigate = useNavigate();
   const containerRef = useRef<HTMLDivElement>(null);
   const horizontalRef = useRef<HTMLDivElement>(null);
@@ -75,7 +73,7 @@ const HorizontalScrollSection: React.FC = () => {
               start: "top 85%",
               toggleActions: "play none none reverse",
             },
-          }
+          },
         );
       });
 
@@ -88,29 +86,43 @@ const HorizontalScrollSection: React.FC = () => {
       <ScrollContent ref={horizontalRef}>
         <Panel className="mobile-panel">
           <h2>
-            <GradientText>{String(t("horizontal.panel1.title"))}</GradientText>
+            <GradientText>Creative DNA.</GradientText>
           </h2>
-          <Sub>{String(t("horizontal.panel1.subtitle"))}</Sub>
+          <Sub>
+            Aqui a inovação é nossa assinatura. Transformamos visões em soluções
+            digitais de excelência que redefinem o mercado.
+          </Sub>
         </Panel>
         <Panel2 className="mobile-panel">
           <h2>
-            <WhiteText>{String(t("horizontal.panel2.title"))}</WhiteText>
+            <WhiteText>Strategic Partnership.</WhiteText>
           </h2>
-          <Sub>{String(t("horizontal.panel2.subtitle"))}</Sub>
+          <Sub>
+            Seu desafio, nossa cocriação estratégica. Somos parceiros integrais,
+            desde a concepção à construção e evolução do valor duradouro para o
+            seu negócio.
+          </Sub>
         </Panel2>
         <Panel3 className="mobile-panel">
           <h2>
-            <PinkText>{String(t("horizontal.panel3.title"))}</PinkText>
+            <PinkText>Future-Proof Solutions.</PinkText>
           </h2>
-          <Sub>{String(t("horizontal.panel3.subtitle"))}</Sub>
+          <Sub>
+            Construímos o futuro, hoje. Nossas soluções são inteligentes,
+            escaláveis e resilientes, prontas para os desafios de amanhã.
+            Inovação feita para evoluir.
+          </Sub>
         </Panel3>
         <Panel4 className="mobile-panel">
           <h2>
-            <DarkBlueText>{String(t("horizontal.panel4.title"))}</DarkBlueText>
+            <DarkBlueText>Impact & Results.</DarkBlueText>
           </h2>
-          <Sub>{String(t("horizontal.panel4.subtitle"))}</Sub>
+          <Sub>
+            Foco em resultados exponenciais. Suas ideias impulsionadas em
+            crescimento e impacto real, redefinindo sua liderança no mercado.
+          </Sub>
           <CTAButton onClick={() => navigate("/redirect")}>
-            {String(t("horizontal.panel4.button"))}
+            Let's Talk
           </CTAButton>
         </Panel4>
       </ScrollContent>

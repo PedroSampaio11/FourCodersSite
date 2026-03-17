@@ -5,7 +5,6 @@ import { GlobalStyles } from "./styles/GlobalStyles.tsx";
 import { ThemeProvider } from "styled-components";
 import { theme } from "./styles/theme.ts";
 import { Bounce, ToastContainer } from "react-toastify";
-import "./i18n"; // Configuração do i18n
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

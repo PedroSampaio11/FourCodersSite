@@ -1,14 +1,20 @@
 import { Right, Container, Infos, Title, SubTitle, Video } from "./styles";
-import { useGlobalTranslation } from "../../hooks/useGlobalTranslation";
 
 export const AboutSection = () => {
-  const { t } = useGlobalTranslation();
-
   return (
     <Container id="about">
       <Infos>
-        <Title>{String(t("about.title"))}</Title>
-        <SubTitle>{String(t("about.subtitle"))}</SubTitle>
+        <Title>Where creativity meets technology to build the future.</Title>
+        <SubTitle>
+          Não somos apenas desenvolvedores; somos o Studio Criativo de
+          Tecnologia que transforma ideias em soluções digitais que inspiram,
+          inovam e lideram o mercado. Nossa essência é a arte de moldar o
+          amanhã, onde cada linha de código e cada pixel de design são
+          orquestrados para dar vida à sua visão. Da concepção estratégica de
+          cada projeto à construção impecável e à evolução contínua, construímos
+          o futuro digital com inteligência e paixão, assegurando que sua
+          inovação não apenas nasça, mas mas atinja seu potencial máximo.
+        </SubTitle>
       </Infos>
       <Right>
         <Video autoPlay muted loop playsInline>

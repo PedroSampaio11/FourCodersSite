@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { useGlobalTranslation } from "../../hooks/useGlobalTranslation";
 import {
   NavbarContainer,
   LogoContainer,
@@ -13,24 +12,14 @@ import {
   MobileConnectButton,
 } from "./styles";
 import { NavbarProps } from "./types";
-import { useLanguage } from "./hooks/useLanguage";
 import { useSmoothScroll } from "./hooks/useSmoothScroll";
-import { LanguageSelectorComponent } from "./components/LanguageSelector";
 import { NavigationLinks } from "./components/NavigationLinks";
 import { ConnectButtonComponent } from "./components/ConnectButton";
 
 export const NewNavbar: React.FC<NavbarProps> = ({ className }) => {
-  const { t } = useGlobalTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  const {
-    currentLanguage,
-    changeLanguage,
-    getLanguageDisplay,
-    availableLanguages,
-  } = useLanguage();
 
   const { scrollToSection } = useSmoothScroll();
 
@@ -64,10 +53,10 @@ export const NewNavbar: React.FC<NavbarProps> = ({ className }) => {
   };
 
   const navigationItems = [
-    { key: "about", sectionId: "about" },
-    { key: "services", sectionId: "services" },
-    { key: "process", sectionId: "process" },
-    { key: "cases", sectionId: "cases" },
+    { label: "Sobre", sectionId: "about" },
+    { label: "Serviços", sectionId: "services" },
+    { label: "Processo", sectionId: "process" },
+    { label: "Cases", sectionId: "cases" },
   ];
 
   return (
@@ -88,14 +77,6 @@ export const NewNavbar: React.FC<NavbarProps> = ({ className }) => {
           {/* Botão Conectar - Desktop */}
           <ConnectButtonComponent />
 
-          {/* Seletor de idioma */}
-          <LanguageSelectorComponent
-            currentLanguage={currentLanguage}
-            onLanguageChange={changeLanguage}
-            getLanguageDisplay={getLanguageDisplay}
-            availableLanguages={availableLanguages}
-          />
-
           {/* Botão menu mobile */}
           <MobileMenuButton onClick={toggleMobileMenu}>☰</MobileMenuButton>
         </RightContainer>
@@ -105,14 +86,14 @@ export const NewNavbar: React.FC<NavbarProps> = ({ className }) => {
       <MobileMenu isOpen={isMobileMenuOpen}>
         {navigationItems.map((item) => (
           <MobileNavLink
-            key={item.key}
+            key={item.sectionId}
             onClick={() => handleNavigate(item.sectionId)}
           >
-            {String(t(`navbar.${item.key}`))}
+            {item.label}
           </MobileNavLink>
         ))}
         <MobileConnectButton onClick={() => handleNavigate("contact")}>
-          {String(t("navbar.connect"))}
+          Vamos Conectar
         </MobileConnectButton>
       </MobileMenu>
     </>

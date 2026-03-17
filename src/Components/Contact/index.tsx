@@ -1,9 +1,7 @@
 import styled from "styled-components";
 import toast, { Toaster } from "react-hot-toast";
-import { useGlobalTranslation } from "../../hooks/useGlobalTranslation";
 
 export const Contact = () => {
-  const { t } = useGlobalTranslation();
   const FORMSPREE_FORM_URL = "https://formspree.io/f/mgonojkd";
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -11,7 +9,7 @@ export const Contact = () => {
 
     // Coleta o valor do campo de e-mail
     const emailInput = (e.target as HTMLFormElement).elements.namedItem(
-      "email"
+      "email",
     ) as HTMLInputElement;
     const email = emailInput.value;
 
@@ -27,7 +25,7 @@ export const Contact = () => {
 
       if (response.ok) {
         toast.success(
-          "E-mail enviado com sucesso! Em breve entraremos em contato."
+          "E-mail enviado com sucesso! Em breve entraremos em contato.",
         ); // Toast de sucesso
         emailInput.value = ""; // Limpa o campo de e-mail
       } else {
@@ -37,13 +35,13 @@ export const Contact = () => {
           ? data.errors.map((err: any) => err.message).join(", ")
           : "Erro desconhecido.";
         toast.error(
-          `Ocorreu um erro ao enviar o e-mail: ${errorMessage}. Por favor, tente novamente.`
+          `Ocorreu um erro ao enviar o e-mail: ${errorMessage}. Por favor, tente novamente.`,
         ); // Toast de erro
         console.error("Erro no envio do Formspree:", data);
       }
     } catch (error) {
       toast.error(
-        "Houve um problema de conexão. Por favor, verifique sua internet e tente novamente."
+        "Houve um problema de conexão. Por favor, verifique sua internet e tente novamente.",
       ); // Toast para erros de rede
       console.error("Erro na requisição:", error);
     }
@@ -51,7 +49,7 @@ export const Contact = () => {
 
   return (
     <Container id="contact">
-      <Title>{String(t("contact.title"))}</Title>
+      <Title>Nos envie seu e-mail para que possamos entrar em contato</Title>
       {/* O onSubmit agora chama nossa função handleSubmit */}
       <Form onSubmit={handleSubmit}>
         <Row>
@@ -59,14 +57,15 @@ export const Contact = () => {
           <EmailInput
             type="email"
             name="email"
-            placeholder={String(t("contact.placeholder"))}
+            placeholder="Digite seu e-mail"
             required
           />
-          <SubmitButton type="submit">
-            {String(t("contact.button"))}
-          </SubmitButton>
+          <SubmitButton type="submit">Enviar</SubmitButton>
         </Row>
-        <ConsentText>{String(t("contact.consent"))}</ConsentText>
+        <ConsentText>
+          Ao enviar, você concorda com nossa política de privacidade e dá
+          consentimento para receber atualizações da nossa empresa.
+        </ConsentText>
       </Form>
       <Toaster />{" "}
       {/* Adicione o Toaster em algum lugar do seu componente root ou onde o toast deve aparecer */}
