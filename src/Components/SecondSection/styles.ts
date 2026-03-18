@@ -12,7 +12,6 @@ export const SecondContainer = styled.section`
   position: relative;
   z-index: 100;
 
-
   @media (max-width: 932px) {
     padding: 2rem 0.5rem;
     width: 100%;

@@ -1,4 +1,3 @@
-// src/components/Horizontal/styles.ts
 import styled from "styled-components";
 
 export const ScrollWrapper = styled.section`
@@ -6,16 +5,15 @@ export const ScrollWrapper = styled.section`
   width: 100%;
   height: 100vh;
   overflow: hidden;
-  margin: 4rem 0;
-  z-index: 100;
-  border-radius: 22px;
-  pointer-events: none;
+  z-index: 1000;
+  background-color: transparent; 
 
   @media screen and (max-width: 768px) {
     height: auto;
-    overflow: visible;
-    pointer-events: all;
-    margin-bottom: 6rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
   }
 `;
 
@@ -25,41 +23,39 @@ export const ScrollContent = styled.div`
   width: max-content;
 
   @media screen and (max-width: 768px) {
-    flex-direction: column;
-    gap: 2rem;
-    width: 100%;
-    height: auto;
+    flex-direction: row;
+    width: max-content;
+    height: 100vh;
   }
 `;
 
-//  reutilizavel
+// Otimizei o BasePanel
 const basePanel = `
   min-width: 100vw;
   height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 3rem;
-  textalign: center;
-  font-weight: bold;
-  border-radius: 22px;
   flex-direction: column;
   gap: 2rem;
   padding: 2rem;
-  pointer-events: all;
-
+  font-size: 3rem;
+  text-align: center; /* Erro de sintaxe corrigido */
+  font-weight: bold;
+  scroll-snap-align: start;
+  
   @media (max-width: 768px) {
-    min-width: 100%;
-    font-size: 2.8rem;
-    height: auto;
-    padding: 4rem 1rem;
-    font-size: 2rem;
+    min-width: 100vw;
+    height: 100vh;
+    padding: 2rem 1rem; /* Padding reduzido para mais espaço */
+    font-size: 2.5rem; /* Aumentado para melhor legibilidade */
+    gap: 1.5rem;
   }
 `;
-//  reutilizavel
+
 export const Panel = styled.div`
   ${basePanel}
-  background: linear-gradient(145deg, #000022, #000020);
+  background: linear-gradient(145deg, #000022, #000010); /* Mais escuro para destacar o Neon */
   color: white;
 `;
 
@@ -68,18 +64,16 @@ export const Panel2 = styled.div`
   background-color: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(20px);
   color: #fff;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
   transition: background 0.5s ease-in-out;
 `;
 
 export const Panel3 = styled.div`
   ${basePanel}
-  background: linear-gradient(145deg, #fff9f6, #fff);
+  background: linear-gradient(145deg, #fff9f6, #f4f4f4);
   color: black;
-  transition: background 0.5s ease-in-out;
+
   @media (max-width: 768px) {
-    background: none;
-    background-color: rgba(255, 255, 255, 0.11);
+    background: #000022; /* Mantemos o contraste no mobile */
     color: white;
   }
 `;
@@ -88,8 +82,8 @@ export const Panel4 = styled.div`
   ${basePanel}
   background-color: #ed145b;
   color: black;
-  transition: background 0.5s ease-in-out;
-  p{
+
+  p {
     color: #000022;
   }
 `;
@@ -119,13 +113,13 @@ export const PinkText = styled.span`
   -webkit-text-fill-color: transparent;
   font-weight: bold;
 
-    @media (max-width: 768px) {
-  background: linear-gradient(90deg, #fff9f6, #ed145b,#ed145b, #fff9f6);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  font-weight: bold;
+  @media (max-width: 768px) {
+    background: linear-gradient(90deg, #fff9f6, #ed145b, #ed145b, #fff9f6);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    font-weight: bold;
   }
 `;
 
@@ -189,7 +183,6 @@ export const Sub = styled.p`
   text-align: center;
   font-size: 1.88rem;
   @media (max-width: 768px) {
-    font-size: 1.77rem;
-    width: 77%;
+  display: none;
   }
 `;

@@ -1,279 +1,311 @@
-import { useKeenSlider } from "keen-slider/react";
-import "keen-slider/keen-slider.min.css";
+import React, { useState } from "react";
 import styled from "styled-components";
-export const Cards = () => {
-  const animation = { duration: 40000, easing: (t: number) => t };
+import { motion, useMotionValue, useSpring } from "framer-motion";
 
-  const cards = [
+// ---------------------------------------------------------
+// 1. Tipagem de Dados
+// ---------------------------------------------------------
+interface CardData {
+  title: string;
+  subtitle: string;
+  subtitle2: string;
+  image: string;
+  hoverImage: string; // A imagem flutuante para cada card
+  bgColor: string;
+  textColor: string;
+  subTextColor: string;
+  bottomText: string;
+  isFullWidth?: boolean;
+}
+
+// ---------------------------------------------------------
+// 2. O Subcomponente (O "Cérebro" de cada Card)
+// ---------------------------------------------------------
+const ServiceCard: React.FC<{ card: CardData }> = ({ card }) => {
+  const [isHovered, setIsHovered] = useState(false);
+
+  // Motores físicos do Framer Motion para o mouse
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  // useSpring cria aquele efeito de "arraste com elástico" premium
+  const mouseX = useSpring(x, { stiffness: 400, damping: 28 });
+  const mouseY = useSpring(y, { stiffness: 400, damping: 28 });
+
+  // Calcula a posição do mouse em relação ao card
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    x.set(e.clientX - rect.left);
+    y.set(e.clientY - rect.top);
+  };
+
+  return (
+    <CardStyled
+      bgColor={card.bgColor}
+      isFullWidth={card.isFullWidth}
+      onMouseMove={handleMouseMove}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      {/* A IMAGEM FLUTUANTE DE PREVIEW */}
+      <HoverImage
+        src={card.hoverImage}
+        alt={`Preview ${card.title}`}
+        style={{
+          x: mouseX,
+          y: mouseY,
+          opacity: isHovered ? 0.8 : 0, // Opacidade 0.8 para dar um ar de "fantasma"
+          scale: isHovered ? 1 : 0.5,
+          rotate: isHovered ? (x.get() > 200 ? 5 : -5) : 0, // Inclina suavemente dependendo de onde o mouse está
+        }}
+      />
+
+      {/* Todo o texto precisa ficar dentro desse wrapper para ficar por cima da imagem */}
+      <ContentWrapper>
+        <IconWrapper>
+          <img src={card.image} alt={card.title} />
+        </IconWrapper>
+
+        <Text color={card.textColor}>{card.title}</Text>
+        <SubText color={card.subTextColor}>{card.subtitle}</SubText>
+        <SubText2 color={card.textColor}>{card.subtitle2}</SubText2>
+
+        <BottomText color={card.textColor}>{card.bottomText}</BottomText>
+      </ContentWrapper>
+    </CardStyled>
+  );
+};
+
+// ---------------------------------------------------------
+// 3. O Componente Principal
+// ---------------------------------------------------------
+export const Cards = () => {
+  const cards: CardData[] = [
     {
-      title: "SAAS",
-      subtitle: "Software as a Service",
-      subtitle2: "Fast • Scalable • Cloud • Secure",
-      image: "./icons/idea.svg",
-      bgColor: "#FFF9F6",
-      textColor: "#000022",
-      subTextColor: "#444456",
-      bottomText:
-        "SaaS que impulsiona seu futuro. Desenvolvemos plataformas sob medida, otimizadas para a nuvem, seguras e eficientes. Transforme sua operação digital com soluções criativas e escaláveis.",
-    },
-    {
-      title: "APP's",
-      subtitle: "Web & Mobile Applications",
-      subtitle2: "Modern • Responsive • UI/UX • Agile",
-      image: "./icons/smart.svg",
-      bgColor: "#ED145B",
-      textColor: "#FFF9F6",
-      subTextColor: "rgba(255, 249, 246, 0.85)",
-      bottomText:
-        "Criamos aplicativos web e mobile que encantam e performam. Interfaces intuitivas e responsivas, desenvolvidas com agilidade para engajar seu público e impulsionar sua marca.",
-    },
-    {
-      title: "Softwares",
-      subtitle: "Custom Internal Systems",
-      subtitle2: "Reliable • Tailored • Fast • Stable",
+      title: "Inteligência Artificial & LLMs",
+      subtitle: "Automação e vanguarda tecnológica",
+      subtitle2: "Agentes Autônomos • Redução de Custos",
       image: "./icons/software.svg",
-      bgColor: "#1C1C40",
+      hoverImage: "../../../public/images/cards/ai.avif", 
+      bgColor: "linear-gradient(180deg, #120B2E 0%, #1A104A 100%)",
       textColor: "#FFF9F6",
       subTextColor: "rgba(255, 255, 255, 0.75)",
       bottomText:
-        "Construímos sistemas internos sob medida para otimizar seus processos. Soluções confiáveis, rápidas e estáveis, projetadas para aprimorar a eficiência e a gestão do seu negócio.",
+        "Integramos IA sob medida para o seu ecossistema. Automatizamos processos operacionais críticos para colocar sua marca na liderança tecnológica.",
     },
     {
-      title: "Discovery",
-      subtitle: "Strategic Idea Validation",
-      subtitle2: "Precision • Data • Purpose • Innovation",
+      title: "UX/UI Design de Conversão",
+      subtitle: "Interfaces magnéticas que geram vendas",
+      subtitle2: "Alta Fidelidade • Foco no Usuário",
       image: "./icons/brain.svg",
-      bgColor: " #8c52ff",
+      hoverImage: "../../../public/images/cards/ux.avif", // COLOQUE SUA IMAGEM AQUI
+      bgColor: "linear-gradient(180deg, #7B2CBF 0%, #5A1996 100%)",
       textColor: "#FFF9F6",
       subTextColor: "rgba(255, 255, 255, 0.8)",
       bottomText:
-        "Before you build, discover. Our Discovery process transforms your ideas into successful products based on data and validation. Avoid rework and invest with precision, ensuring your innovation doesn't just happen, but succeeds.",
+        "Design é a ciência do 'sim'. Unimos jornadas intuitivas a gatilhos de conversão para transformar visitantes em compradores desde o primeiro clique.",
     },
     {
-      title: "AI",
-      subtitle: "Intelligent Automations & Chatbots",
-      subtitle2: "Smart • Fast • Accurate • Evolving",
-      image: "./icons/ai.svg",
-      bgColor: " #c548aa",
+      title: "Apps e Plataformas Web",
+      subtitle: "Ecossistemas de alta performance",
+      subtitle2: "React & TS • Código Limpo",
+      image: "./icons/smart.svg",
+      hoverImage: "../../../public/images/cards/web.avif",  // COLOQUE SUA IMAGEM AQUI
+      bgColor: "linear-gradient(180deg, #590FB7 0%, #3C0A7C 100%)",
       textColor: "#FFF9F6",
-      subTextColor: "rgba(255, 255, 255, 0.82)",
+      subTextColor: "rgba(255, 249, 246, 0.85)",
       bottomText:
-        "Integramos inteligência artificial para automações e chatbots inteligentes. Soluções rápidas e precisas que aprendem e evoluem, otimizando interações e processos.",
+        "Plataformas desenhadas para suportar alto volume de transações. Entregamos engenharia de ponta que acompanha o crescimento da sua empresa.",
     },
     {
-      title: "Automations",
-      subtitle: "Workflows, APIs & Integrations",
-      subtitle2: "Efficient • Integrated • Fast • Seamless",
-      image: "./icons/aut.svg",
-      bgColor: "#8647C6",
+      title: "Consultoria & Estratégia Tech",
+      subtitle: "Visão executiva para o negócio",
+      subtitle2: "Auditoria • Roadmap Técnico",
+      image: "./icons/idea.svg",
+      hoverImage: "../../../public/images/cards/consultoria.avif", // COLOQUE SUA IMAGEM AQUI
+      bgColor: "linear-gradient(180deg, #F05A28 0%, #C83E12 100%)",
       textColor: "#FFF9F6",
-      subTextColor: "rgba(255, 255, 255, 0.82)",
+      subTextColor: "rgba(255, 249, 246, 0.85)",
       bottomText:
-        "Criamos automações eficientes, workflows otimizados e integrações via API. Conectamos seus sistemas para um fluxo de trabalho rápido e contínuo, sem atritos.",
+        "A visão técnica que falta na diretoria. Auditamos arquiteturas legadas e definimos o caminho mais rentável para o seu investimento digital.",
     },
     {
-      title: "Digital Products",
-      subtitle: "End-to-End Solutions & Consulting",
-      subtitle2: "Strategy • Innovation • Delivery",
-      image: "./icons/paint.svg",
-      bgColor: "linear-gradient(135deg, #3a066f, #7d21c2)",
+      title: "Ecossistema 360°",
+      subtitle: "Transformação digital definitiva",
+      subtitle2: "Reposicionamento • Design Premium • Engenharia End-to-End",
+      image: "./icons/brain.svg",
+      hoverImage: "../../../public/images/cards/social.avif",  // COLOQUE SUA IMAGEM AQUI
+      bgColor: "linear-gradient(180deg, #ED145B 0%, #C20B44 100%)",
       textColor: "#FFF9F6",
-      subTextColor: "rgba(255, 255, 255, 0.82)",
+      subTextColor: "rgba(255, 255, 255, 0.9)",
       bottomText:
-        "Desenvolvemos e oferecemos consultoria em soluções digitais com as tecnologias que impulsionam gigantes do mercado, entregando performance e inovação de verdade. Sua estratégia digital com a força que define o futuro.",
+        "Nosso estúdio atua como o seu braço tecnológico em tempo integral. Assumimos toda a jornada de ponta a ponta: da interface magnética à infraestrutura de código. A solução definitiva para marcas que exigem um reposicionamento absoluto e de alto padrão.",
+      isFullWidth: true,
     },
   ];
 
-  const numberOfCards = cards.length;
-
-  const [sliderRef] = useKeenSlider<HTMLDivElement>({
-    loop: true,
-    renderMode: "performance",
-    drag: true,
-    mode: "free",
-    slides: {
-      perView: 1.2,
-      spacing: 16,
-    },
-    breakpoints: {
-      "(max-width: 640px)": {
-        slides: {
-          perView: 1,
-          spacing: 21,
-        },
-      },
-      "(min-width: 1024px)": {
-        slides: {
-          perView: 2,
-          spacing: 22,
-        },
-      },
-    },
-    created(s) {
-      s.moveToIdx(numberOfCards - 1, true, animation);
-    },
-    updated(s) {
-      s.moveToIdx(s.track.details.abs + numberOfCards - 1, true, animation);
-    },
-    animationEnded(s) {
-      s.moveToIdx(s.track.details.abs + numberOfCards - 1, true, animation);
-    },
-  });
-
   return (
-    <>
-      <CardsContainer ref={sliderRef} className="keen-slider">
-        {cards.map((card, index) => (
-          <div className="keen-slider__slide" key={index}>
-            <CardStyled
-              bgColor={card.bgColor}
-              textColor={card.textColor}
-              subTextColor={card.subTextColor}
-            >
-              <Top>
-                <TopLeft>
-                  <Text color={card.textColor}>{card.title}</Text>
-                  <SubText color={card.subTextColor}>{card.subtitle}</SubText>
-                  <SubText2 color={card.textColor}>{card.subtitle2}</SubText2>
-                </TopLeft>
-                <TopRight>
-                  <ImageRight src={card.image} />
-                </TopRight>
-              </Top>
-              <Bottom>
-                <BottomText color={card.textColor}>
-                  {card.bottomText}
-                </BottomText>
-              </Bottom>
-            </CardStyled>
-          </div>
-        ))}
-      </CardsContainer>
-    </>
+    <CardsContainer>
+      {cards.map((card, index) => (
+        <ServiceCard key={index} card={card} />
+      ))}
+    </CardsContainer>
   );
 };
-// Styled Components
+
+// ---------------------------------------------------------
+// 4. Styled Components Premium
+// ---------------------------------------------------------
+
 const CardsContainer = styled.div`
   width: 100%;
   max-width: 1200px;
+  margin: 0 auto;
   margin-bottom: 4rem;
-  padding: 1rem 0;
-  overflow: visible;
+  padding: 1rem 2rem;
+  
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
 
   @media (max-width: 777px) {
-    width: 100%;
-    max-width: 100%;
-    margin-bottom: 1rem;
+    grid-template-columns: 1fr;
+    padding: 1rem;
+    gap: 2rem;
   }
 `;
 
 const CardStyled = styled.div<{
   bgColor: string;
-  textColor: string;
-  subTextColor: string;
+  isFullWidth?: boolean;
 }>`
-overflow: hidden;
-  margin-top: 8px;
-  height: 90vh;
-  border-radius: 22px;
-  box-shadow: 0 0 4px 2px #000;
-  width: 100%;
-  padding: 2rem 1rem;
+  position: relative; /* CRÍTICO: prende a imagem dentro do card */
+  overflow: hidden; /* CRÍTICO: corta a imagem se ela passar da borda */
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  padding: 3rem;
   background: ${({ bgColor }) => bgColor};
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-  cursor: grab;
-
-  @media (max-width: 777px) {
-    padding: 1rem 0.4rem;
-    height: 60vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-`;
-
-const Top = styled.div`
-  height: 75%;
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  @media (max-width: 777px) {
-    height: 60%;
-  }
-`;
-
-const TopLeft = styled.div`
-  width: 40%;
-  height: auto;
-  padding: 1rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem; 
+
+  ${({ isFullWidth }) =>
+    isFullWidth &&
+    `
+    grid-column: 1 / -1;
+  `}
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+  }
+
+  @media (max-width: 777px) {
+    padding: 2.5rem 1.5rem;
+    grid-column: 1 / -1; 
+  }
+`;
+
+// Wrapper para jogar os textos acima da imagem
+const ContentWrapper = styled.div`
+  position: relative;
+  z-index: 2; /* Fica acima da imagem flutuante */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 1rem;
+  pointer-events: none; /* Permite que o mouse interaja com o card no fundo sem engasgar no texto */
+  
+  /* Restaura o pointer-events se tiver algum botão dentro depois */
+  > * {
+    pointer-events: auto;
+  }
+`;
+
+// A Mágica Flutuante
+const HoverImage = styled(motion.img)`
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 333px;
+  height: 222px; /* Tamanho do hover preview */
+  object-fit: cover;
+  border-radius: 12px;
+  background-color: transparent;
+  pointer-events: none; /* Mouse atravessa a imagem */
+  z-index: 1; /* Fica abaixo do texto e acima do background */
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  
+  /* Centraliza a imagem exatamente no bico do cursor */
+  transform: translate(-20%, -20%); 
+`;
+
+const IconWrapper = styled.div`
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  margin-bottom: 1rem;
+
+  img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    filter: brightness(0) invert(1); 
+  }
 `;
 
 const Text = styled.h2<{ color: string }>`
-  font-size: 4.2rem;
-  font-weight: bolder;
-  padding: 0;
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.1;
   color: ${({ color }) => color};
+  margin: 0;
+
   @media (max-width: 777px) {
-    font-size: 3rem;
+    font-size: 2.2rem;
   }
 `;
 
 const SubText = styled.p<{ color: string }>`
-  font-size: 1.55rem;
+  font-size: 1.3rem;
   font-weight: 500;
   color: ${({ color }) => color};
-  @media (max-width: 777px) {
-    font-size: 1.44rem;
-  }
+  margin: 0;
 `;
+
 const SubText2 = styled.p<{ color: string }>`
-  font-size: 1.55rem;
-  font-weight: 500;
+  font-size: 1.1rem;
+  font-weight: 600;
   color: ${({ color }) => color};
-  border: 2px dashed;
-  margin-top: 4rem;
-  border-radius: 22px;
-  padding: 2rem 1.5rem;
-  width: 100%;
-  @media (max-width: 777px) {
-    padding: 1rem;
-    font-size: 1.4rem;
-  }
-`;
-
-const TopRight = styled.div`
-  display: flex;
-  justify-content: center;
-  width: 55%;
-`;
-
-const ImageRight = styled.img`
-  height: 77%;
-  width: auto;
-  pointer-events: none;
-  @media (max-width: 777px) {
-    height: 44%;
-  }
-`;
-
-const Bottom = styled.div`
-  height: 25%;
-  @media (max-width: 777px) {
-    height: 40%;
-  }
+  border: 1px dashed rgba(255, 255, 255, 0.4);
+  border-radius: 100px;
+  padding: 0.6rem 1.2rem;
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.05);
+  margin: 0.5rem 0;
 `;
 
 const BottomText = styled.p<{ color: string }>`
-  padding: 1rem 2rem;
-  font-size: 1.8rem;
-  font-weight: 500;
+  font-size: 1.4rem;
+  line-height: 1.6;
+  font-weight: 400;
   color: ${({ color }) => color};
+  opacity: 0.9;
+  margin-top: 1rem;
+  width: 80%;
+  
   @media (max-width: 777px) {
-    padding: 1rem;
+    font-size: 1.3rem;
+    width: 100%;
   }
 `;

@@ -13,6 +13,7 @@ import HorizontalScrollSection from "../Horizontal/HorizontalScrollSection";
 import { Contact } from "../Contact";
 import { BlogSection } from "../BlogSection";
 // import { FifthSection } from "../FifthSection";
+
 export const Main: React.FC = () => {
   return (
     <MainContainer>
