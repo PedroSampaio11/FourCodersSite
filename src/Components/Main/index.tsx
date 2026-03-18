@@ -12,6 +12,7 @@ import { ChatButton } from "../ChatButton";
 import HorizontalScrollSection from "../Horizontal/HorizontalScrollSection";
 import { Contact } from "../Contact";
 import { BlogSection } from "../BlogSection";
+import { TechsSection } from "../Techs";
 // import { FifthSection } from "../FifthSection";
 
 export const Main: React.FC = () => {
@@ -20,6 +21,7 @@ export const Main: React.FC = () => {
       <FirtsSection />
       <AboutSection />
       <SecondSection />
+      <TechsSection/>
       <HorizontalScrollSection />
       <FourthSection />
       <SeventhSection />

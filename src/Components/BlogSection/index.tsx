@@ -55,7 +55,8 @@ const BlogSectionContainer = styled.section`
   }
 
   @media (max-width: 768px) {
-    padding: 6rem 1rem;
+    padding: 2rem 1rem;
+    margin: 0;
   }
 `;
 
@@ -81,27 +82,22 @@ const HeaderContainer = styled.div`
 `;
 
 const Title = styled.h2`
-  font-size: 3rem;
-  font-weight: 800;
-  color: #fff9f6;
+  font-size: 6rem;
+  color: ${(props) => props.theme.colors.purple500};
+  padding: 1rem;
+  font-weight: bold;
   margin: 0;
-  line-height: 1.1;
-  max-width: 600px;
-  background: linear-gradient(
-    135deg,
-    #fff9f6 0%,
-    rgba(255, 255, 255, 0.8) 100%
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  width: 77%;
+  font-family: 'Onest', sans-serif;
 
   @media (max-width: 768px) {
     font-size: 2.5rem;
   }
 
   @media (max-width: 480px) {
-    font-size: 2rem;
+       font-size: 3.4rem;
+    padding: 1rem;
+    width: 100%;
   }
 `;
 
@@ -178,9 +174,9 @@ const NavButton = styled.button`
   }
 
   @media (max-width: 768px) {
-    width: 48px;
-    height: 48px;
-    font-size: 18px;
+    width: 44px;
+    height: 44px;
+    font-size: 17px;
   }
 `;
 
@@ -293,9 +289,9 @@ export const BlogSection: React.FC = () => {
     <BlogSectionContainer>
       <ContentWrapper>
         <HeaderContainer>
-          <Title>Aprenda com nosso estúdio criativo de tecnologia</Title>
+          <Title data-aos="fade-right" data-aos-duration="700">Aprenda com nosso estúdio criativo de tecnologia</Title>
 
-          <NavigationContainer>
+          <NavigationContainer data-aos="fade-in" data-aos-duration="700">
             <NavButton onClick={handlePrev}>‹</NavButton>
             <NavButton onClick={handleNext}>›</NavButton>
           </NavigationContainer>

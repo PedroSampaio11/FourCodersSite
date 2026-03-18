@@ -1,3 +1,4 @@
+import React from "react";
 import styled from "styled-components";
 
 interface BlogCardProps {
@@ -16,31 +17,24 @@ const CardContainer = styled.div`
   backdrop-filter: blur(20px);
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
-  height: 550px;
-  width: 100%;
-  max-width: 400px;
+  
+  
+  /* CTO Fix: Flex container flexível, sem alturas engessadas */
   display: flex;
   flex-direction: column;
   position: relative;
-  flex-shrink: 0;
+  
+  /* Desktop: Largura e altura mínima agradáveis */
+  width: 100%;
+  max-width: 400px;
+  min-height: 550px; 
   margin: 0 auto;
 
-  @media (max-width: 768px) {
-    height: 530px;
-    max-width: 100%;
-  }
-
-  @media (max-width: 480px) {
-    height: 500px;
-  }
-
+  /* Efeito de Gradiente Fantasma no Fundo */
   &::before {
     content: "";
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    inset: 0; /* Substitui top/left/right/bottom 0 */
     background: linear-gradient(
       135deg,
       rgba(237, 20, 92, 0.02) 0%,
@@ -53,39 +47,51 @@ const CardContainer = styled.div`
   }
 
   &:hover {
-    transform: translateY(-8px) scale(1.02);
-    border-color: rgba(237, 20, 92, 0.77);
+    transform: translateY(-6px); /* Elevação levemente mais sutil */
+    border-color: rgba(237, 20, 92, 0.5); /* Borda um pouco mais suave no hover */
     box-shadow:
-      0 20px 40px rgba(0, 0, 0, 0.3),
+      0 20px 40px rgba(0, 0, 0, 0.2),
       0 0 0 1px rgba(237, 20, 92, 0.1),
-      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
 
     &::before {
       opacity: 1;
     }
   }
+
+  /* MOBILE RESPONSIVITY FIX */
+  @media (max-width: 768px) {
+    max-width: 100%;
+    /* Garante 1rem (16px) de margem de segurança de cada lado */
+    width: calc(100% - 2rem); 
+    min-height: auto; /* Deixa o conteúdo ditar o tamanho no celular */
+  }
+
+  @media (max-width: 480px) {
+    /* Em telas muito pequenas, margem um pouco menor pra aproveitar espaço */
+    width: calc(100% - 1.5rem); 
+   
+  }
 `;
 
 const ImageContainer = styled.div<{ imageUrl: string }>`
   width: 100%;
-  height: 300px;
+  /* CTO Fix: Usa aspect-ratio para manter a proporção perfeita em qualquer tela */
+  aspect-ratio: 4 / 3; 
+  max-height: 280px; /* Mas não deixa ficar gigante no desktop */
+  
   background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
   background-image: url(${(props) => props.imageUrl});
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   position: relative;
-  overflow: hidden;
   z-index: 1;
-  flex-shrink: 0;
 
   &::before {
     content: "";
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    inset: 0;
     background: radial-gradient(
         circle at 30% 20%,
         rgba(237, 20, 92, 0.15) 0%,
@@ -98,177 +104,123 @@ const ImageContainer = styled.div<{ imageUrl: string }>`
       );
     opacity: 0.44;
   }
-
-  @media (max-width: 768px) {
-    height: 280px;
-  }
-
-  @media (max-width: 480px) {
-    height: 250px;
-  }
 `;
 
 const ContentContainer = styled.div`
   padding: 1.5rem;
-  flex: 1;
+  flex: 1; /* Ocupa o restante do espaço do card */
   display: flex;
   flex-direction: column;
   gap: 1rem;
   position: relative;
   z-index: 1;
-  justify-content: space-between;
 
   @media (max-width: 768px) {
-    padding: 1.25rem;
+    padding: 1.33rem;
     gap: 0.875rem;
-    flex: 0.8;
   }
 
   @media (max-width: 480px) {
-    padding: 1rem;
+    padding: 1.1rem;
     gap: 0.75rem;
-    flex: 0.7;
   }
 `;
 
 const TagsContainer = styled.div`
   display: flex;
-  gap: 0.75rem;
+  gap: 0.5rem;
   flex-wrap: wrap;
-
-  @media (max-width: 768px) {
-    gap: 0.5rem;
-  }
-
-  @media (max-width: 480px) {
-    gap: 0.375rem;
-  }
 `;
 
 const Tag = styled.span`
   background: linear-gradient(
     135deg,
-    rgba(237, 20, 92, 0.15) 0%,
-    rgba(237, 20, 92, 0.08) 100%
+    rgba(237, 20, 92, 0.1) 0%,
+    rgba(237, 20, 92, 0.05) 100%
   );
   color: #ed145b;
-  padding: 0.5rem 1rem;
-  border-radius: 25px;
-  font-size: 13px;
+  padding: 0.4rem 0.8rem;
+  border-radius: 100px; /* Pílula perfeita */
+  font-size: 1.11rem; /* Rem em vez de px para acessibilidade */
   font-weight: 600;
-  border: 1px solid rgba(237, 20, 92, 0.25);
+  border: 1px solid rgba(237, 20, 92, 0.2);
   backdrop-filter: blur(10px);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
   transition: all 0.3s ease;
 
   &:hover {
-    background: linear-gradient(
-      135deg,
-      rgba(237, 20, 92, 0.25) 0%,
-      rgba(237, 20, 92, 0.15) 100%
-    );
-    transform: translateY(-1px);
-  }
-
-  @media (max-width: 768px) {
-    padding: 0.375rem 0.75rem;
-    font-size: 12px;
+    background: rgba(237, 20, 92, 0.15);
   }
 
   @media (max-width: 480px) {
-    padding: 0.25rem 0.5rem;
-    font-size: 11px;
+    padding: 0.3rem 0.6rem;
+    font-size: 1rem;
   }
 `;
 
 const Title = styled.h3`
-  color: #ffffff;
-  font-size: 18px;
+  color: ${(props) => props.theme.colors?.gray100 || "#FFF"}; /* Fallback de segurança pro branco */
+  font-size: 2rem;
   font-weight: 700;
   line-height: 1.3;
   margin: 0;
-  overflow: hidden;
+  
+  /* Reticências se passar de 2 linhas */
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
+  overflow: hidden;
 
   @media (max-width: 768px) {
-    font-size: 16px;
-    line-height: 1.2;
-  }
-
-  @media (max-width: 480px) {
-    font-size: 14px;
-    line-height: 1.2;
+    font-size: 1.5rem;
   }
 `;
 
 const Description = styled.p`
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 14px;
-  line-height: 1.5;
-  margin: 0;
-  flex: 1;
-  overflow: hidden;
+  color: #A8A8C0;
+  font-size: 1.6rem;
+  line-height: 1.33;
+  margin: 0 0 1rem 0;
+  font-weight: 400;
+  
+  /* Reticências se passar de 3 linhas */
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
-  font-weight: 400;
+  overflow: hidden;
 
   @media (max-width: 768px) {
-    font-size: 13px;
-    line-height: 1.4;
-    -webkit-line-clamp: 2;
-    flex: 0.6;
-  }
-
-  @media (max-width: 480px) {
-    font-size: 12px;
-    line-height: 1.3;
-    -webkit-line-clamp: 2;
-    flex: 0.5;
+    font-size: 1.2rem;
+    -webkit-line-clamp: 2; /* No mobile cortamos mais cedo pra economizar espaço */
   }
 `;
 
 const ReadMore = styled.div`
   color: #ed145b;
-  font-size: 15px;
+  font-size: 1.33rem;
   font-weight: 700;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  margin-top: auto;
+  gap: 0.5rem;
+  margin-top: auto; /* Empurra o botão pro final do card sempre */
   transition: all 0.3s ease;
 
   &::after {
     content: "→";
     transition: transform 0.3s ease;
-    font-size: 18px;
+    font-size: 1.1rem;
   }
 
   ${CardContainer}:hover & {
-    color: #fa4f4f;
-
+    color: #ed145b;
     &::after {
-      transform: translateX(6px);
+      transform: translateX(4px);
     }
   }
 
   @media (max-width: 768px) {
-    font-size: 14px;
-    gap: 0.5rem;
-
-    &::after {
-      font-size: 16px;
-    }
-  }
-
-  @media (max-width: 480px) {
-    font-size: 13px;
-    gap: 0.375rem;
-
-    &::after {
-      font-size: 14px;
-    }
+    font-size: 1rem;
   }
 `;
 
@@ -295,7 +247,6 @@ export const BlogCard: React.FC<BlogCardProps> = ({
         </TagsContainer>
 
         <Title>{title}</Title>
-
         <Description>{description}</Description>
 
         <ReadMore>Ler mais</ReadMore>

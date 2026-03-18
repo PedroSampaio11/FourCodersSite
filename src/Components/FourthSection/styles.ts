@@ -43,15 +43,16 @@ export const FourthTitle = styled.h3`
 `;
 
 export const FourthSub = styled.p`
-  color: ${(props) => props.theme.colors.gray500};
+  color: ${(props) => props.theme.colors.gray600};
   font-weight: 400;
   text-align: center;
   word-wrap: break-word;
   white-space: normal;
   width: 80%;
   padding: 1rem 7rem;
-  font-size: 1.9rem;
+  font-size: 1.9rem !important;
   margin: 0;
+  line-height: 1.33;
   strong {
     color: ${(props) => props.theme.colors.gray100};
   }

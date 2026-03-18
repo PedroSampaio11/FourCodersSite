@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const OrbitContainer = styled.div`
   width: 100%;
-  height: 550px;
+  height: 606px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -12,36 +12,40 @@ export const OrbitContainer = styled.div`
 
   /* reduzimos ainda mais nos tamanhos menores para caber na janela sem scroll */
   @media (max-width: 768px) { height: 450px; }
-  @media (max-width: 480px) { height: 300px;  }
+  @media (max-width: 480px) { height: 440px; 
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  }
 `;
 
 export const OrbitBackground = styled.div`
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.03) 0%, transparent 70%);
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.01) 0%, transparent 70%);
   pointer-events: none;
+  padding: 2rem;
   z-index: 0;
+  padding: 0;
 `;
 
 export const OrbitRing = styled.div`
   position: absolute;
   width: var(--orbit-size);
   height: var(--orbit-size);
-  border: 1px dashed rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 50%;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 1;
   
-  /* REMOVIDAS AS MEDIA QUERIES DAQUI */
 `;
 
 export const OrbitSatellite = styled.div`
   position: absolute;
-  /* Largura padrão, podemos deixar fixa pois a órbita diminui e eles ficam proporcionais, ou usar media query só pra width/height */
-  width: 45px;
-  height: 45px;
+  width: 51px;
+  height: 51px;
   top: 50%;
   left: 50%;
   transform: translate(
@@ -51,12 +55,12 @@ export const OrbitSatellite = styled.div`
 
   /* Mantemos apenas a redução do tamanho do ÍCONE nas media queries, não do transform! */
   @media (max-width: 768px) {
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
   }
   @media (max-width: 480px) {
-    width: 32px;
-    height: 32px;
+    width: 44px;
+    height: 44px;
   }
 `;
 
@@ -69,7 +73,7 @@ export const SatelliteContent = styled.div`
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 50%;
-  padding: 10px;
+  padding: 11px;
   backdrop-filter: blur(5px);
   transition: transform 0.3s ease;
 
@@ -99,7 +103,7 @@ export const CenterElement = styled.div`
     position: absolute;
     width: 150px;
     height: 150px;
-    background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(255,255,255,0.088) 0%, transparent 70%);
     z-index: -1;
   }
 `;

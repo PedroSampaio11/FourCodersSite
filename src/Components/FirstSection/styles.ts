@@ -123,7 +123,7 @@ export const FirstTitle = styled.h1`
   .static-text {
     font-size: 11rem;
     letter-spacing: -4px;
-    line-height: 1.1;
+    line-height: 1.22;
     background-image: linear-gradient(120deg, #fa4f4f, #ed145b);
     -webkit-background-clip: text;
     color: transparent;
@@ -132,7 +132,7 @@ export const FirstTitle = styled.h1`
   .dynamic-text {
     font-size: 11rem;
     letter-spacing: -3px;
-    line-height: 1.1;
+    line-height: 1.22;
   }
 
   .highlight {
@@ -142,24 +142,25 @@ export const FirstTitle = styled.h1`
     letter-spacing: -3px;
   }
   @media (min-width: 319px) and (max-width: 398px) {
-    font-size: 3rem;
-    line-height: 1.2;
+    font-size: 3.1rem;
+    line-height: 1.22;
     letter-spacing: -1px;
     padding: 0.4rem 0;
     gap: 0.2rem;
+    width: 100%;
 
     .static-text {
-      font-size: 3rem;
+      font-size: 3.1rem;
       letter-spacing: -1px;
     }
 
     .dynamic-text {
-      font-size: 3rem;
+      font-size: 3.1rem;
       letter-spacing: -1px;
     }
 
     .highlight {
-      font-size: 3rem;
+      font-size: 3.1rem;
       letter-spacing: -2px;
       white-space: nowrap;
     }
@@ -170,9 +171,10 @@ export const FirstTitle = styled.h1`
     letter-spacing: -2px;
     padding: 1rem 0 1rem 0rem;
     gap: 0.3rem;
+width: 100%;
 
     .static-text {
-      font-size: 4rem;
+      font-size: 4.1rem;
       letter-spacing: -2px;
     }
 
@@ -191,6 +193,7 @@ export const FirstTitle = styled.h1`
     line-height: 1.1;
     padding: 1rem 0 1rem 0.5rem;
     gap: 0.4rem;
+    width: 100%;
 
     .static-text {
       font-size: 5rem;
@@ -232,18 +235,18 @@ export const FirstTitle = styled.h1`
 export const FirstSub = styled.p`
   font-size: 2.4rem;
   font-weight: 300;
-  color: ${(props) => props.theme.colors.gray100};
+  color: ${(props) => props.theme.colors.gray600};
   width: 66%;
   letter-spacing: -0.4px;
   margin: 0;
-  line-height: 1.1;
+  line-height: 1.33;
   text-align: center;
   strong {
     color: #ed145b;
     font-weight: bold;
   }
   @media (min-width: 319px) and (max-width: 398px) {
-    font-size: 1.7rem;
+    font-size: 1.6rem;
     width: 100%;
   }
   @media (min-width: 399px) and (max-width: 900px) {
@@ -252,8 +255,7 @@ export const FirstSub = styled.p`
     padding: 0;
   }
   @media (min-width: 901px) and (max-width: 1200px) {
-    width: 100%;
-    font-size: 1.88rem;
+    font-size: 1.8rem;
     padding: 0;
     width: 70%;
   }
@@ -290,8 +292,8 @@ export const EmpresasContainer = styled.div`
 export const CarrouselText = styled.p`
   font-size: 1.5rem;
   font-weight: 400;
-  max-width: 35%;
-  color: #bbbac3;
+  max-width: 31%;
+  color: #A8A8C0;
   padding: 0;
   margin: 0;
 

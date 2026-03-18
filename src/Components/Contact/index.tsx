@@ -81,8 +81,7 @@ const Container = styled.section`
   padding: 7rem 1rem;
   text-align: center;
   margin-bottom: 4rem;
-  background-color: #0d0d2b;
-  background: linear-gradient(to bottom, #0d0d2b, transparent);
+  background: linear-gradient(to bottom, #0d0d2b67, transparent);
   color: #fff9f6;
   position: relative;
   overflow: hidden;
@@ -111,7 +110,7 @@ const Container = styled.section`
 `;
 
 const Title = styled.h2`
-  font-size: 2.2rem;
+  font-size: 2.8rem;
   margin-bottom: 2rem;
   color: #fff;
   font-weight: 600;
@@ -148,7 +147,7 @@ const Row = styled.div`
 
 const EmailInput = styled.input`
   padding: 1rem 1.2rem;
-  border: 1px solid #a2a5aa;
+  border: 1px solid #A8A8C0;
   border-radius: 6px;
   font-size: 1.22rem;
   width: 100%;
@@ -164,7 +163,7 @@ const EmailInput = styled.input`
   font-family: "Onest", sans-serif;
 
   &::placeholder {
-    color: #a2a5aa;
+    color: #A8A8C0;
   }
 
   &:focus {
@@ -210,9 +209,9 @@ const SubmitButton = styled.button`
 `;
 
 const ConsentText = styled.p`
-  font-size: 1rem;
-  color: #999;
+  font-size: 1.33rem;
+  color: #A8A8C0;
   max-width: 400px;
   margin: 1rem auto 0;
-  line-height: 1.4;
+ line-height: 1.33;
 `;

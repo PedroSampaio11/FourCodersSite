@@ -18,7 +18,7 @@ const SplashScreenWrapper = styled.div`
 
 const Logo = styled.img`
   width: auto;
-  height: 122px;
+  height: 111px;
   background-size: cover;
   object-fit: cover;
   animation: fadeOut 2s ease infinite;

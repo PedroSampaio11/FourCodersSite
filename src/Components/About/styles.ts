@@ -37,6 +37,7 @@ export const Title = styled.h2`
   padding: 0;
   line-height: 1;
   letter-spacing: -1px;
+  color: #ed145b;
 
   @media screen and (max-width: 777px) {
     font-size: 3.4rem;
@@ -53,7 +54,7 @@ export const Title = styled.h2`
 export const SubTitle = styled.p`
   font-size: 1.94rem;
   padding: 2rem 4rem 0 0;
-  color: ${(props) => props.theme.colors.gray100};
+  color: ${(props) => props.theme.colors.gray600};
   width: 94%;
 
   @media screen and (max-width: 777px) {

@@ -5,7 +5,7 @@ export const theme = {
     offBlack: "#1B1B1B",
     background: "#000020",
     gray900: "#545454",
-    gray600: "#A2A5AA",
+    gray600: "#A8A8C0",
     gray500: "#DFDEE3",
     gray300: "#ECEBF0",
     gray200: "#F3F4F6",

@@ -14,10 +14,10 @@ export const OrbitingHeroExample = () => {
   return (
     <HeroWrapper>
       <HeroContent>
-        <HeroTitle>
+        <HeroTitle data-aos="fade-in" data-aos-duration="700">
           Desenvolvemos com <span className="highlight">.</span>
         </HeroTitle>
-        <HeroSubtitle>
+        <HeroSubtitle data-aos="fade-in" data-aos-duration="700">
           Tech stack robusto para soluções escaláveis e de alta performance
         </HeroSubtitle>
       </HeroContent>

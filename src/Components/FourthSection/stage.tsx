@@ -75,9 +75,7 @@ const StageSub = styled.h4`
 
 const StageParagraph = styled.p`
   font-size: 1.8rem;
-  color: transparent;
-  background-image: linear-gradient(120deg, #fff9f6, #a2a5aa);
-  -webkit-background-clip: text;
+  color: #A8A8C0;
   font-weight: 400;
   max-width: 77%;
   width: 100%;

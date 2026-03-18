@@ -1,6 +1,7 @@
 import React from "react";
 import styled, { css } from "styled-components";
-import OrbitingCircles from "../Components/OrbitingCircles";
+import OrbitingCircles from "../Components/OrbitingCircles"; // Verifique se o caminho está correto
+
 // ==========================================
 // 1. DADOS (MOCK)
 // ==========================================
@@ -127,7 +128,7 @@ const casesData = [
 ];
 
 // ==========================================
-// 2. STYLED COMPONENTS (Definidos antes de usar)
+// 2. STYLED COMPONENTS PREMIUM
 // ==========================================
 const CaseContainer = styled.div`
   min-height: 100vh;
@@ -186,9 +187,9 @@ const HeroTitle = styled.h1`
 `;
 
 const HeroSubtitle = styled.p`
-  font-size: 1.88rem;
-  color: ${({ theme }) => theme?.colors?.gray300 || "#AEADB8"};
-  line-height: 1.4;
+  font-size: 1.9rem;
+  color: ${({ theme }) => theme?.colors?.gray600 || "#A8A8C0"};
+  line-height: 1.33;
   max-width: 500px;
 
   @media (max-width: 768px) {
@@ -197,25 +198,13 @@ const HeroSubtitle = styled.p`
 `;
 
 const HeroImage = styled.div`
-flex: 1;
+  flex: 1;
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 300px; 
-  width: 100%; /* 🔥 ADICIONE ISTO: Força o container a não colapsar */
-  max-width: 100vw; /* Garante que não vaze da tela */
-  .placeholder-image {
-    width: 100%;
-    max-width: 400px;
-    height: 300px;
-    background: ${({ theme }) => theme?.colors?.gray200 || "#e5e7eb"};
-    border-radius: 1rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #000;
-    font-size: 1.5rem;
-  }
+  width: 100%;
+  max-width: 100vw;
 `;
 
 const CasesGrid = styled.section`
@@ -306,11 +295,12 @@ const CardDescription = styled.p`
   flex-grow: 1;
 `;
 
+// Botão Refatorado com o SVG inteligente
 const LearnMoreButton = styled.span`
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -318,8 +308,10 @@ const LearnMoreButton = styled.span`
   text-decoration: none;
   transition: all 0.3s ease;
 
-  &::after {
-    content: "↗";
+  svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
     transition: transform 0.3s ease;
   }
 
@@ -327,7 +319,7 @@ const LearnMoreButton = styled.span`
     color: ${({ theme }) => theme?.colors?.purple500 || "#d8b4fe"};
     text-shadow: 0 0 10px rgba(120, 80, 255, 0.5);
 
-    &::after {
+    svg {
       transform: translate(3px, -3px);
     }
   }
@@ -337,7 +329,6 @@ const LearnMoreButton = styled.span`
 // 3. COMPONENTES REACT
 // ==========================================
 
-// Tipagem do props do Card
 interface CaseCardProps {
   caseData: {
     title: string;
@@ -347,7 +338,6 @@ interface CaseCardProps {
   };
 }
 
-// O Componente do Card (agora criado e pronto para renderizar!)
 const CaseCard: React.FC<CaseCardProps> = ({ caseData }) => {
   return (
     <CardContainer
@@ -355,13 +345,18 @@ const CaseCard: React.FC<CaseCardProps> = ({ caseData }) => {
       target="_blank"
       rel="noopener noreferrer"
     >
-      <CardImage>
+      <CardImage data-aos="fade-in" data-aos-duration="700">
         <img src={caseData.image} alt={caseData.title} />
       </CardImage>
       <CardContent>
         <CardTitle>{caseData.title}</CardTitle>
         <CardDescription>{caseData.description}</CardDescription>
-        <LearnMoreButton>Learn more</LearnMoreButton>
+        <LearnMoreButton>
+          Saiba Mais
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+            <path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"></path>
+          </svg>
+        </LearnMoreButton>
       </CardContent>
     </CardContainer>
   );
@@ -373,22 +368,21 @@ const Case = () => {
       {/* Hero Section */}
       <HeroSection>
         <HeroContent>
-          <HeroTitle>
+          <HeroTitle data-aos="right" data-aos-duration="700">
             Cases que realmente fazem a diferença
             <span className="highlight">.</span>
           </HeroTitle>
-          <HeroSubtitle>
+          <HeroSubtitle data-aos="fade-left" data-aos-duration="700">
             Reduzimos riscos e aceleramos o seu crescimento através de
             engenharia robusta e UX/UI de alta conversão.
           </HeroSubtitle>
         </HeroContent>
 
-        {/* Aqui é onde a mágica acontece. Trocamos o placeholder pelo componente */}
+        {/* Órbita Mágica */}
         <HeroImage>
-          <OrbitingCircles />
+          <OrbitingCircles data-aos="fade-in" data-aos-duration="700"/>
         </HeroImage>
       </HeroSection>
-
 
       {/* Cases Grid */}
       <CasesGrid>

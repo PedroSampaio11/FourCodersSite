@@ -45,7 +45,7 @@ export const FifthTitle = styled.h2`
   }
 `;
 export const FifthSubTitle = styled.p`
-  color: ${(props) => props.theme.colors.gray500};
+  color: ${(props) => props.theme.colors.gray600};
   font-weight: 400;
   text-align: center;
   word-wrap: break-word;
@@ -53,6 +53,7 @@ export const FifthSubTitle = styled.p`
   width: 85%;
   padding: 1rem 11rem;
   font-size: 1.9rem;
+  line-height: 1.33;
   margin: 0;
 
   @media (max-width: 1180px) {

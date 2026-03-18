@@ -66,13 +66,13 @@ export const SeventhSectionContainer = styled.section`
     left: -40rem;
     background: radial-gradient(
       circle at 35% 65%,
-      rgba(237, 20, 91, 0.5) 0%,
-      rgba(108, 60, 207, 0.4) 30%,
-      rgba(148, 74, 87, 0.3) 60%,
+      rgba(237, 20, 91, 0.55) 0%,
+      rgba(108, 60, 207, 0.44) 30%,
+      rgba(148, 74, 87, 0.33) 60%,
       rgba(0, 0, 34, 0.2) 85%,
       rgba(0, 0, 34, 0) 100%
     );
-    filter: blur(160px);
+    filter: blur(157px);
     z-index: -1; /* <<< aqui mudou para -1 */
     border-radius: 50%;
     animation: fadeBlur 12s ease-in-out infinite alternate;
@@ -91,7 +91,7 @@ export const SeventhSectionContainer = styled.section`
         circle at 50% 70%,
         rgba(237, 20, 91, 0.44) 0%,
         rgba(108, 60, 207, 0.333) 40%,
-        rgba(148, 74, 87, 0.2) 70%,
+        rgba(148, 74, 87, 0.22) 70%,
         rgba(0, 0, 34, 0) 100%
       );
     }
@@ -125,7 +125,7 @@ export const SeventhSectionLeft = styled.div`
 export const PreTitle = styled.p`
   color: ${(props) => props.theme.colors.purple500};
   font-weight: 800;
-  font-size: 2rem;
+  font-size: 2.2rem;
   z-index: 2;
 `;
 
@@ -143,7 +143,7 @@ export const InfosContainer = styled.div`
 `;
 
 export const Title = styled.h2`
-  font-size: 3rem;
+  font-size: 3.3rem;
   font-weight: 800;
   color: ${(props) => props.theme.colors.gray100};
   line-height: 1.2;
@@ -154,7 +154,7 @@ export const Description = styled.p`
   font-weight: 400;
   padding: 0.5rem 0 0 0;
   color: ${(props) => props.theme.colors.gray600};
-  line-height: 1.1;
+  line-height: 1.33;
 `;
 
 export const Link = styled.a`

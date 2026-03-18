@@ -59,8 +59,8 @@ export const SubTitle = styled.p`
   text-align: center;
   font-size: 1.9rem;
   font-weight: 500;
-  line-height: 1.1;
-  color: ${(props) => props.theme.colors.gray500};
+  line-height: 1.33;
+  color: #A8A8C0;
   strong {
     color: ${(props) => props.theme.colors.gray100};
   }
@@ -157,10 +157,10 @@ export const CardAvaliationStar = styled.img`
 `;
 
 export const CardText = styled.p`
-  font-size: 1.44rem;
+  font-size: 1.5rem;
   font-weight: 400;
-  color: ${(props) => props.theme.colors.gray500};
-  line-height: 1.1;
+  color: #A8A8C0;
+  line-height: 1.22;
   padding: 0 0.4rem;
 `;
 

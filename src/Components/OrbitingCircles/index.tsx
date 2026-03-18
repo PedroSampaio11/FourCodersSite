@@ -371,12 +371,22 @@ export const OrbitingCircles: React.FC = () => {
     );
   };
 
-  return (
-    <S.OrbitContainer>
+return (
+    <S.OrbitContainer data-aos="fade-in" data-aos-duration="700">
       <S.OrbitBackground />
-      {renderOrbit(techLogos.slice(0, 4), 190, orbit1Ref, 380, "orbit-1")}
-      {renderOrbit(techLogos.slice(4, 8), 135, orbit2Ref, 270, "orbit-2")}
-      {renderOrbit(techLogos.slice(8), 80, orbit3Ref, 160, "orbit-3")}
+      
+      {/* Órbita 1 (Externa) - Reduzida para o ponto ideal */}
+      {/* Raio: 240 | Diâmetro: 480 */}
+      {renderOrbit(techLogos.slice(0, 4), 240, orbit1Ref, 480, "orbit-1")}
+      
+      {/* Órbita 2 (Média) */}
+      {/* Raio: 170 | Diâmetro: 340 */}
+      {renderOrbit(techLogos.slice(4, 8), 170, orbit2Ref, 340, "orbit-2")}
+      
+      {/* Órbita 3 (Interna) */}
+      {/* Raio: 100 | Diâmetro: 200 */}
+      {renderOrbit(techLogos.slice(8), 100, orbit3Ref, 200, "orbit-3")}
+      
     </S.OrbitContainer>
   );
 };

@@ -49,7 +49,7 @@ export const Title = styled.h2`
   }
 `;
 export const Subtitle = styled.p`
-  color: ${(props) => props.theme.colors.gray200};
+  color: #A8A8C0;
   font-weight: 400;
   text-align: center;
   word-wrap: break-word;
@@ -58,9 +58,10 @@ export const Subtitle = styled.p`
   padding: 1rem 7rem;
   font-size: 1.9rem;
   margin: 0;
+  line-height: 1.33;
 
   span {
-    color: ${(props) => props.theme.colors.gray100};
+    color: ${(props) => props.theme.colors.gray600};
     font-weight: bolder;
   }
 

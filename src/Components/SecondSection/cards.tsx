@@ -61,7 +61,7 @@ const ServiceCard: React.FC<{ card: CardData }> = ({ card }) => {
       />
 
       {/* Todo o texto precisa ficar dentro desse wrapper para ficar por cima da imagem */}
-      <ContentWrapper>
+      <ContentWrapper data-aos="fade-in" data-aos-duration="700">
         <IconWrapper>
           <img src={card.image} alt={card.title} />
         </IconWrapper>
@@ -86,7 +86,7 @@ export const Cards = () => {
       subtitle: "Automação e vanguarda tecnológica",
       subtitle2: "Agentes Autônomos • Redução de Custos",
       image: "./icons/software.svg",
-      hoverImage: "../../../public/images/cards/ai.avif", 
+      hoverImage: "./images/cards/ai.avif", 
       bgColor: "linear-gradient(180deg, #120B2E 0%, #1A104A 100%)",
       textColor: "#FFF9F6",
       subTextColor: "rgba(255, 255, 255, 0.75)",
@@ -98,8 +98,8 @@ export const Cards = () => {
       subtitle: "Interfaces magnéticas que geram vendas",
       subtitle2: "Alta Fidelidade • Foco no Usuário",
       image: "./icons/brain.svg",
-      hoverImage: "../../../public/images/cards/ux.avif", // COLOQUE SUA IMAGEM AQUI
-      bgColor: "linear-gradient(180deg, #7B2CBF 0%, #5A1996 100%)",
+      hoverImage: "./images/cards/ux.avif", // COLOQUE SUA IMAGEM AQUI
+      bgColor: "linear-gradient(180deg, #283CAF 0%, #1d309a 100%)",
       textColor: "#FFF9F6",
       subTextColor: "rgba(255, 255, 255, 0.8)",
       bottomText:
@@ -110,7 +110,7 @@ export const Cards = () => {
       subtitle: "Ecossistemas de alta performance",
       subtitle2: "React & TS • Código Limpo",
       image: "./icons/smart.svg",
-      hoverImage: "../../../public/images/cards/web.avif",  // COLOQUE SUA IMAGEM AQUI
+      hoverImage: "./images/cards/web.avif",  // COLOQUE SUA IMAGEM AQUI
       bgColor: "linear-gradient(180deg, #590FB7 0%, #3C0A7C 100%)",
       textColor: "#FFF9F6",
       subTextColor: "rgba(255, 249, 246, 0.85)",
@@ -122,7 +122,7 @@ export const Cards = () => {
       subtitle: "Visão executiva para o negócio",
       subtitle2: "Auditoria • Roadmap Técnico",
       image: "./icons/idea.svg",
-      hoverImage: "../../../public/images/cards/consultoria.avif", // COLOQUE SUA IMAGEM AQUI
+      hoverImage: "./images/cards/consultoria.avif", // COLOQUE SUA IMAGEM AQUI
       bgColor: "linear-gradient(180deg, #F05A28 0%, #C83E12 100%)",
       textColor: "#FFF9F6",
       subTextColor: "rgba(255, 249, 246, 0.85)",
@@ -134,7 +134,7 @@ export const Cards = () => {
       subtitle: "Transformação digital definitiva",
       subtitle2: "Reposicionamento • Design Premium • Engenharia End-to-End",
       image: "./icons/brain.svg",
-      hoverImage: "../../../public/images/cards/social.avif",  // COLOQUE SUA IMAGEM AQUI
+      hoverImage: "./images/cards/social.avif",  // COLOQUE SUA IMAGEM AQUI
       bgColor: "linear-gradient(180deg, #ED145B 0%, #C20B44 100%)",
       textColor: "#FFF9F6",
       subTextColor: "rgba(255, 255, 255, 0.9)",
@@ -265,7 +265,7 @@ const IconWrapper = styled.div`
 `;
 
 const Text = styled.h2<{ color: string }>`
-  font-size: 2.5rem;
+  font-size: 2.8rem;
   font-weight: 800;
   line-height: 1.1;
   color: ${({ color }) => color};
@@ -277,14 +277,14 @@ const Text = styled.h2<{ color: string }>`
 `;
 
 const SubText = styled.p<{ color: string }>`
-  font-size: 1.3rem;
+  font-size: 1.33rem;
   font-weight: 500;
   color: ${({ color }) => color};
   margin: 0;
 `;
 
 const SubText2 = styled.p<{ color: string }>`
-  font-size: 1.1rem;
+  font-size: 1.33rem;
   font-weight: 600;
   color: ${({ color }) => color};
   border: 1px dashed rgba(255, 255, 255, 0.4);
@@ -296,11 +296,11 @@ const SubText2 = styled.p<{ color: string }>`
 `;
 
 const BottomText = styled.p<{ color: string }>`
-  font-size: 1.4rem;
+  font-size: 1.44rem;
   line-height: 1.6;
   font-weight: 400;
   color: ${({ color }) => color};
-  opacity: 0.9;
+  opacity: 0.88;
   margin-top: 1rem;
   width: 80%;
   

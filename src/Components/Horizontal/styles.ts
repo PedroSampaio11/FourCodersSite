@@ -25,7 +25,7 @@ export const ScrollContent = styled.div`
   @media screen and (max-width: 768px) {
     flex-direction: row;
     width: max-content;
-    height: 100vh;
+    height: 50vh;
   }
 `;
 
@@ -44,9 +44,9 @@ const basePanel = `
   font-weight: bold;
   scroll-snap-align: start;
   
-  @media (max-width: 768px) {
+  @media (max-width: 500px) {
     min-width: 100vw;
-    height: 100vh;
+    height: 50vh;
     padding: 2rem 1rem; /* Padding reduzido para mais espaço */
     font-size: 2.5rem; /* Aumentado para melhor legibilidade */
     gap: 1.5rem;
@@ -55,7 +55,7 @@ const basePanel = `
 
 export const Panel = styled.div`
   ${basePanel}
-  background: linear-gradient(145deg, #000022, #000010); /* Mais escuro para destacar o Neon */
+  background: linear-gradient(145deg, #000033a4, #0000104e); /* Mais escuro para destacar o Neon */
   color: white;
 `;
 
