@@ -1,65 +1,74 @@
 import { Typewriter } from "react-simple-typewriter";
+import { Buttons } from "../Button/buttons";
+import { Buttons2 } from "../Button/buttons2";
+import DarkVeil from "./DarkVeil"; 
 import { Carrousel } from "./Carrousel";
 import {
-  CarrouselText,
-  // CarrouselTextStrong,
-  EmpresasContainer,
   FirstButtonContainer,
   FirstContainer,
   FirstInfo,
-  FirstSub,
   FirstTitle,
   FirstWrapper,
+  DarkVeilContainer, CarrouselSection
 } from "./styles";
-import { Buttons } from "../Button/buttons";
-
 export const FirtsSection = () => {
   const typewriterWords = [
-    "Com Descoberta.",
-    "Com Estratégia.",
-    "Com Validação.",
-    "Com Resultado.",
+    "a Alta Performance",
+    "a Escalabilidade",
+    "o Resultado",
   ];
 
   return (
     <FirstWrapper>
+      {/* CAMADA DO FUNDO */}
+      <DarkVeilContainer>
+        <DarkVeil 
+          hueShift={-4} 
+          noiseIntensity={0} 
+          scanlineIntensity={0} 
+          speed={0.7} 
+          scanlineFrequency={0} 
+          warpAmount={1} 
+        />
+      </DarkVeilContainer>
+
+      {/* CAMADA DA FRENTE */}
       <FirstContainer>
         <FirstInfo>
           <FirstTitle data-aos="fade-right" data-aos-duration="700">
-            <div className="static-text">Da visão à inovação</div>
+            <div className="pre-title">Projete</div>
             <div className="dynamic-text">
               <span className="highlight">
                 <Typewriter
                   words={typewriterWords}
                   loop={0}
                   cursor
-                  cursorStyle="|"
-                  typeSpeed={111}
-                  deleteSpeed={77}
-                  delaySpeed={2222}
+                  cursorStyle={<span className="pink-cursor">|</span>}
+                  typeSpeed={90}
+                  deleteSpeed={50}
+                  delaySpeed={2000}
                 />
               </span>
             </div>
+            <div className="sub-title">que seu negócio merece.</div>
           </FirstTitle>
 
-          <FirstSub data-aos="fade-up-right" data-aos-duration="800">
-            Gerando o futuro das suas ideias em soluções digitais que inspiram,
-            inovam e lideram o mercado, do Discovery Estratégico à Evolução
-            Contínua.
-          </FirstSub>
-
           <FirstButtonContainer>
-            <Buttons txt="Inove conosco" />
+            <Buttons txt="Explorar Mais" />
+            <Buttons2 txt="Entre em contato" />
           </FirstButtonContainer>
         </FirstInfo>
 
-        <EmpresasContainer>
-          <CarrouselText>
-            Nossas soluções são moldadas por estratégia e tecnologias de escala
-            global, entregando inovação de impacto e criatividade.
-          </CarrouselText>
-          <Carrousel />
-        </EmpresasContainer>
+        {/* ESTRUTURA DO CARROSSEL COM TEXTO LATERAL */}
+        <CarrouselSection>
+          <div className="carrousel-text">
+            Além de uma software house, somos um studio de design criativo. Unimos Discovery tecnológico, UX de alta conversão e arquitetura de software sob medida para construir produtos estratégicos e escaláveis.
+          </div>
+          <div className="carrousel-track">
+            <Carrousel />
+          </div>
+        </CarrouselSection>
+
       </FirstContainer>
     </FirstWrapper>
   );

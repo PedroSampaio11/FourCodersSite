@@ -35,7 +35,7 @@ const StyledWrapper = styled.div`
       transform: translateY(0);
     }
     50% {
-      transform: translateY(-7.7px);
+      transform: translateY(-1px);
     }
     100% {
       transform: translateY(0);
@@ -50,7 +50,7 @@ const StyledButton = styled.button`
   letter-spacing: -1px;
   cursor: pointer;
   position: relative;
-  border-radius: 28px;
+  border-radius: 33px;
   overflow: hidden;
   transition: all 0.3s;
   font-family: "Onest" !important;
@@ -90,7 +90,8 @@ const StyledButton = styled.button`
   }
 
   @media (max-width: 932px) {
-    padding: 1.4rem 4rem;
-    font-size: 2.2rem;
+ padding: 1.5rem 2rem ;
+    font-size: 1.9rem;
+    border-radius: 22px;
   }
 `;

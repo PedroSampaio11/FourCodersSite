@@ -82,64 +82,64 @@ const ServiceCard: React.FC<{ card: CardData }> = ({ card }) => {
 export const Cards = () => {
   const cards: CardData[] = [
     {
-      title: "Inteligência Artificial & LLMs",
-      subtitle: "Automação e vanguarda tecnológica",
-      subtitle2: "Agentes Autônomos • Redução de Custos",
+      title: "Inteligência Artificial & LLMs:",
+      subtitle: "O Motor da Sua Vanguarda Tecnológica",
+      subtitle2: "Agentes autônomos • LLMs corporativos • IA sob medida • Redução de Custos",
       image: "./icons/software.svg",
       hoverImage: "./images/cards/ai.avif", 
       bgColor: "linear-gradient(180deg, #120B2E 0%, #1A104A 100%)",
       textColor: "#FFF9F6",
       subTextColor: "rgba(255, 255, 255, 0.75)",
       bottomText:
-        "Integramos IA sob medida para o seu ecossistema. Automatizamos processos operacionais críticos para colocar sua marca na liderança tecnológica.",
+        "Integramos IA sob medida para o seu ecossistema. Automatize processos operacionais críticos com agentes autônomos de última geração e alcance uma redução de custos sem precedentes. Posicione sua marca na liderança da era digital.",
     },
     {
-      title: "UX/UI Design de Conversão",
-      subtitle: "Interfaces magnéticas que geram vendas",
-      subtitle2: "Alta Fidelidade • Foco no Usuário",
+      title: "UX/UI Design de Conversão:",
+      subtitle: "A Ciência por Trás do 'Sim'",
+      subtitle2: "Design de conversão • CRO • Alta Fidelidade • Design de conversão ",
       image: "./icons/brain.svg",
       hoverImage: "./images/cards/ux.avif", // COLOQUE SUA IMAGEM AQUI
       bgColor: "linear-gradient(180deg, #283CAF 0%, #1d309a 100%)",
       textColor: "#FFF9F6",
       subTextColor: "rgba(255, 255, 255, 0.8)",
       bottomText:
-        "Design é a ciência do 'sim'. Unimos jornadas intuitivas a gatilhos de conversão para transformar visitantes em compradores desde o primeiro clique.",
+        "Criamos interfaces magnéticas focadas na jornada do usuário e na maximização de vendas. Unimos alta fidelidade visual a gatilhos de conversão para transformar visitantes em clientes fiéis. Design estratégico para marcas que não aceitam o comum.",
     },
     {
-      title: "Apps e Plataformas Web",
-      subtitle: "Ecossistemas de alta performance",
-      subtitle2: "React & TS • Código Limpo",
+      title: "Apps e Plataformas Web:",
+      subtitle: "Engenharia que Escala o seu Sucesso",
+      subtitle2: " Desenvolvimento Web • Software Sob Medida • Código Limpo • Sistemas Escaláveis",
       image: "./icons/smart.svg",
       hoverImage: "./images/cards/web.avif",  // COLOQUE SUA IMAGEM AQUI
       bgColor: "linear-gradient(180deg, #590FB7 0%, #3C0A7C 100%)",
       textColor: "#FFF9F6",
       subTextColor: "rgba(255, 249, 246, 0.85)",
       bottomText:
-        "Plataformas desenhadas para suportar alto volume de transações. Entregamos engenharia de ponta que acompanha o crescimento da sua empresa.",
+        "PDesenvolvemos ecossistemas de alta performance com React e TypeScript. Entregamos engenharia de ponta com código limpo, desenhada para suportar alto volume de transações e garantir a escalabilidade que o seu negócio exige.",
     },
     {
-      title: "Consultoria & Estratégia Tech",
-      subtitle: "Visão executiva para o negócio",
-      subtitle2: "Auditoria • Roadmap Técnico",
+      title: "Consultoria & Estratégia Tech:",
+      subtitle: "A Visão Executiva que Falta na sua Diretoria",
+      subtitle2: "CTO as a Service • Roadmap Tecnológico • Consultoria Tech Estratégica",
       image: "./icons/idea.svg",
       hoverImage: "./images/cards/consultoria.avif", // COLOQUE SUA IMAGEM AQUI
       bgColor: "linear-gradient(180deg, #F05A28 0%, #C83E12 100%)",
       textColor: "#FFF9F6",
       subTextColor: "rgba(255, 249, 246, 0.85)",
       bottomText:
-        "A visão técnica que falta na diretoria. Auditamos arquiteturas legadas e definimos o caminho mais rentável para o seu investimento digital.",
+        "Auditamos arquiteturas legadas e definimos o roadmap técnico mais rentável para o seu negócio. Com nosso CTO as a Service, sua empresa conta com liderança técnica sênior para alinhar tecnologia e estratégia corporativa com foco em inovação.",
     },
     {
-      title: "Ecossistema 360°",
-      subtitle: "Transformação digital definitiva",
-      subtitle2: "Reposicionamento • Design Premium • Engenharia End-to-End",
+      title: "Ecossistema 360°:",
+      subtitle: "A Transformação Digital Definitiva para sua Marca",
+      subtitle2: "Transformação Digital 360 • Branding • Engenharia End-to-End",
       image: "./icons/brain.svg",
       hoverImage: "./images/cards/social.avif",  // COLOQUE SUA IMAGEM AQUI
       bgColor: "linear-gradient(180deg, #ED145B 0%, #C20B44 100%)",
       textColor: "#FFF9F6",
       subTextColor: "rgba(255, 255, 255, 0.9)",
       bottomText:
-        "Nosso estúdio atua como o seu braço tecnológico em tempo integral. Assumimos toda a jornada de ponta a ponta: da interface magnética à infraestrutura de código. A solução definitiva para marcas que exigem um reposicionamento absoluto e de alto padrão.",
+        ": Atuamos como seu braço tecnológico em tempo integral. Assumimos toda a jornada: da interface magnética à infraestrutura de código escalável. A solução definitiva para marcas que exigem posicionamento absoluto e design premium.",
       isFullWidth: true,
     },
   ];
@@ -183,7 +183,7 @@ const CardStyled = styled.div<{
   overflow: hidden; /* CRÍTICO: corta a imagem se ela passar da borda */
   border-radius: 24px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-  padding: 3rem;
+  padding: 2rem;
   background: ${({ bgColor }) => bgColor};
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   

@@ -10,49 +10,10 @@ import { posts } from "../../data/blogPosts";
 const BlogSectionContainer = styled.section`
   width: 100%;
   padding: 4rem 2rem;
-  background: #000022;
+  background: transparent;
   position: relative;
   overflow: hidden;
   margin: 4rem 0 7rem 0;
-
-  /* Padrão de grade sutil */
-  &::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-image: linear-gradient(
-        rgba(255, 255, 255, 0.01) 1px,
-        transparent 1px
-      ),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
-    background-size: 60px 60px;
-    opacity: 0.4;
-    z-index: 0;
-  }
-
-  /* Gradiente sutil de fundo */
-  &::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: radial-gradient(
-        ellipse at top left,
-        rgba(237, 20, 92, 0.03) 0%,
-        transparent 50%
-      ),
-      radial-gradient(
-        ellipse at bottom right,
-        rgba(122, 112, 207, 0.02) 0%,
-        transparent 50%
-      );
-    z-index: 0;
-  }
 
   @media (max-width: 768px) {
     padding: 2rem 1rem;
@@ -81,23 +42,22 @@ const HeaderContainer = styled.div`
   }
 `;
 
+/* ===== DESIGN SYSTEM FOURCODERS ===== */
 const Title = styled.h2`
-  font-size: 6rem;
-  color: ${(props) => props.theme.colors.purple500};
-  padding: 1rem;
-  font-weight: bold;
+  font-size: 3.5rem; 
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: ${(props) => props.theme.colors.gray100 || "#ffffff"};
   margin: 0;
-  width: 77%;
   font-family: 'Onest', sans-serif;
 
-  @media (max-width: 768px) {
-    font-size: 2.5rem;
-  }
+  @media (min-width: 768px) { font-size: 4.5rem; }
+  @media (min-width: 1024px) { font-size: 5.5rem; }
 
-  @media (max-width: 480px) {
-       font-size: 3.4rem;
-    padding: 1rem;
-    width: 100%;
+  /* O PONTO ROSA */
+  .pink-dot {
+    color: #ed145b;
   }
 `;
 
@@ -289,7 +249,10 @@ export const BlogSection: React.FC = () => {
     <BlogSectionContainer>
       <ContentWrapper>
         <HeaderContainer>
-          <Title data-aos="fade-right" data-aos-duration="700">Aprenda com nosso estúdio criativo de tecnologia</Title>
+          {/* APLICANDO O DESIGN SYSTEM NO TÍTULO COM O PONTO ROSA */}
+          <Title data-aos="fade-right" data-aos-duration="700">
+            Insights do Studio<span className="pink-dot">.</span>
+          </Title>
 
           <NavigationContainer data-aos="fade-in" data-aos-duration="700">
             <NavButton onClick={handlePrev}>‹</NavButton>

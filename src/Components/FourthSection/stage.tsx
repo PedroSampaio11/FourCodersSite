@@ -24,7 +24,7 @@ const Stages = styled.div`
   box-sizing: border-box;
 
     @media screen and (min-width: 300px) and (max-width: 399px) {
-    padding: 1rem;
+    padding: 0.4rem ;
   }
   @media screen and (min-width: 400px) and (max-width: 932px) {
 
@@ -65,11 +65,14 @@ const StageSub = styled.h4`
   background-image: linear-gradient(to right, #FA4F4F, #ed145b, #720237);
   -webkit-background-clip: text;
   @media screen and (min-width: 300px) and (max-width: 399px) {
-    font-size: 2.8rem;
+    font-size: 2rem;
+    padding: 0.4rem;
+    margin: 0;
+    width: fit-content;
     
   }
   @media screen and (min-width: 400px) and (max-width: 932px) {
-    font-size: 4rem;
+    font-size: 3rem;
   }
 `;
 
@@ -83,9 +86,12 @@ const StageParagraph = styled.p`
   margin: 0;
   word-break: break-word;
 
-  @media (max-width: 932px) {
-    max-width: 100%;
+  @media (max-width: 700px) {
+    width: 100%;
+    max-width: fit-content;
+    padding: 1rem 0;
     padding-right: 0;
+    fontsize: 1.4rem !important;
   }
 `;
 

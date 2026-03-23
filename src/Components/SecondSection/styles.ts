@@ -1,78 +1,74 @@
 import styled from "styled-components";
+
 export const SecondContainer = styled.section`
-  margin: 0 auto;
-  max-width: 1350px;
-  padding: 4rem;
-  height: auto;
-  overflow: visible;
+  width: 100%;
+  padding: 6rem 5%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   position: relative;
   z-index: 100;
+  background: #000020; /* Mantendo a consistência do fundo escuro */
+  gap: 4rem; /* Controla perfeitamente o espaço entre Título, Cards e Botão */
 
-  @media (max-width: 932px) {
-    padding: 2rem 0.5rem;
-    width: 100%;
+  /* Responsivo: Tablet e Mobile */
+  @media (max-width: 1024px) {
+    padding: 5rem 1.5rem;
+    gap: 3rem;
   }
 `;
 
 export const TitleContainer = styled.div`
   display: flex;
-  align-items: center;
   flex-direction: column;
-  padding: 6rem 1rem;
-  margin: 0;
-  line-height: 1;
-  @media (max-width: 932px) {
-    text-align: center;
-    padding: 2rem 0;
+  align-items: center;
+  text-align: center;
+  /* Trava a largura do texto para elegância e leitura (UX) */
+  max-width: 800px; 
+  gap: 1.5rem; /* Substitui os antigos paddings e margins confusos */
+
+  /* A MÁGICA DA UX MOBILE AQUI */
+  @media (max-width: 768px) {
+    align-items: flex-start; /* Alinha os blocos de texto à esquerda no Flexbox */
+    text-align: left; /* Garante que as quebras de linha respeitem a esquerda */
   }
 `;
+
+/* ===== PADRÃO EXATO DO "QUEM SOMOS" ===== */
 
 export const Title = styled.h2`
-  font-size: 6rem;
-  color: ${(props) => props.theme.colors.purple500};
-  padding: 1rem;
-  font-weight: bold;
+  font-size: 3.5rem; 
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: ${(props) => props.theme.colors.gray100 || "#ffffff"};
   margin: 0;
-  @media screen and (max-width: 500px) {
-    font-size: 3.4rem;
-    padding: 1rem;
-    width: 100%;
-  }
-  @media (min-width: 501px) and(max-width: 932px) {
-    font-size: 3.8rem;
-    padding: 0.4rem;
-    width: 100%;
+
+  @media (min-width: 768px) { font-size: 4.5rem; }
+  @media (min-width: 1024px) { font-size: 5.5rem; }
+
+  /* PADRÃO DA MARCA: O Ponto Rosa */
+  .pink-dot {
+    color: #ed145b;
   }
 `;
+
 export const Subtitle = styled.p`
-  color: #A8A8C0;
-  font-weight: 400;
-  text-align: center;
-  word-wrap: break-word;
-  white-space: normal;
-  width: 80%;
-  padding: 1rem 7rem;
-  font-size: 1.9rem;
+  font-size: 1.25rem; /* 20px no mobile */
+  line-height: 1.6; 
+  color: ${(props) => props.theme.colors.gray600 || "#a0aec0"};
   margin: 0;
-  line-height: 1.33;
 
-  span {
-    color: ${(props) => props.theme.colors.gray600};
-    font-weight: bolder;
-  }
+  @media (min-width: 768px) { font-size: 1.5rem; } /* 24px no Tablet */
+  @media (min-width: 1024px) { font-size: 1.75rem; } /* 28px no Desktop */
 
-  @media (max-width: 932px) {
-    padding: 1rem 0.5rem;
-    font-size: 1.8rem;
-    width: 100%;
+  /* HIGHLIGHTS (Palavras em negrito) */
+  strong {
+    color: ${(props) => props.theme.colors.gray100 || "#ffffff"};
+    font-weight: 600;
   }
 `;
-
-
 
 export const BgImage = styled.img`
   position: absolute;
@@ -82,5 +78,6 @@ export const BgImage = styled.img`
   opacity: 0.44;
   left: -77px;
   bottom: -333px;
-  margin: 0 auto;
+  /* Recomendo usar object-fit caso essa imagem quebre em telas grandes */
+  object-fit: cover; 
 `;

@@ -1,21 +1,24 @@
 import React from "react";
 import styled from "styled-components";
-// IMPORTANTE: Ajuste o caminho de importação da sua órbita conforme a sua estrutura de pastas
+// IMPORTANTE: Mantenha o caminho correto do seu componente de órbita
 import OrbitingCircles from "../OrbitingCircles";
 
 export const TechsSection: React.FC = () => {
   return (
-    <SectionWrapper>
+    <SectionWrapper id="techs">
       <PremiumCard>
-        {/* O Cabeçalho com o Line Length perfeito para leitura */}
         <HeaderWrapper>
-          <Title data-aos="fade-right" data-aos-duration="700">Arquitetura Digital de Elite.</Title>
-          <Subtitle data-aos="fade-left" data-aos-duration="700">
-            Esqueça sistemas lentos e códigos legados. Nossa engenharia une as linguagens de programação mais modernas à infraestrutura em nuvem mais robusta do mercado. O resultado? Produtos digitais ultrarrápidos, à prova de falhas e prontos para dominar o seu setor.
+          <Title data-aos="fade-up" data-aos-duration="700">
+            Diferencial Técnico<span className="pink-dot">.</span>
+          </Title>
+          <Subtitle data-aos="fade-up" data-aos-duration="900">
+            Substituímos low-codes limitados por <strong>arquitetura real</strong>. 
+            Com React, Node, Next.js e IA, criamos produtos escaláveis em nuvens como 
+            <strong> AWS e Azure</strong>. Entregamos código-fonte, GitHub e 
+            documentação clara para o seu negócio crescer com <strong>autonomia</strong>.
           </Subtitle>
         </HeaderWrapper>
 
-        {/* Consumindo o componente da Órbita que já está inteligente e animado */}
         <OrbitContainer>
           <OrbitingCircles />
         </OrbitContainer>
@@ -25,35 +28,30 @@ export const TechsSection: React.FC = () => {
 };
 
 // ---------------------------------------------------------
-// Styled Components Premium
+// Styled Components Consolidados
 // ---------------------------------------------------------
 
 const SectionWrapper = styled.section`
   width: 100%;
-  padding: 4rem 2rem; /* Respiro externo da seção */
+  padding: 4rem 5%;
   display: flex;
   justify-content: center;
   align-items: center;
+  background: #000020; /* Fundo padrão da FourCoders */
 
   @media (max-width: 768px) {
-    padding: 2rem 1rem;
+    padding: 2rem 1.5rem;
   }
 `;
 
 const PremiumCard = styled.div`
   width: 100%;
   max-width: 1400px; 
-  
-  padding: 8rem 2rem; /* Espaçamento interno gigante para luxo visual */
+  padding: 4rem 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  overflow: hidden; /* Se a órbita vazar, corta suavemente aqui */
-
-  @media (max-width: 768px) {
-    padding: 5rem 1rem;
-    border-radius: 32px;
-  }
+  overflow: visible; /* Deixa o glow das órbitas respirar */
 `;
 
 const HeaderWrapper = styled.div`
@@ -61,45 +59,51 @@ const HeaderWrapper = styled.div`
   flex-direction: column;
   align-items: center;
   text-align: center;
-  max-width: 860px; /* Força a quebra de linha igual ao print */
-  margin-bottom: 1rem; /* Distância entre o texto e a órbita */
+  max-width: 900px; /* Line-length ideal para leitura sênior */
+  margin-bottom: 4rem; 
   gap: 1.5rem;
-  position: relative;
   z-index: 10;
+
+  /* A MÁGICA DA UX MOBILE AQUI */
+  @media (max-width: 768px) {
+    align-items: flex-start; /* Alinha os blocos de texto à esquerda no Flexbox */
+    text-align: left; /* Garante que as quebras de linha respeitem a esquerda */
+  }
 `;
 
+/* ===== CONSISTÊNCIA VISUAL FOURCODERS ===== */
+
 const Title = styled.h2`
-  font-size: 5.5rem;
+  font-size: 3.5rem; 
   font-weight: 700;
-  color: #ed145b;
-  letter-spacing: -0.03em;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: ${(props) => props.theme.colors.gray100 || "#ffffff"};
   margin: 0;
 
-  @media screen and (max-width: 777px) {
-    font-size: 3.4rem;
-    width: 100%;
-    margin: 0;
-  }
-      @media (min-width: 778px) and (max-width: 1200px) {
-      font-size: 4.4rem;
+  @media (min-width: 768px) { font-size: 4.5rem; }
+  @media (min-width: 1024px) { font-size: 5.5rem; }
+
+  /* O PONTO ROSA PADRÃO */
+  .pink-dot {
+    color: #ed145b;
   }
 `;
 
 const Subtitle = styled.p`
-  font-size: 1.94rem;
-  line-height: 1.33;
-  color: #A8A8C0; /* Cinza sofisticado para não brigar com o título */
+  font-size: 1.25rem; /* 20px mobile */
+  line-height: 1.6;
+  color: ${(props) => props.theme.colors.gray600 || "#A8A8C0"};
   font-weight: 400;
   margin: 0;
-  width: 99%; 
 
-  @media screen and (max-width: 777px) {
-    font-size: 1.8rem;
-    margin-bottom: 1rem;
-    width: 100%;
-  }
-    @media (min-width: 778px) and (max-width: 1200px) {
-      font-size: 2rem;
+  @media (min-width: 768px) { font-size: 1.5rem; }
+  @media (min-width: 1024px) { font-size: 1.75rem; }
+
+  /* DESTAQUES NO TEXTO */
+  strong {
+    color: ${(props) => props.theme.colors.gray100 || "#ffffff"};
+    font-weight: 600;
   }
 `;
 
@@ -110,10 +114,17 @@ const OrbitContainer = styled.div`
   align-items: center;
   position: relative;
   
-  /* Ajuste de altura mínima para garantir que os anéis não fiquem cortados verticalmente */
-  min-height: 600px; 
+  /* Altura para a órbita não achatar */
+  min-height: 450px; 
   
+  @media (min-width: 1024px) {
+    min-height: 700px;
+  }
+
   @media (max-width: 768px) {
-    min-height: 400px;
+    min-height: 350px;
+    /* Ajuste fino para o mobile não cortar os círculos externos */
+    transform: scale(0.85);
+    margin-top: -2rem;
   }
 `;

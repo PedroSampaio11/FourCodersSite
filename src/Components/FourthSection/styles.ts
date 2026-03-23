@@ -1,115 +1,123 @@
 import styled from "styled-components";
 
 export const FourthContainer = styled.section`
-  padding: 4.4rem;
-  height: auto;
   width: 100%;
-  @media (max-width: 932px) {
-    padding: 4.4rem 0.5rem;
-  }
+  padding: 6rem 5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #000020; /* Fundo padrão FourCoders */
   z-index: 20;
+
+  @media (max-width: 1024px) {
+    padding: 5rem 1.5rem;
+  }
 `;
 
 export const FourthTitleContainer = styled.div`
   display: flex;
-  align-items: center;
   flex-direction: column;
-  padding: 4.4rem 0;
-  margin: 0;
+  align-items: center;
+  text-align: center;
+  max-width: 900px;
+  gap: 1.5rem;
+  margin-bottom: 4rem; /* Respiro antes de iniciar a timeline */
 
-  @media (max-width: 932px) {
-    text-align: center;
+  /* A MÁGICA DA UX MOBILE APLICADA AQUI */
+  @media (max-width: 768px) {
+    align-items: flex-start; /* Alinha os blocos à esquerda */
+    text-align: left; /* Garante a leitura fluida */
   }
 `;
 
-export const FourthTitle = styled.h3`
-  font-size: 6rem;
-  padding: 0.5rem 1rem;
-  color: ${(props) => props.theme.colors.purple500};
-  font-style: italic;
-  font-weight: bold;
+/* ===== DESIGN SYSTEM FOURCODERS ===== */
+
+export const FourthTitle = styled.h2`
+  font-size: 3.5rem; 
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: ${(props) => props.theme.colors.gray100 || "#ffffff"};
   margin: 0;
-  line-height: 1;
-  @media screen and (max-width: 500px) {
-    font-size: 3.4rem;
-    padding: 1rem;
-    width: 100%;
-  }
-  @media (min-width: 501px) and(max-width: 932px) {
-    font-size: 3.8rem;
-    padding: 0.4rem;
-    width: 100%;
+
+  @media (min-width: 768px) { font-size: 4.5rem; }
+  @media (min-width: 1024px) { font-size: 5.5rem; }
+
+  /* O PONTO ROSA */
+  .pink-dot {
+    color: #ed145b;
   }
 `;
 
 export const FourthSub = styled.p`
-  color: ${(props) => props.theme.colors.gray600};
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: ${(props) => props.theme.colors.gray600 || "#A8A8C0"};
   font-weight: 400;
-  text-align: center;
-  word-wrap: break-word;
-  white-space: normal;
-  width: 80%;
-  padding: 1rem 7rem;
-  font-size: 1.9rem !important;
   margin: 0;
-  line-height: 1.33;
+
+  @media (min-width: 768px) { font-size: 1.5rem; }
+  @media (min-width: 1024px) { font-size: 1.75rem; }
+
   strong {
-    color: ${(props) => props.theme.colors.gray100};
-  }
-  @media (max-width: 932px) {
-    padding: 1rem 0.5rem;
-    font-size: 1.8rem;
-    width: 90%;
+    color: ${(props) => props.theme.colors.gray100 || "#ffffff"};
+    font-weight: 600;
   }
 `;
 
-export const StageContainer = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-direction: column;
-  gap: 7rem;
-  padding: 2rem 4rem;
-
-  @media (max-width: 932px) {
-    width: 100%;
-    padding: 2rem;
-  }
-`;
+/* ===== ESTRUTURA DO PROGRESSO ===== */
 
 export const ProgressContainer = styled.div`
   display: flex;
-  padding: 2rem 4rem;
-  justify-content: center;
-  margin-bottom: 7rem;
+  width: 100%;
+  max-width: 1200px; /* Limita a expansão em telas Ultra-Wide */
+  margin-bottom: 6rem;
 
-  @media (max-width: 932px) {
-    padding: 2rem 0.5rem;
-    margin-bottom: 1rem;
+  @media (max-width: 1024px) {
+    margin-bottom: 3rem;
   }
 `;
 
 export const ProgressBarContainer = styled.div`
-  width: 30%;
+  width: 15%; /* Reduzi a largura para a barra não empurrar muito os textos pro lado */
   display: flex;
   justify-content: center;
   padding: 2rem 0;
+
+  @media (max-width: 768px) {
+    width: 20%; /* Dá um pouco mais de área de clique/toque no mobile */
+  }
 `;
 
 export const ProgressBar = styled.div`
   height: 100%;
-  width: 8px;
-  background: linear-gradient(
-    120deg,
-    rgba(237, 20, 92, 0.22),
-    rgba(249, 92, 92, 0.22)
-  );
+  width: 6px; /* Barra ligeiramente mais fina e elegante */
+  background: rgba(255, 255, 255, 0.05); /* Fundo sutil para contrastar com o brilho */
   border-radius: 12px;
+  position: relative;
 `;
+
 export const ProgressBarColor = styled.div`
   background: linear-gradient(120deg, #ed145b, #fa4f4f);
-  box-shadow: 0 0 44px 4px rgba(237, 20, 92, 0.44);
+  box-shadow: 0 0 20px 2px rgba(237, 20, 92, 0.5); /* Glow ajustado para não "sujar" a tela */
   width: 100%;
-  transition: height 1s ease-in-out;
-  border-radius: 11px;
+  transition: height 0.6s cubic-bezier(0.25, 0.1, 0.25, 1); /* Transição mais suave e orgânica */
+  border-radius: 12px;
+  position: absolute;
+  top: 0;
+  left: 0;
+`;
+
+export const StageContainer = styled.div`
+  display: flex;
+  flex: 1; /* Ocupa o restante da tela à direita da barra */
+  justify-content: center;
+  flex-direction: column;
+  gap: 6rem; /* Distância de leitura confortável entre as etapas */
+  padding: 2rem 0;
+
+  @media (max-width: 768px) {
+    gap: 4rem;
+    padding: 1rem 0;
+  }
 `;

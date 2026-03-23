@@ -3,12 +3,12 @@ import styled from "styled-components";
 export const SeventhSectionContainer = styled.section`
   position: relative;
   overflow: hidden;
-  padding: 2rem 2rem;
+  padding: 7rem 2rem;
   display: flex;
   justify-content: space-between;
   margin-bottom: 2rem;
   margin-top: 6rem;
-  background-color: #000022;
+  background-color: transparent;
   z-index: 0;
 
   @media (max-width: 932px) {
@@ -45,7 +45,7 @@ export const SeventhSectionContainer = styled.section`
     inset: 0;
     background: linear-gradient(
       to bottom,
-      rgba(0, 0, 34, 0.8) 0%,
+      rgba(0, 0, 34, 0.0) 0%,
       rgba(0, 0, 34, 0) 40%,
       rgba(0, 0, 34, 0) 60%,
       rgba(0, 0, 34, 0.8) 100%
@@ -60,15 +60,15 @@ export const SeventhSectionContainer = styled.section`
   .blur-bg {
     position: absolute;
     z-index: -1;
-    width: 90rem;
-    height: 90rem;
-    bottom: -40rem;
+    width: 88rem;
+    height: 88rem;
+    top: 20rem;
     left: -40rem;
     background: radial-gradient(
       circle at 35% 65%,
-      rgba(237, 20, 91, 0.55) 0%,
-      rgba(108, 60, 207, 0.44) 30%,
-      rgba(148, 74, 87, 0.33) 60%,
+      rgba(237, 20, 91, 0.77) 0%,
+      rgba(108, 60, 207, 0.77) 30%,
+      rgba(148, 74, 87, 0.44) 60%,
       rgba(0, 0, 34, 0.2) 85%,
       rgba(0, 0, 34, 0) 100%
     );
@@ -235,6 +235,8 @@ export const AccordionCard = styled.div`
 `;
 
 export const AccordionCardTitle = styled.h5`
+lineheight: 1.33;
+font-size: 1.66rem;
   @media (max-width: 932px) {
     font-size: 1.8rem;
   }
@@ -243,7 +245,6 @@ export const AccordionCardTitle = styled.h5`
     font-size: 1.5rem;
   }
 
-  font-size: 1.8rem;
   font-weight: 600;
 `;
 
@@ -271,7 +272,7 @@ export const AccordionCardPreviewContainer = styled.div`
 export const AccordionCardContent = styled.div<{ active: boolean }>`
   opacity: ${({ active }) => (active ? "1" : "0")};
   height: ${({ active }) => (active ? "auto" : "0")};
-  font-size: 1.7rem;
+  font-size: 1.6rem;
   font-weight: 500;
   color: ${(props) => props.theme.colors.gray600};
   padding: 0 3rem ${({ active }) => (active ? "3rem" : 0)};
@@ -284,5 +285,6 @@ export const AccordionCardContent = styled.div<{ active: boolean }>`
 export const AccordionPreText = styled.p`
   font-size: 1.8rem;
   letter-spacing: 0.3rem;
+  line-height: 1.33;
   color: ${(props) => props.theme.colors.gray600};
 `;

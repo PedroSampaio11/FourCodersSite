@@ -1,6 +1,16 @@
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
 
-// Container principal da navbar
+// ============================================================
+// ANIMAÇÕES
+// ============================================================
+const borderLight = keyframes`
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+`;
+
+// ============================================================
+// O CONTAINER PRINCIPAL (Vidro Apple + Borda Especular)
+// ============================================================
 export const NavbarContainer = styled.nav`
   position: fixed;
   top: 2rem;
@@ -8,16 +18,54 @@ export const NavbarContainer = styled.nav`
   transform: translateX(-50%);
   z-index: 9999;
   height: 80px;
-  width: 70%;
+  width: 67%;
   max-width: 1200px;
-  border-radius: 50px;
-  background: rgba(26, 26, 46, 0.33);
-  backdrop-filter: blur(15px);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 100px; /* Geometria de pílula cravada */
+  
+  /* Base ultratransparente para não competir com o fundo */
+  background: rgba(255, 255, 255, 0.01); 
+  
+  /* Alto blur com saturação controlada para neutralidade */
+  backdrop-filter: blur(28px) saturate(110%);
+  -webkit-backdrop-filter: blur(28px) saturate(110%);
+  
+  /* Sombra de flutuação e Reflexo interno no topo */
+  box-shadow: 
+    0 20px 50px rgba(0, 0, 0, 0.2), 
+    inset 0 1px 0 rgba(255, 255, 255, 0.08); 
+
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 4rem;
+  padding: 0.4rem 4rem;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 100px;
+    padding: 1px; /* 1px cravado para máxima nitidez */
+    
+    /* Brilho de "aresta polida" */
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.099) 25%, 
+      rgba(255, 255, 255, 0) 50%,
+      rgba(255, 255, 255, 0.099) 75%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 200% auto;
+    
+    -webkit-mask: 
+      linear-gradient(#fff 0 0) content-box, 
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    
+    pointer-events: none; 
+    animation: ${borderLight} 8s linear infinite; 
+  }
 
   @media (max-width: 768px) {
     height: 70px;
@@ -27,29 +75,41 @@ export const NavbarContainer = styled.nav`
   }
 `;
 
-// Container do logo
+// ============================================================
+// LOGO
+// ============================================================
 export const LogoContainer = styled.div`
   display: flex;
   align-items: center;
+  justify-content: center;
   cursor: pointer;
-`;
+  flex-shrink: 0; /* Escudo 1: Impede que a Navbar amasse o logo no mobile */
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
-// Logo com quadrado rosa choque - EXATAMENTE como na imagem
-export const Logo = styled.img`
-  width: 40px;
-  height: 40px;
-
-  @media (max-width: 768px) {
-    width: 30px;
-    height: 30px;
+  &:hover {
+    transform: scale(1.01); /* Um feedback tátil mínimo ao passar o mouse */
   }
 `;
 
-// Container dos links de navegação - PERFEITAMENTE CENTRALIZADO
+export const Logo = styled.img`
+  height: 37px; /* Altura âncora para o Desktop */
+  width: auto; /* Escudo 2: A largura se adapta proporcionalmente */
+  object-fit: contain; /* Escudo 3: Proíbe qualquer achatamento ou esticamento */
+  display: block;
+
+  @media (max-width: 768px) {
+    height: 32px; /* Reduz a altura suavemente no mobile */
+    width: auto; /* Mantém a proporção intacta */
+  }
+`;
+
+// ============================================================
+// NAVEGAÇÃO CENTRAL (Menu Desktop)
+// ============================================================
 export const NavigationContainer = styled.div`
   display: flex;
   align-items: center;
-  gap: 1.4rem;
+  gap: 0.2rem; /* Gap reduzido porque o NavLink agora tem padding interno */
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
@@ -59,120 +119,194 @@ export const NavigationContainer = styled.div`
   }
 `;
 
-// Links de navegação
 export const NavLink = styled.button`
-  background: none;
+  background: transparent;
   border: none;
-  color: ${({ theme }) => theme.colors.gray100};
-  font-size: 1.7rem;
-  font-weight: 400 !important;
+  font-size: 1.55rem; 
+  font-weight: 500; 
   font-family: "Manrope", sans-serif;
+  color: rgba(255, 255, 255, 0.65); /* Tom "muted" elegante */
+  
+  padding: 0.6rem 1rem;
+  border-radius: 100px; /* Hover em formato de pílula */
   cursor: pointer;
-  transition: all 0.3s ease-in-out;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
   &:hover {
-    color: ${({ theme }) => theme.colors.purple500};
-    font-weight: 500 !important;
- 
+    color: #F1f1f1; 
+    background: rgba(255, 255, 255, 0.011); /* Acende a pílula de vidro atrás do texto */
+  }
+
+  /* Estado ativo (Opcional, caso use no React Router) */
+  &.active {
+    color: #f1f1f1;
+    background: rgba(255, 255, 255, 0.1);
   }
 `;
-// Container dos botões da direita
+
+// ============================================================
+// BOTÕES DA DIREITA (Desktop)
+// ============================================================
 export const RightContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 2rem;
 `;
 
-// Botão "Vamos Conectar" - EXATAMENTE como na imagem
 export const ConnectButton = styled.button`
-  background: linear-gradient(135deg, #ed145b,rgb(246, 22, 96));
-  border: none;
-  border-radius: 17px;
-  padding: 1.2rem 3rem;
-  color: ${({ theme }) => theme.colors.gray100};
-  font-size: 1.6rem;
-  font-weight: 600;
-  font-family: "Manrope", sans-serif;
+  /* Fundo translúcido premium */
+  background: rgba(255, 255, 255, 0.03); 
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  /* Borda de 1px ultra fina e quase transparente */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 100px;
+  
+  /* Proporções exatas para Navbar (compacto e elegante) */
+  padding: 1rem 2rem; 
+  
+  /* Tipografia sutil */
+  color: #ffffff;
+  font-size: 1.22rem; /* Aproximadamente 16px */
+  font-weight: 500; 
+  font-family: "Onest", sans-serif;
+  letter-spacing: 0.02em;
+  
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(237, 20, 91, 0.11);
 
   &:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 6px 20px rgba(237, 20, 91, 0.1);
+    /* O botão "acende" suavemente sem piscar */
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
   }
 
   @media (max-width: 1024px) {
-    display: none;
-  }
-
-  @media (max-width: 768px) {
-    padding: 1rem 2.5rem;
-    font-size: 1.4rem;
+    display: none; /* Some no mobile/tablet para abrir espaço para o menu hambúrguer */
   }
 `;
 
-// Seletor de idioma - EXATAMENTE como na imagem
-export const LanguageSelector = styled.button`
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: rgba(26, 26, 46, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: ${({ theme }) => theme.colors.gray100};
-  font-size: 1.4rem;
-  font-weight: 600;
-  font-family: "Manrope", sans-serif;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+// export const LanguageSelector = styled.button`
+//   width: 50px;
+//   height: 50px;
+//   border-radius: 50%;
+//   background: rgba(26, 26, 46, 0.9);
+//   border: 1px solid rgba(255, 255, 255, 0.2);
+//   color: ${({ theme }) => theme.colors?.gray100 || "#FFF"};
+//   font-size: 1.4rem;
+//   font-weight: 600;
+//   font-family: "Manrope", sans-serif;
+//   cursor: pointer;
+//   transition: all 0.3s ease;
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
 
-  &:hover {
-    background: rgba(237, 20, 91, 0.2);
-    border-color: ${({ theme }) => theme.colors.purple500};
-  }
+//   &:hover {
+//     background: rgba(237, 20, 91, 0.2);
+//     border-color: #ed145b; /* Usando o magenta da marca direto no hover */
+//   }
 
-  @media (max-width: 768px) {
-    width: 40px;
-    height: 40px;
-    font-size: 1.2rem;
-  }
-`;
+//   @media (max-width: 768px) {
+//     width: 40px;
+//     height: 40px;
+//     font-size: 1.2rem;
+//   }
+// `;
 
-// Menu hamburger para mobile
-export const MobileMenuButton = styled.button`
-  display: none;
+// ============================================================
+// ESTRUTURA MOBILE
+// ============================================================
+// ============================================================
+// BOTÃO MENU HAMBURGUER ANIMADO (Pure CSS, sem ícones externos)
+// ============================================================
+// ============================================================
+// BOTÃO MENU HAMBURGUER ANIMADO (Padrão Uiverse + React State)
+// ============================================================
+// ============================================================
+// BOTÃO MENU HAMBURGUER ANIMADO (Padrão Uiverse + REDUZIDO)
+// ============================================================
+// ============================================================
+// BOTÃO MENU HAMBURGUER ANIMADO (Corrigido para sumir no Desktop)
+// ============================================================
+export const MobileMenuButton = styled.button<{ $isOpen: boolean }>`
+  /* 1. ESCONDIDO NO DESKTOP POR PADRÃO */
+  display: none; 
+  
   background: none;
   border: none;
-  color: ${({ theme }) => theme.colors.gray100};
-  font-size: 2.5rem;
   cursor: pointer;
+  
+  width: 30px;  
+  height: 30px; 
+  
+  position: relative;
+  z-index: 10000;
+  padding: 0;
+  
+  /* Mantemos as regras de alinhamento prontas para quando ele aparecer */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px; 
+  
+  transition-duration: 0.5s;
+  transform: ${({ $isOpen }) => ($isOpen ? "rotate(180deg)" : "rotate(0deg)")};
 
+  /* 2. SÓ APARECE EM TELAS MENORES QUE 1024px */
   @media (max-width: 1024px) {
+    display: flex; /* Aqui ele acorda e organiza as linhas! */
+  }
+
+  span {
     display: block;
+    height: 2px; 
+    background-color: #FFF9F6;
+    border-radius: 4px;
+    transition-duration: 0.5s;
+    position: ${({ $isOpen }) => ($isOpen ? "absolute" : "relative")};
+  }
+
+  span:nth-child(1) {
+    width: ${({ $isOpen }) => ($isOpen ? "100%" : "70%")};
+    transform: ${({ $isOpen }) => ($isOpen ? "rotate(45deg)" : "rotate(0deg)")};
+  }
+
+  span:nth-child(2) {
+    width: 100%;
+    transition-duration: 0.8s;
+    transform: ${({ $isOpen }) => ($isOpen ? "scaleX(0)" : "scaleX(1)")};
+  }
+
+  span:nth-child(3) {
+    width: ${({ $isOpen }) => ($isOpen ? "100%" : "70%")};
+    transform: ${({ $isOpen }) => ($isOpen ? "rotate(-45deg)" : "rotate(0deg)")};
   }
 `;
-
-// Menu mobile expandido
 export const MobileMenu = styled.div<{ isOpen: boolean }>`
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  background: rgba(26, 26, 46, 0.44);
-  backdrop-filter: blur(15px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(3, 0, 20, 0.55); /* Escureci levemente para melhor leitura no mobile */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   display: ${({ isOpen }) => (isOpen ? "flex" : "none")};
   flex-direction: column;
   gap: 2rem;
   justify-content: center;
   align-items: center;
-  padding: 2rem 0 0 0;
-  z-index: 9998;
+  padding: 10rem 0 4rem 0; /* Padding top maior para não sobrepor a Navbar original */
+  z-index: 9998; /* Fica 1 nível abaixo da Navbar original */
   min-height: 55vh;
-  border-radius: 44px;
+  border-radius: 0 0 44px 44px; /* Arredonda apenas embaixo no mobile */
 
   @media (min-width: 1025px) {
     display: none;
@@ -182,26 +316,26 @@ export const MobileMenu = styled.div<{ isOpen: boolean }>`
 export const MobileNavLink = styled.button`
   background: none;
   border: none;
-  color: ${({ theme }) => theme.colors.gray100};
-  font-size: 2rem;
-  font-weight: 400;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 2.2rem;
+  font-weight: 500;
   font-family: "Manrope", sans-serif;
   cursor: pointer;
-  text-align: left;
+  text-align: center;
   padding: 1rem 0;
   transition: color 0.3s ease;
 
   &:hover {
-    color: ${({ theme }) => theme.colors.purple500};
+    color: #FFF;
   }
 `;
 
 export const MobileConnectButton = styled.button`
   background: linear-gradient(135deg, #ed145b, #d10f43);
   border: none;
-  border-radius: 30px;
-  padding: 1.5rem 2.5rem;
-  color: ${({ theme }) => theme.colors.gray100};
+  border-radius: 100px; /* Geometria da pílula mantida no mobile */
+  padding: 1.5rem 3.5rem;
+  color: #FFF;
   font-size: 1.6rem;
   font-weight: 600;
   font-family: "Manrope", sans-serif;
@@ -210,7 +344,7 @@ export const MobileConnectButton = styled.button`
   margin-top: 1rem;
 
   &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(237, 20, 91, 0.4);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(237, 20, 91, 0.1);
   }
 `;

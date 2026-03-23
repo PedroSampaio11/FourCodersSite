@@ -40,22 +40,28 @@ const basePanel = `
   gap: 2rem;
   padding: 2rem;
   font-size: 3rem;
-  text-align: center; /* Erro de sintaxe corrigido */
+  text-align: center;
   font-weight: bold;
   scroll-snap-align: start;
   
   @media (max-width: 500px) {
     min-width: 100vw;
     height: 50vh;
-    padding: 2rem 1rem; /* Padding reduzido para mais espaço */
-    font-size: 2.5rem; /* Aumentado para melhor legibilidade */
+    padding: 2rem 1rem;
+    font-size: 2.5rem;
     gap: 1.5rem;
+  }
+
+  /* REGRA DO PONTO ROSA ADICIONADA AQUI NO BASE */
+  .pink-dot {
+    color: #ed145b;
+    -webkit-text-fill-color: #ed145b !important; /* Burlar o transparent dos gradients */
   }
 `;
 
 export const Panel = styled.div`
   ${basePanel}
-  background: linear-gradient(145deg, #000033a4, #0000104e); /* Mais escuro para destacar o Neon */
+  background: linear-gradient(145deg, #000033a4, #0000104e);
   color: white;
 `;
 
@@ -73,7 +79,7 @@ export const Panel3 = styled.div`
   color: black;
 
   @media (max-width: 768px) {
-    background: #000022; /* Mantemos o contraste no mobile */
+    background: #000022;
     color: white;
   }
 `;
@@ -85,6 +91,11 @@ export const Panel4 = styled.div`
 
   p {
     color: #000022;
+  }
+
+  /* No painel rosa, o ponto pode ser azul escuro ou branco para dar contraste */
+  .pink-dot {
+    -webkit-text-fill-color: #000022 !important;
   }
 `;
 

@@ -9,7 +9,6 @@ import {
   MobileMenuButton,
   MobileMenu,
   MobileNavLink,
-  MobileConnectButton,
 } from "./styles";
 import { NavbarProps } from "./types";
 import { useSmoothScroll } from "./hooks/useSmoothScroll";
@@ -64,7 +63,7 @@ export const NewNavbar: React.FC<NavbarProps> = ({ className }) => {
       <NavbarContainer className={className}>
         {/* 3. CORREÇÃO: Logo agora usa a função correta handleLogoClick */}
         <LogoContainer onClick={handleLogoClick}>
-          <Logo src="/logo.svg" alt="Logo" />
+          <Logo src="/logow.png" alt="Logo" />
         </LogoContainer>
 
         {/* Links de navegação - Desktop - CENTRALIZADOS */}
@@ -73,12 +72,16 @@ export const NewNavbar: React.FC<NavbarProps> = ({ className }) => {
         </NavigationContainer>
 
         {/* Container da direita */}
-        <RightContainer>
+    <RightContainer>
           {/* Botão Conectar - Desktop */}
           <ConnectButtonComponent />
 
-          {/* Botão menu mobile */}
-          <MobileMenuButton onClick={toggleMobileMenu}>☰</MobileMenuButton>
+          {/* Botão menu mobile (AGORA COM AS 3 LINHAS ANIMADAS) */}
+          <MobileMenuButton $isOpen={isMobileMenuOpen} onClick={toggleMobileMenu}>
+            <span />
+            <span />
+            <span />
+          </MobileMenuButton>
         </RightContainer>
       </NavbarContainer>
 
@@ -92,9 +95,10 @@ export const NewNavbar: React.FC<NavbarProps> = ({ className }) => {
             {item.label}
           </MobileNavLink>
         ))}
-        <MobileConnectButton onClick={() => handleNavigate("contact")}>
-          Vamos Conectar
-        </MobileConnectButton>
+  
+        <ConnectButtonComponent onClick={() => handleNavigate("contact")} >
+
+        </ConnectButtonComponent>
       </MobileMenu>
     </>
   );

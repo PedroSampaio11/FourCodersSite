@@ -50,7 +50,7 @@ export const Info = styled.div`
 
 export const Text = styled.h2`
   font-size: 8rem;
-  letter-spacing: -2.2px;
+  letter-spacing: -2px;
   font-weight: 500;
   color: #fff6f6;
   text-align: center;

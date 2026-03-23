@@ -154,7 +154,7 @@ const HeroSection = styled.section`
   margin: 0 auto;
 
   @media (max-width: 768px) {
-    padding: 12rem 4rem 6rem;
+    padding: 12rem 2rem 6rem;
     gap: 4rem;
     flex-direction: column;
   }
@@ -162,38 +162,43 @@ const HeroSection = styled.section`
 
 const HeroContent = styled.div`
   flex: 1;
-  text-align: center;
-
-  @media (min-width: 768px) {
-    text-align: left;
-  }
+  text-align: left; /* Garante UX fluida em todos os dispositivos */
 `;
+
+/* ===== DESIGN SYSTEM FOURCODERS ===== */
 
 const HeroTitle = styled.h1`
   font-family: "Onest", sans-serif;
-  font-size: 4.4rem;
-  font-weight: bold;
+  font-size: 3.5rem; 
+  font-weight: 700;
   line-height: 1.1;
+  letter-spacing: -0.04em;
   margin-bottom: 2rem;
-  color: ${({ theme }) => theme?.colors?.white || "#ffffff"};
+  color: ${(props) => props.theme.colors.gray100 || "#ffffff"};
 
-  .highlight {
-    color: ${({ theme }) => theme?.colors?.purple500 || "#a855f7"};
-  }
+  @media (min-width: 768px) { font-size: 4.5rem; }
+  @media (min-width: 1024px) { font-size: 5.5rem; }
 
-  @media (max-width: 768px) {
-    font-size: 3.2rem;
+  /* O PONTO ROSA PADRÃO */
+  .pink-dot {
+    color: #ed145b;
   }
 `;
 
 const HeroSubtitle = styled.p`
-  font-size: 1.9rem;
-  color: ${({ theme }) => theme?.colors?.gray600 || "#A8A8C0"};
-  line-height: 1.33;
-  max-width: 500px;
+  font-size: 1.25rem; 
+  line-height: 1.6;
+  color: ${(props) => props.theme.colors.gray600 || "#A8A8C0"};
+  font-weight: 400;
+  margin: 0;
+  max-width: 600px;
 
-  @media (max-width: 768px) {
-    font-size: 1.6rem;
+  @media (min-width: 768px) { font-size: 1.5rem; }
+  @media (min-width: 1024px) { font-size: 1.75rem; }
+
+  strong {
+    color: ${(props) => props.theme.colors.gray100 || "#ffffff"};
+    font-weight: 600;
   }
 `;
 
@@ -295,7 +300,6 @@ const CardDescription = styled.p`
   flex-grow: 1;
 `;
 
-// Botão Refatorado com o SVG inteligente
 const LearnMoreButton = styled.span`
   display: inline-flex;
   align-items: center;
@@ -368,9 +372,9 @@ const Case = () => {
       {/* Hero Section */}
       <HeroSection>
         <HeroContent>
+          {/* APLICANDO O PONTO ROSA NA CHAMADA */}
           <HeroTitle data-aos="right" data-aos-duration="700">
-            Cases que realmente fazem a diferença
-            <span className="highlight">.</span>
+            Cases que realmente fazem a diferença<span className="pink-dot">.</span>
           </HeroTitle>
           <HeroSubtitle data-aos="fade-left" data-aos-duration="700">
             Reduzimos riscos e aceleramos o seu crescimento através de

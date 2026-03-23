@@ -22,39 +22,29 @@ export const SeventhSection: React.FC = () => {
 
   const questions = [
     {
-      title: "What types of projects do you develop?",
+      title: "O que diferencia a FourCoders de uma agência de UX ou fábrica de software comum?",
       content:
-        "Desenvolvemos soluções digitais completas e personalizadas, que vão desde aplicativos mobile e plataformas web de alta performance até sistemas complexos, automações e consultoria estratégica. Nosso foco é em design, inovação e resultados que impulsionam seu negócio.",
+        "A maioria das agências foca apenas no visual (UX/UI) ou apenas no código. Como um Studio, entregamos uma Engenharia de Alta Performance integrada à estratégia de negócio. Unimos design de conversão a um código limpo (React/Node) e auditável, garantindo que o software seja um patrimônio real da sua empresa, e não apenas um sistema funcional.",
     },
     {
-      title: "Do you only serve technology companies?",
+      title: "Vocês trabalham com empresas em estágio inicial ou Startups?",
       content:
-        "Não! Nosso slogan 'Not only for coders' reflete exatamente isso. Atendemos empresas de diversos segmentos que buscam se destacar com soluções digitais eficientes, criativas e bem-estruturadas, independentemente da área de atuação.",
+        "Sim. Oferecemos o modelo de CTO as a Service, que permite que startups acessem liderança técnica sênior para definir roadmaps rentáveis sem o custo de uma contratação fixa de alto nível. Além disso, nosso processo de Discovery é ideal para validar ideias rapidamente, reduzindo desperdícios e encurtando o caminho para o sucesso.",
     },
     {
-      title: "How long does a project take to be delivered?",
+      title: "A FourCoders pode nos ajudar a redesenhar e modernizar um software legado?",
       content:
-        "O prazo de desenvolvimento varia conforme a complexidade e o escopo do projeto. Um site institucional pode levar algumas semanas, enquanto um aplicativo ou software personalizado exige mais tempo. Trabalhamos com metodologias ágeis para garantir entregas eficientes e transparentes.",
+        "Com certeza. Somos especialistas em Modernização de Sistemas, transformando arquiteturas antigas em soluções modernas em nuvem (AWS/GCP). Nosso foco é eliminar débitos técnicos e garantir que seu software seja escalável, seguro e esteja em total conformidade com a LGPD.",
     },
     {
-      title: "What is FourCoders' differential?",
+      title: "Qual processo devo esperar ao contratar o Studio para um projeto ponta a ponta?",
       content:
-        "Somos um Studio Criativo de Tecnologia. Isso significa que unimos engenharia de ponta, design imersivo e estratégia inteligente para criar soluções digitais com identidade, propósito e alto impacto, feitas sob medida para posicionar sua marca no futuro.",
+        "Você passará pelo nosso Ecossistema 360°. Isso inclui o Discovery Estratégico (para mitigar riscos), Arquitetura de Experiência (Design Premium) e Digital Crafting (Engenharia end-to-end). Tudo é gerido por Sprints quinzenais, garantindo transparência, documentação técnica rigorosa e entregas constantes de valor.",
     },
     {
-      title: "What technologies do you use?",
+      title: "Como vocês garantem que o sistema suporte um alto volume de usuários?",
       content:
-        "Trabalhamos com as tecnologias mais modernas e robustas do mercado, como React Native, Next.js, Node.js, Python, entre outras. A escolha da stack é sempre estratégica para garantir a performance, escalabilidade e segurança ideais para o seu projeto.",
-    },
-    {
-      title: "What is the Discovery process?",
-      content:
-        "O Discovery é essencial para qualquer projeto que busca inovação e resultados concretos. É recomendado para quem tem uma ideia de produto, mas precisa de validação de mercado, clareza sobre o escopo e segurança para investir. Ele garante que sua solução digital será construída com propósito e direcionamento.",
-    },
-    {
-      title: "Do you work with an MVP (Minimum Viable Product)?",
-      content:
-        "Sim. O conceito de MVP está no centro da nossa metodologia ágil. Após a fase de Discovery, definimos as funcionalidades essenciais para construir a primeira versão do seu produto, garantindo um lançamento rápido e eficiente. Isso permite validar a ideia com usuários reais e evoluir a solução de forma inteligente e gradual.",
+        "Utilizamos uma stack tecnológica de vanguarda, com Node.js para escalabilidade em tempo real e infraestrutura elástica em nuvem. Nossa engenharia de ponta é desenhada para suportar alto volume de transações com baixa latência global, assegurando que sua plataforma cresça sem gargalos técnicos.",
     },
   ];
 

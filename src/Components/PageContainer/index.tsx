@@ -9,6 +9,6 @@ export const PageContainer = styled.div`
   padding: 0 0;
   background: ${({ theme }) => theme.colors.background};
   @media (max-width: 1180px) {
-    padding: 0 1rem;
+    padding: 0 ;
   }
 `;

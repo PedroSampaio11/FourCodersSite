@@ -22,7 +22,7 @@ export const TenthSection = () => {
           data-aos-duration="700"
           onClick={() => navigate("/redirect")}
         >
-          Crie seu futuro conosco
+          Fale com nosso time
         </Button>
       </Container>
     </TenthSectionContainer>

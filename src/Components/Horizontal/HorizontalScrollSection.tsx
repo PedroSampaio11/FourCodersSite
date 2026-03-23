@@ -111,56 +111,58 @@ const HorizontalScrollSection: React.FC = () => {
     };
   }, []);
 
-  return (
-    <ScrollWrapper ref={containerRef}>
-      <ScrollContent ref={horizontalRef}>
-        <Panel className="mobile-panel">
-          <h2>
-            <GradientText>Creative DNA.</GradientText>
-          </h2>
-          <Sub>
-            Aqui a inovação é nossa assinatura. Transformamos visões em soluções
-            digitais de excelência que redefinem o mercado.
-          </Sub>
-        </Panel>
+return (
+  <ScrollWrapper ref={containerRef}>
+    <ScrollContent ref={horizontalRef}>
+      
+      {/* PAINEL 1: Discovery */}
+      <Panel className="mobile-panel">
+        <h2>
+          <GradientText>Discovery<span className="pink-dot">.</span></GradientText>
+        </h2>
+        <Sub>
+          <strong>O Filtro que Evita 75% das Falhas.</strong> Empresas que realizam um Discovery estruturado reduzem em até 75% o risco de cancelamento do projeto por falta de aderência ao mercado.
+        </Sub>
+      </Panel>
 
-        <Panel2 className="mobile-panel">
-          <h2>
-            <WhiteText>Strategic Partnership.</WhiteText>
-          </h2>
-          <Sub>
-            Seu desafio, nossa cocriação estratégica. Somos parceiros integrais,
-            desde a concepção à construção e evolução do valor duradouro para o
-            seu negócio.
-          </Sub>
-        </Panel2>
+      {/* PAINEL 2: IAs */}
+      <Panel2 className="mobile-panel">
+        <h2>
+          <WhiteText>IA & Performance<span className="pink-dot">.</span></WhiteText>
+        </h2>
+        <Sub>
+          <strong>IAs que Pagam o Investimento.</strong> Desenvolvemos LLMs personalizados para automatizar decisões e acelerar qualificar dados para decisões e processos em até 3x.
+        </Sub>
+      </Panel2>
 
-        <Panel3 className="mobile-panel">
-          <h2>
-            <PinkText>Future-Proof Solutions.</PinkText>
-          </h2>
-          <Sub>
-            Construímos o futuro, hoje. Nossas soluções são inteligentes,
-            escaláveis e resilientes, prontas para os desafios de amanhã.
-            Inovação feita para evoluir.
-          </Sub>
-        </Panel3>
+      {/* PAINEL 3: Design/UX */}
+      <Panel3 className="mobile-panel">
+        <h2>
+          <PinkText>UX de Conversão<span className="pink-dot">.</span></PinkText>
+        </h2>
+        <Sub>
+          <strong>Design de Experiência e Interfaces.</strong> Empresas que não investem em UX perdem até 88% dos seus usuários após uma única experiência ruim.
+        </Sub>
+      </Panel3>
 
-        <Panel4 className="mobile-panel">
-          <h2>
-            <DarkBlueText>Impact & Results.</DarkBlueText>
-          </h2>
-          <Sub>
-            Foco em resultados exponenciais. Suas ideias impulsionadas em
-            crescimento e impacto real, redefinindo sua liderança no mercado.
-          </Sub>
-          <CTAButton onClick={() => navigate("/redirect")}>
-            Let's Talk
-          </CTAButton>
-        </Panel4>
-      </ScrollContent>
-    </ScrollWrapper>
-  );
+      {/* PAINEL 4: Escala/CTA */}
+      <Panel4 className="mobile-panel">
+        <h2>
+          <DarkBlueText>Escala e Autonomia<span className="pink-dot">.</span></DarkBlueText>
+        </h2>
+        <Sub>
+          <DarkBlueText>
+            <strong>Sua Operação Pronta para Escalar.</strong> Projetos sem documentação e descoberta claras têm 3x mais chances de colapso durante a escala.
+          </DarkBlueText>
+        </Sub>
+        <CTAButton onClick={() => navigate("/redirect")}>
+          Let's Talk
+        </CTAButton>
+      </Panel4>
+
+    </ScrollContent>
+  </ScrollWrapper>
+);
 };
 
 export default HorizontalScrollSection;
