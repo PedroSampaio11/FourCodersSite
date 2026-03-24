@@ -9,14 +9,13 @@ import { posts } from "../../data/blogPosts";
 
 const BlogSectionContainer = styled.section`
   width: 100%;
-  padding: 4rem 2rem;
+  padding: 6rem 2rem 2rem 2rem;
   background: transparent;
   position: relative;
   overflow: hidden;
-  margin: 4rem 0 7rem 0;
 
   @media (max-width: 768px) {
-    padding: 2rem 1rem;
+    padding:  4rem 1rem !important;
     margin: 0;
   }
 `;
@@ -26,6 +25,7 @@ const ContentWrapper = styled.div`
   margin: 0 auto;
   position: relative;
   z-index: 1;
+
 `;
 
 const HeaderContainer = styled.div`
@@ -67,8 +67,14 @@ const NavigationContainer = styled.div`
   align-items: center;
 
   @media (max-width: 768px) {
-    align-self: flex-end;
-    gap: 0.75rem;
+    /* A arquitetura perfeita e sem margem para erro: */
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%; /* Ocupa toda a base do ContentWrapper */
+    justify-content: center; /* O Flexbox cuida da centralização milimétrica */
+    gap: 1.5rem;
+    z-index: 10;
   }
 `;
 
@@ -134,9 +140,9 @@ const NavButton = styled.button`
   }
 
   @media (max-width: 768px) {
-    width: 44px;
-    height: 44px;
-    font-size: 17px;
+    width: 55px;
+    height: 55px;
+    font-size: 18px;
   }
 `;
 
@@ -167,6 +173,7 @@ const SwiperContainer = styled.div`
 
   @media (max-width: 768px) {
     height: 530px;
+    margin-bottom: 0; /* Zerado para não somar com o padding do wrapper e empurrar os botões pra longe */
 
     .swiper-slide {
       width: 100% !important;

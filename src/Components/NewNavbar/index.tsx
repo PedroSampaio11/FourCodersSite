@@ -22,22 +22,23 @@ export const NewNavbar: React.FC<NavbarProps> = ({ className }) => {
 
   const { scrollToSection } = useSmoothScroll();
 
-  // 1. CORREÇÃO: Função reconstruída corretamente (substituindo o "coif" quebrado)
   const handleNavigate = (sectionId: string) => {
     if (sectionId === "cases") {
       // Para cases, navegar para a página /cases
       navigate("/cases");
+    } else if (sectionId === "form") {
+      // Direciona o botão de conectar direto para a página do FormPrincipal
+      navigate("/form");
     } else if (location.pathname === "/") {
       // Estamos na home, usar scroll suave
       scrollToSection(sectionId);
     } else {
-      // Estamos em outra página (ex: /case), navegar de volta para home com a âncora
+      // Estamos em outra página, navegar de volta para home com a âncora
       navigate(`/#${sectionId}`);
     }
     setIsMobileMenuOpen(false); // Fechar menu mobile após navegação
   };
 
-  // 2. CORREÇÃO: Lógica do Logo para voltar ao topo ou ir para a Home limpa
   const handleLogoClick = () => {
     if (location.pathname === "/") {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -61,7 +62,6 @@ export const NewNavbar: React.FC<NavbarProps> = ({ className }) => {
   return (
     <>
       <NavbarContainer className={className}>
-        {/* 3. CORREÇÃO: Logo agora usa a função correta handleLogoClick */}
         <LogoContainer onClick={handleLogoClick}>
           <Logo src="/logow.png" alt="Logo" />
         </LogoContainer>
@@ -72,11 +72,11 @@ export const NewNavbar: React.FC<NavbarProps> = ({ className }) => {
         </NavigationContainer>
 
         {/* Container da direita */}
-    <RightContainer>
-          {/* Botão Conectar - Desktop */}
-          <ConnectButtonComponent />
+        <RightContainer>
+          {/* Botão Conectar - Desktop (AGORA COM FUNÇÃO DE CLIQUE) */}
+          <ConnectButtonComponent onClick={() => handleNavigate("form")} />
 
-          {/* Botão menu mobile (AGORA COM AS 3 LINHAS ANIMADAS) */}
+          {/* Botão menu mobile */}
           <MobileMenuButton $isOpen={isMobileMenuOpen} onClick={toggleMobileMenu}>
             <span />
             <span />
@@ -96,9 +96,8 @@ export const NewNavbar: React.FC<NavbarProps> = ({ className }) => {
           </MobileNavLink>
         ))}
   
-        <ConnectButtonComponent onClick={() => handleNavigate("contact")} >
-
-        </ConnectButtonComponent>
+        {/* Botão Conectar - Mobile (CORRIGIDO PARA "form") */}
+        <ConnectButtonComponent onClick={() => handleNavigate("form")} />
       </MobileMenu>
     </>
   );

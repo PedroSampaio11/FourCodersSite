@@ -10,9 +10,10 @@ import { SeventhSection } from "../SeventhSection";
 import { TenthSection } from "../TenthSection";
 import { ChatButton } from "../ChatButton";
 import HorizontalScrollSection from "../Horizontal/HorizontalScrollSection";
-import { Contact } from "../Contact";
+// import { Contact } from "../Contact";
 import { BlogSection } from "../BlogSection";
 import { TechsSection } from "../Techs";
+import { FormPrincipal } from "../Form/form";
 // import { FifthSection } from "../FifthSection";
 
 export const Main: React.FC = () => {
@@ -27,7 +28,8 @@ export const Main: React.FC = () => {
       <SeventhSection />
       {/* <EighthSection /> */}
       <BlogSection />
-      <Contact />
+      <FormPrincipal/>
+      {/* <Contact /> */}
       <TenthSection />
       <ChatButton />
     </MainContainer>

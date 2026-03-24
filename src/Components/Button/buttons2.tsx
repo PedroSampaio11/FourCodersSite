@@ -44,9 +44,9 @@ const StyledWrapper = styled.div`
 `;
 
 const StyledButton = styled.button`
-  font-size: 3rem;
+  font-size: 2.8rem;
   font-weight: bold;
-  padding: 2.2rem 5rem;
+  padding: 2rem 5rem;
   letter-spacing: -1px;
   cursor: pointer;
   position: relative;
@@ -90,7 +90,7 @@ const StyledButton = styled.button`
   }
 
   @media (max-width: 932px) {
- padding: 1.5rem 2rem ;
+ padding: 1.3rem 2rem ;
     font-size: 1.9rem;
     border-radius: 22px;
   }
