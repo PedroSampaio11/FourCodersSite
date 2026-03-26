@@ -17,7 +17,7 @@ export const theme = {
     purple400: "#D10F43",
     salmon: "#FA4F4F",
     salmonOpacity33: "rgba(249, 92, 92, 0.33)",
-    complementary: "#00E0FF",
+    complementary: "#640AD5",
     blue: "#000022",
   },
 };

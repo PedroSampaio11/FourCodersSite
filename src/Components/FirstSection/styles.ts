@@ -152,7 +152,7 @@ export const FirstTitle = styled.h1`
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     animation: ${shineEffect} 4s linear infinite;
-    text-shadow: 0px 0px 20px rgba(255, 255, 255, 0.22);
+    text-shadow: 0px 0px 11px rgba(255, 255, 255, 0.1);
 
     /* A MÁGICA DO CURSOR ROSA */
     /* Sobrescreve o texto transparente imposto pelo gradiente acima */

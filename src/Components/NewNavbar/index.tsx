@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import {
   NavbarContainer,
@@ -9,34 +9,110 @@ import {
   MobileMenuButton,
   MobileMenu,
   MobileNavLink,
+  MobileSubMenuContainer,
+  MobileSubLink,
 } from "./styles";
 import { NavbarProps } from "./types";
 import { useSmoothScroll } from "./hooks/useSmoothScroll";
-import { NavigationLinks } from "./components/NavigationLinks";
+import { NavigationLinks, NavItem } from "./components/NavigationLinks";
 import { ConnectButtonComponent } from "./components/ConnectButton";
 
+// ==========================================
+// 1. DADOS DA NAVEGAÇÃO
+// ==========================================
+const navigationData: NavItem[] = [
+  {
+    label: "Sobre",
+    path: "about",
+    isRoute: false,
+    subLinks: [
+      { label: "O Studio", path: "about", isRoute: false },
+      { label: "Carreiras", path: "/talentos", isRoute: true },
+      { label: "Blog", path: "blog", isRoute: false },
+      { label: "Newsletter", path: "/news", isRoute: true },
+    ],
+  },
+  { label: "Serviços", path: "services", isRoute: false },
+  { label: "Processo", path: "process", isRoute: false },
+  { label: "Cases", path: "/cases", isRoute: true },
+];
+
+// ==========================================
+// 2. SCROLL SPY (O segredo da fluidez)
+// ==========================================
+const useActiveSection = (pathname: string) => {
+  const [active, setActive] = useState("");
+
+  useEffect(() => {
+    // Se saiu da home (ex: foi para /talentos), o ativo é a própria rota
+    if (pathname !== "/") {
+      setActive(pathname);
+      return;
+    }
+
+    // IDs das seções da sua Home page que a Navbar vai vigiar
+    const sectionIds = ["about", "services", "process", "blog"]; 
+    
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+          }
+        });
+      },
+      // Lê o meio da tela do usuário
+      { rootMargin: "-30% 0px -50% 0px", threshold: 0 }
+    );
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    const handleScroll = () => {
+      if (window.scrollY < 100) setActive("about");
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [pathname]);
+
+  return active;
+};
+
+// ==========================================
+// 3. COMPONENTE PRINCIPAL
+// ==========================================
 export const NewNavbar: React.FC<NavbarProps> = ({ className }) => {
   const navigate = useNavigate();
   const location = useLocation();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
   const { scrollToSection } = useSmoothScroll();
+  
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [openMobileAccordion, setOpenMobileAccordion] = useState<string | null>(null);
 
-  const handleNavigate = (sectionId: string) => {
-    if (sectionId === "cases") {
-      // Para cases, navegar para a página /cases
-      navigate("/cases");
-    } else if (sectionId === "form") {
-      // Direciona o botão de conectar direto para a página do FormPrincipal
-      navigate("/form");
-    } else if (location.pathname === "/") {
-      // Estamos na home, usar scroll suave
-      scrollToSection(sectionId);
+  // O estado perfeito em tempo real (veio do Scroll Spy)
+  const activeState = useActiveSection(location.pathname);
+
+  const handleNavigate = (path: string, isRoute: boolean = false) => {
+    if (isRoute) {
+      navigate(path);
+      window.scrollTo(0, 0); 
     } else {
-      // Estamos em outra página, navegar de volta para home com a âncora
-      navigate(`/#${sectionId}`);
+      if (location.pathname === "/") {
+        // Rola suave sem travar o navegador mudando a URL loucamente
+        scrollToSection(path);
+      } else {
+        navigate(`/#${path}`);
+      }
     }
-    setIsMobileMenuOpen(false); // Fechar menu mobile após navegação
+    setIsMobileMenuOpen(false); 
+    setOpenMobileAccordion(null); 
   };
 
   const handleLogoClick = () => {
@@ -50,14 +126,14 @@ export const NewNavbar: React.FC<NavbarProps> = ({ className }) => {
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
+    if (isMobileMenuOpen) setOpenMobileAccordion(null); 
   };
 
-  const navigationItems = [
-    { label: "Sobre", sectionId: "about" },
-    { label: "Serviços", sectionId: "services" },
-    { label: "Processo", sectionId: "process" },
-    { label: "Cases", sectionId: "cases" },
-  ];
+  const toggleAccordion = (path: string) => {
+    setOpenMobileAccordion(prev => prev === path ? null : path);
+  };
+
+  const checkIsActive = (path: string) => activeState === path;
 
   return (
     <>
@@ -66,17 +142,17 @@ export const NewNavbar: React.FC<NavbarProps> = ({ className }) => {
           <Logo src="/logow.png" alt="Logo" />
         </LogoContainer>
 
-        {/* Links de navegação - Desktop - CENTRALIZADOS */}
         <NavigationContainer>
-          <NavigationLinks onNavigate={handleNavigate} />
+          {/* Passamos o estado verdadeiro para os links pintarem a cor certa */}
+          <NavigationLinks 
+            navigationItems={navigationData} 
+            onNavigate={handleNavigate} 
+            activeState={activeState} 
+          />
         </NavigationContainer>
 
-        {/* Container da direita */}
         <RightContainer>
-          {/* Botão Conectar - Desktop (AGORA COM FUNÇÃO DE CLIQUE) */}
-          <ConnectButtonComponent onClick={() => handleNavigate("form")} />
-
-          {/* Botão menu mobile */}
+          <ConnectButtonComponent onClick={() => handleNavigate("/form", true)} />
           <MobileMenuButton $isOpen={isMobileMenuOpen} onClick={toggleMobileMenu}>
             <span />
             <span />
@@ -85,19 +161,48 @@ export const NewNavbar: React.FC<NavbarProps> = ({ className }) => {
         </RightContainer>
       </NavbarContainer>
 
-      {/* Menu mobile */}
+      {/* MENU MOBILE */}
       <MobileMenu isOpen={isMobileMenuOpen}>
-        {navigationItems.map((item) => (
-          <MobileNavLink
-            key={item.sectionId}
-            onClick={() => handleNavigate(item.sectionId)}
-          >
-            {item.label}
-          </MobileNavLink>
+        {navigationData.map((item) => (
+          <div key={item.path} style={{ width: "100%", display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <MobileNavLink
+              className={checkIsActive(item.path) || (item.subLinks?.some(sub => checkIsActive(sub.path))) ? "active" : ""}
+              onClick={() => item.subLinks ? toggleAccordion(item.path) : handleNavigate(item.path, item.isRoute)}
+            >
+              {item.label}
+              {item.subLinks && (
+                <svg 
+                  style={{ 
+                    marginLeft: "8px", width: "12px", height: "12px", 
+                    transition: "transform 0.3s",
+                    transform: openMobileAccordion === item.path ? "rotate(180deg)" : "rotate(0deg)"
+                  }} 
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              )}
+            </MobileNavLink>
+
+            {item.subLinks && (
+              <MobileSubMenuContainer $isOpen={openMobileAccordion === item.path}>
+                {item.subLinks.map((sub) => (
+                  <MobileSubLink
+                    key={sub.path}
+                    className={checkIsActive(sub.path) ? "active" : ""}
+                    onClick={() => handleNavigate(sub.path, sub.isRoute)}
+                  >
+                    {sub.label}
+                  </MobileSubLink>
+                ))}
+              </MobileSubMenuContainer>
+            )}
+          </div>
         ))}
-  
-        {/* Botão Conectar - Mobile (CORRIGIDO PARA "form") */}
-        <ConnectButtonComponent onClick={() => handleNavigate("form")} />
+
+        <div style={{ marginTop: "2rem" }}>
+          <ConnectButtonComponent onClick={() => handleNavigate("/form", true)} />
+        </div>
       </MobileMenu>
     </>
   );

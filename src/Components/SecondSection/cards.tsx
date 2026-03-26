@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import styled from "styled-components";
 import { motion, useMotionValue, useSpring } from "framer-motion";
-
+import { useNavigate } from "react-router-dom"; // <-- ADICIONE ISTO
 // ---------------------------------------------------------
 // 1. Tipagem de Dados
 // ---------------------------------------------------------
@@ -23,16 +23,14 @@ interface CardData {
 // ---------------------------------------------------------
 const ServiceCard: React.FC<{ card: CardData }> = ({ card }) => {
   const [isHovered, setIsHovered] = useState(false);
+  const navigate = useNavigate(); // <-- ADICIONE ISTO
 
-  // Motores físicos do Framer Motion para o mouse
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
-  // useSpring cria aquele efeito de "arraste com elástico" premium
   const mouseX = useSpring(x, { stiffness: 400, damping: 28 });
   const mouseY = useSpring(y, { stiffness: 400, damping: 28 });
 
-  // Calcula a posição do mouse em relação ao card
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     x.set(e.clientX - rect.left);
@@ -47,20 +45,18 @@ const ServiceCard: React.FC<{ card: CardData }> = ({ card }) => {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {/* A IMAGEM FLUTUANTE DE PREVIEW */}
       <HoverImage
         src={card.hoverImage}
         alt={`Preview ${card.title}`}
         style={{
           x: mouseX,
           y: mouseY,
-          opacity: isHovered ? 0.8 : 0, // Opacidade 0.8 para dar um ar de "fantasma"
+          opacity: isHovered ? 0.8 : 0,
           scale: isHovered ? 1 : 0.5,
-          rotate: isHovered ? (x.get() > 200 ? 5 : -5) : 0, // Inclina suavemente dependendo de onde o mouse está
+          rotate: isHovered ? (x.get() > 200 ? 5 : -5) : 0,
         }}
       />
 
-      {/* Todo o texto precisa ficar dentro desse wrapper para ficar por cima da imagem */}
       <ContentWrapper data-aos="fade-in" data-aos-duration="700">
         <IconWrapper>
           <img src={card.image} alt={card.title} />
@@ -71,6 +67,19 @@ const ServiceCard: React.FC<{ card: CardData }> = ({ card }) => {
         <SubText2 color={card.textColor}>{card.subtitle2}</SubText2>
 
         <BottomText color={card.textColor}>{card.bottomText}</BottomText>
+
+        {/* <-- NOVO: O LINK PREMIUM ANIMADO --> */}
+        <ExploreButton 
+          color={card.textColor} 
+          onClick={() => navigate('/servicos')}
+        >
+          Explorar Solução
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </ExploreButton>
+
       </ContentWrapper>
     </CardStyled>
   );
@@ -179,11 +188,11 @@ const CardStyled = styled.div<{
   bgColor: string;
   isFullWidth?: boolean;
 }>`
-  position: relative; /* CRÍTICO: prende a imagem dentro do card */
-  overflow: hidden; /* CRÍTICO: corta a imagem se ela passar da borda */
+  position: relative; 
+  overflow: hidden; 
   border-radius: 24px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-  padding: 2rem;
+  padding: 3rem; /* Recomendo 3rem para dar um respiro mais premium */
   background: ${({ bgColor }) => bgColor};
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   
@@ -191,6 +200,7 @@ const CardStyled = styled.div<{
   flex-direction: column;
   align-items: flex-start;
   gap: 1.5rem; 
+  height: 100%; /* CRÍTICO: Força o card a esticar junto com os outros da mesma linha */
 
   ${({ isFullWidth }) =>
     isFullWidth &&
@@ -209,17 +219,19 @@ const CardStyled = styled.div<{
   }
 `;
 
-// Wrapper para jogar os textos acima da imagem
 const ContentWrapper = styled.div`
   position: relative;
-  z-index: 2; /* Fica acima da imagem flutuante */
+  z-index: 2; 
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 1rem;
-  pointer-events: none; /* Permite que o mouse interaja com o card no fundo sem engasgar no texto */
+  pointer-events: none; 
   
-  /* Restaura o pointer-events se tiver algum botão dentro depois */
+  height: 100%; /* CRÍTICO: Faz o conteúdo ocupar toda a altura do card */
+  width: 100%;
+  flex-grow: 1; /* Permite que o wrapper expanda para empurrar o botão */
+  
   > * {
     pointer-events: auto;
   }
@@ -303,9 +315,55 @@ const BottomText = styled.p<{ color: string }>`
   opacity: 0.88;
   margin-top: 1rem;
   width: 80%;
+  margin-bottom: 2rem;
   
   @media (max-width: 777px) {
     font-size: 1.3rem;
     width: 100%;
+  }
+`;
+const ExploreButton = styled.button<{ color: string }>`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  
+  /* A MÁGICA DO ALINHAMENTO: Joga o botão pro fundo do card, não importa o texto acima */
+  margin-top: auto; 
+  align-self: flex-start; 
+  
+  /* ESTÉTICA PREMIUM (Glass Pill) */
+  background: rgba(255, 255, 255, 0.22); /* Fundo branco quase transparente */
+  border: 1px solid rgba(255, 255, 255, 0.33); /* Borda de vidro */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 1rem 2rem;
+  border-radius: 100px; /* Formato de pílula */
+  
+  /* TIPOGRAFIA */
+  color: #f1f1f1;
+  font-family: "Onest", "Manrope", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  pointer-events: auto; 
+  
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  svg {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  &:hover {
+    /* Acende o botão e dá a sensação tátil */
+    background: rgba(255, 255, 255, 0.33);
+    border-color: rgba(255, 255, 255, 0.55);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    
+    svg {
+      transform: translateX(4px); /* Micro-interação da flecha */
+    }
   }
 `;

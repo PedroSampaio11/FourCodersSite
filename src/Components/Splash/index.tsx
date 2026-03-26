@@ -41,7 +41,7 @@ const SplashScreen: React.FC = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsVisible(false);
-    }, 2000); 
+    }, 1111); 
 
     return () => clearTimeout(timer);
   }, []);

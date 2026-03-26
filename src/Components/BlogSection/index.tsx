@@ -253,7 +253,7 @@ export const BlogSection: React.FC = () => {
   };
 
   return (
-    <BlogSectionContainer>
+    <BlogSectionContainer id="blog">
       <ContentWrapper>
         <HeaderContainer>
           {/* APLICANDO O DESIGN SYSTEM NO TÍTULO COM O PONTO ROSA */}

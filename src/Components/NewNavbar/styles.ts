@@ -23,7 +23,7 @@ export const NavbarContainer = styled.nav`
   border-radius: 100px; /* Geometria de pílula cravada */
   
   /* Base ultratransparente para não competir com o fundo */
-  background: rgba(255, 255, 255, 0.01); 
+  background: rgba(0, 0, 32, 0.44); 
   
   /* Alto blur com saturação controlada para neutralidade */
   backdrop-filter: blur(28px) saturate(110%);
@@ -125,22 +125,22 @@ export const NavLink = styled.button`
   font-size: 1.55rem; 
   font-weight: 500; 
   font-family: "Manrope", sans-serif;
-  color: rgba(255, 255, 255, 0.65); /* Tom "muted" elegante */
+  color: rgba(255, 255, 255, 0.65); 
   
   padding: 0.6rem 1rem;
-  border-radius: 100px; /* Hover em formato de pílula */
+  border-radius: 100px; 
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  /* PERFORMANCE FIX: Transições específicas em vez de 'all' */
+  transition: color 0.3s ease, background-color 0.3s ease;
 
   &:hover {
     color: #F1f1f1; 
-    background: rgba(255, 255, 255, 0.011); /* Acende a pílula de vidro atrás do texto */
+    background: rgba(255, 255, 255, 0.03); 
   }
 
-  /* Estado ativo (Opcional, caso use no React Router) */
   &.active {
     color: #f1f1f1;
-    background: rgba(255, 255, 255, 0.1);
+    font-weight: 600;
   }
 `;
 
@@ -192,49 +192,6 @@ export const ConnectButton = styled.button`
   }
 `;
 
-// export const LanguageSelector = styled.button`
-//   width: 50px;
-//   height: 50px;
-//   border-radius: 50%;
-//   background: rgba(26, 26, 46, 0.9);
-//   border: 1px solid rgba(255, 255, 255, 0.2);
-//   color: ${({ theme }) => theme.colors?.gray100 || "#FFF"};
-//   font-size: 1.4rem;
-//   font-weight: 600;
-//   font-family: "Manrope", sans-serif;
-//   cursor: pointer;
-//   transition: all 0.3s ease;
-//   display: flex;
-//   align-items: center;
-//   justify-content: center;
-
-//   &:hover {
-//     background: rgba(237, 20, 91, 0.2);
-//     border-color: #ed145b; /* Usando o magenta da marca direto no hover */
-//   }
-
-//   @media (max-width: 768px) {
-//     width: 40px;
-//     height: 40px;
-//     font-size: 1.2rem;
-//   }
-// `;
-
-// ============================================================
-// ESTRUTURA MOBILE
-// ============================================================
-// ============================================================
-// BOTÃO MENU HAMBURGUER ANIMADO (Pure CSS, sem ícones externos)
-// ============================================================
-// ============================================================
-// BOTÃO MENU HAMBURGUER ANIMADO (Padrão Uiverse + React State)
-// ============================================================
-// ============================================================
-// BOTÃO MENU HAMBURGUER ANIMADO (Padrão Uiverse + REDUZIDO)
-// ============================================================
-// ============================================================
-// BOTÃO MENU HAMBURGUER ANIMADO (Corrigido para sumir no Desktop)
-// ============================================================
 export const MobileMenuButton = styled.button<{ $isOpen: boolean }>`
   /* 1. ESCONDIDO NO DESKTOP POR PADRÃO */
   display: none; 
@@ -326,7 +283,7 @@ export const MobileNavLink = styled.button`
   transition: color 0.3s ease;
 
   &:hover {
-    color: #FFF;
+    color: #f1f1f1;
   }
 `;
 
@@ -346,5 +303,138 @@ export const MobileConnectButton = styled.button`
   &:hover {
     transform: translateY(-1px);
     box-shadow: 0 6px 20px rgba(237, 20, 91, 0.1);
+  }
+`;
+
+// ============================================================
+// NAVEGAÇÃO CENTRAL (Menu Desktop)
+// ============================================================
+
+
+// ============================================================
+// DROPDOWN DESKTOP (Performance Máxima)
+// ============================================================
+export const NavItemWrapper = styled.div`
+  position: relative;
+  display: inline-flex; 
+  align-items: center;
+  justify-content: center;
+
+  &:hover > div {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0) scale(1); 
+    pointer-events: auto;
+  }
+`;
+
+export const DropdownMenu = styled.div`
+  position: absolute;
+  top: calc(100% + 8px); 
+  left: 50%;
+  
+  transform: translateX(-50%) translateY(-15px) scale(0.95); 
+  opacity: 0;
+  visibility: hidden;
+  transform-origin: top center; 
+  
+  background: rgba(0, 0, 32, 0.44); 
+  backdrop-filter: blur(28px) saturate(110%);
+  -webkit-backdrop-filter: blur(28px) saturate(110%);
+  
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-top: 1px solid rgba(255, 255, 255, 0.15); 
+  border-radius: 1.4rem; 
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  
+  padding: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 200px; 
+  
+  /* PERFORMANCE FIX: Otimização extrema para GPU */
+  transition: opacity 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), 
+              transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
+              visibility 0.35s;
+  will-change: transform, opacity; /* Avisa a GPU para preparar o elemento */
+  pointer-events: none;
+  z-index: 9999;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: -20px; 
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background: transparent;
+  }
+`;
+
+export const DropdownItem = styled.button`
+  background: transparent;
+  border: none;
+  text-align: left;
+  padding: 1rem 1.5rem;
+  border-radius: 1rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: "Manrope", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  cursor: pointer;
+  
+  /* PERFORMANCE FIX: Transições específicas */
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+  
+  width: 100%;
+  position: relative;
+  z-index: 1;
+
+  &:hover {
+    color: #FFF;
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateX(4px); 
+  }
+
+  &.active {
+    color: #FFF;
+    background: rgba(237, 20, 91, 0.15); 
+    font-weight: 600;
+  }
+`;
+
+// ============================================================
+// ACCORDION MOBILE (Sublinks)
+// ============================================================
+export const MobileSubMenuContainer = styled.div<{ $isOpen: boolean }>`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow: hidden;
+  
+  /* PERFORMANCE FIX: Evitar 'all'. Animar max-height via CSS não é o ideal, 
+     mas é seguro se usarmos opacidade junto e curvas suaves. */
+  transition: max-height 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), 
+              opacity 0.4s ease, 
+              margin-top 0.4s ease;
+  will-change: max-height, opacity;
+
+  max-height: ${({ $isOpen }) => ($isOpen ? "400px" : "0")};
+  opacity: ${({ $isOpen }) => ($isOpen ? "1" : "0")};
+  margin-top: ${({ $isOpen }) => ($isOpen ? "1rem" : "0")};
+  padding-left: 2rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+`;
+
+export const MobileSubLink = styled(MobileNavLink)`
+  font-size: 1.8rem; /* Um pouco menor que o pai para hierarquia */
+  text-align: center;
+  padding: 0.5rem 0;
+  color: rgba(255, 255, 255, 0.6);
+
+  &.active {
+    color: #f1f1f1;
   }
 `;

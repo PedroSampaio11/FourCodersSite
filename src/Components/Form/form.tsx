@@ -13,7 +13,7 @@ export const FormPrincipal = () => {
     urgency: "o quanto antes",
     budget: "R$3.000 - R$10.000",
     projectFor: "Próprio",
-    consent: false, // <-- Adicionado o estado do checkbox
+    consent: false, 
   });
 
   const handleChange = (
@@ -88,7 +88,6 @@ export const FormPrincipal = () => {
               </Description>
             </Header>
           </TextSection>
-
           {/* FORMULÁRIO NA ESQUERDA (Desktop) / BAIXO (Mobile) */}
           <FormSection>
             <FormWrapper onSubmit={handleSubmit}>

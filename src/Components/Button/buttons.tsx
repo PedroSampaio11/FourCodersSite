@@ -63,8 +63,8 @@ const StyledButton = styled.button`
     font-weight: bolder;
     filter: brightness(1);
     box-shadow:
-      inset 0 0 10px rgba(237, 20, 92, 0.44),
-      0 0 9px 3px rgba(237, 20, 92, 0.44);
+      inset 0 0 10px rgba(237, 20, 92, 0.22),
+      0 0 9px 3px rgba(237, 20, 92, 0.22);
     border: 2px solid #ed145c;
   }
 
