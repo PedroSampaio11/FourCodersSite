@@ -29,7 +29,7 @@ const navigationData: NavItem[] = [
       { label: "O Studio", path: "about", isRoute: false },
       { label: "Carreiras", path: "/talentos", isRoute: true },
       { label: "Blog", path: "blog", isRoute: false },
-      { label: "Newsletter", path: "/news", isRoute: true },
+      { label: "Newsletter", path: "/newsletter", isRoute: true },
     ],
   },
   { label: "Serviços", path: "services", isRoute: false },
@@ -50,8 +50,8 @@ const useActiveSection = (pathname: string) => {
       return;
     }
 
-    // IDs das seções da sua Home page que a Navbar vai vigiar
-    const sectionIds = ["about", "services", "process", "blog"]; 
+    
+    const sectionIds = ["about", "services", "process", "blog", "news"]; 
     
     const observer = new IntersectionObserver(
       (entries) => {

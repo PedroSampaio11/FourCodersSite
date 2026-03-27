@@ -9,7 +9,8 @@ import {
   FirstInfo,
   FirstTitle,
   FirstWrapper,
-  DarkVeilContainer, CarrouselSection
+  DarkVeilContainer, CarrouselSection,
+  CarrouselText
 } from "./styles";
 export const FirtsSection = () => {
   const typewriterWords = [
@@ -62,7 +63,10 @@ export const FirtsSection = () => {
         {/* ESTRUTURA DO CARROSSEL COM TEXTO LATERAL */}
         <CarrouselSection>
           <div className="carrousel-text">
-            Além de uma software house, somos um studio de design criativo. Unimos Discovery tecnológico, UX de alta conversão e arquitetura de software sob medida para construir produtos estratégicos e escaláveis.
+            <CarrouselText>
+  Além de uma software house, somos um studio de design criativo. Unimos Discovery tecnológico, UX de alta conversão e arquitetura de software sob medida para construir produtos estratégicos e escaláveis.
+            </CarrouselText>
+          
           </div>
           <div className="carrousel-track">
             <Carrousel />

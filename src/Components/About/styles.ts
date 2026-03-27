@@ -51,8 +51,8 @@ export const Title = styled.h2`
 `;
 
 export const SubTitle = styled.p`
-  font-size: 1.25rem; 
-  line-height: 1.6; 
+  font-size: 1.55rem; 
+  line-height: 1.5; 
   color: ${(props) => props.theme.colors.gray600 || "#a0aec0"};
   margin: 0;
 

@@ -173,7 +173,7 @@ const Title = styled.h3`
   overflow: hidden;
 
   @media (max-width: 768px) {
-    font-size: 1.5rem;
+    font-size: 1.7rem;
   }
 `;
 
@@ -191,7 +191,7 @@ const Description = styled.p`
   overflow: hidden;
 
   @media (max-width: 768px) {
-    font-size: 1.2rem;
+    font-size: 1.4rem;
     -webkit-line-clamp: 2; /* No mobile cortamos mais cedo pra economizar espaço */
   }
 `;

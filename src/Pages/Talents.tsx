@@ -1,4 +1,5 @@
-import React, { useState, FormEvent, ChangeEvent } from "react";
+import React, { useState, ChangeEvent, FormEvent } from 'react';
+import toast, { Toaster } from 'react-hot-toast';
 import styled, { css, keyframes } from "styled-components";
 import { Player } from "@lottiefiles/react-lottie-player";
 
@@ -155,8 +156,8 @@ const SectionTitle = styled.h2`
 `;
 
 const SectionSubtitle = styled.p`
-  font-size: 1.6rem;
-  line-height: 1.5;
+  font-size: 1.55rem; 
+  line-height: 1.5; 
   color: ${({ theme }) => theme?.colors?.gray600 || "#A8A8C0"};
   max-width: 750px;
   font-weight: 400;
@@ -206,13 +207,14 @@ const CultureCard = styled.article`
 `;
 const CardAccent = styled.div` width: 5rem; height: 0.5rem; background-color: ${({ theme }) => theme?.colors?.purple500 || "#ED145B"}; margin-bottom: 3rem; border-radius: 1rem; `;
 const CardTitle = styled.h3` font-family: "Onest", sans-serif; font-size: 2.4rem; font-weight: 700; margin-bottom: 1.5rem; @media (min-width: 768px) { font-size: 2.7rem; margin-bottom: 2rem; }`;
-const CardText = styled.p` font-size: 1.5rem; line-height: 1.6; color: rgba(255, 255, 255, 0.6); @media (min-width: 768px) { font-size: 1.6rem; }`;
+const CardText = styled.p` font-size: 1.55rem; 
+  line-height: 1.5;  color: rgba(255, 255, 255, 0.6); @media (min-width: 768px) { font-size: 1.6rem; }`;
 
 // Bento
 const BentoGrid = styled.div`
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
+  gap: 3rem;
   margin-top: 2rem;
   @media (min-width: 768px) { grid-template-columns: repeat(2, 1fr); }
   @media (min-width: 1024px) { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 250px; }
@@ -226,6 +228,7 @@ const BentoCard = styled.article<{ $colSpan?: number; $rowSpan?: number; $bgColo
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 1rem;
   transition: all 0.4s ease;
   &:hover { transform: scale(1.02); box-shadow: 0 1.5rem 5rem rgba(0, 0, 0, 0.4); }
   @media (min-width: 1024px) {
@@ -234,7 +237,7 @@ const BentoCard = styled.article<{ $colSpan?: number; $rowSpan?: number; $bgColo
     padding: 3rem;
   }
   .content {
-    h3 { font-family: "Onest", sans-serif; font-size: 2.4rem; font-weight: 700; margin-bottom: 1rem; color: #fff; @media (min-width: 768px) { font-size: 2.7rem; } }
+    h3 { font-family: "Onest", sans-serif; font-size: 2.4rem; font-weight: 700; margin-bottom: 2rem; color: #fff; @media (min-width: 768px) { font-size: 2.7rem; } }
     p { font-size: 1.5rem; color: rgba(255, 255, 255, 0.8); @media (min-width: 768px) { font-size: 1.6rem; } }
   }
 `;
@@ -279,13 +282,14 @@ const HiringCard = styled.article<{ $accentColor: string }>`
     flex: 1;
     width: 100%;
     h3 { font-family: "Onest", sans-serif; font-size: 2.2rem; font-weight: 700; color: ${({ $accentColor }) => $accentColor}; margin-bottom: 1rem; @media (min-width: 768px){font-size: 2.7rem;} }
-    p { font-size: 1.4rem; color: rgba(255, 255, 255, 0.7); max-width: 800px; line-height: 1.5; @media (min-width: 768px){font-size: 1.5rem;} }
+    p { font-size: 1.55rem; 
+  line-height: 1.5;  color: rgba(255, 255, 255, 0.7); max-width: 800px; line-height: 1.5; @media (min-width: 768px){font-size: 1.5rem;} }
   }
   .cta-area { display: none; margin-left: 2rem; @media (min-width: 768px) { display: block; } }
 `;
-const TagList = styled.div` display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.5rem; `;
+const TagList = styled.div` display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; `;
 const Tag = styled.span<{ $accentColor: string }>`
-  font-size: 1.1rem; font-weight: 600; color: #fff; background: ${({ $accentColor }) => `${$accentColor}15`};
+  font-size: 1.22rem; font-weight: 600; color: #fff; background: ${({ $accentColor }) => `${$accentColor}15`};
   border: 1px solid ${({ $accentColor }) => `${$accentColor}12`}; padding: 0.5rem 1.2rem; border-radius: 5rem;
   transition: 0.3s ease;
   @media (min-width: 768px){ font-size: 1.2rem; }
@@ -298,6 +302,7 @@ const ExpertCardButton = styled.button<{ $accentColor: string }>`
   font-family: 'Onest', sans-serif; font-size: 1.4rem; font-weight: 600; text-transform: uppercase;
   transition: all 0.3s ease;
   &:hover { transform: translateY(-0.3rem) scale(1.02); box-shadow: 0 0.5rem 1.5rem ${({ $accentColor }) => `${$accentColor}7`}; }
+  &:disabled { opacity: 0.7; cursor: not-allowed; transform: none; box-shadow: none; }
 `;
 const MobileCta = styled(ExpertCardButton)`
   display: flex; width: 100%; margin-top: 2rem;
@@ -327,6 +332,7 @@ const FormGroup = styled.div<{ $accentColor: string }>`
     background: ${({ theme }) => theme?.colors?.offBlack || "#1B1B1B"}; border: 1px solid rgba(255, 255, 255, 0.1);
     color: #ffffff; padding: 1.2rem; border-radius: 0.5rem; font-size: 1.5rem; transition: 0.2s;
     &:focus { outline: none; border-color: ${({ $accentColor }) => $accentColor}; background: rgba(255, 255, 255, 0.05); }
+    &:disabled { opacity: 0.6; cursor: not-allowed; }
   }
 `;
 const SubmitButton = styled(ExpertCardButton)` width: 100%; margin-top: 1rem; padding: 1.5rem; font-size: 1.5rem; `;
@@ -392,26 +398,81 @@ const Advantages = () => (
   </AdvantagesSection>
 );
 
-// Form Component Isolado (Impede re-render da página principal)
 const ApplicationModal = ({ position, onClose }: { position: any, onClose: () => void }) => {
-  const [formData, setFormData] = useState({ name: "", email: "", whatsapp: "", linkedin: "" });
+  const FORMSPREE_FORM_URL = "https://formspree.io/f/mykbzwaw";
+
+  const [formData, setFormData] = useState({ 
+    name: "", 
+    email: "", 
+    whatsapp: "", 
+    linkedin: "" 
+  });
+  
+  // Estado para prevenir múltiplos envios e dar feedback visual
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    console.log("Enviando...", { position: position.title, candidate: formData });
-    // TODO: Integração de API
-    onClose();
+    
+    if (isSubmitting) return; // Trava de segurança
+    setIsSubmitting(true);
+    
+    // Inicia o toast de loading e captura o ID
+    const loadingToast = toast.loading("Enviando seu perfil...");
+
+    // Prepara os dados, adicionando o nome da vaga no corpo do e-mail e no assunto
+    const payload = {
+      ...formData,
+      Vaga_Desejada: position.title,
+      _subject: `Candidatura FourCoders: ${position.title} - ${formData.name}`,
+    };
+
+    try {
+      const response = await fetch(FORMSPREE_FORM_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (response.ok) {
+        toast.success("Perfil enviado com sucesso! Entraremos em contato.", {
+          id: loadingToast,
+        });
+        
+        setFormData({ name: "", email: "", whatsapp: "", linkedin: "" });
+        onClose();
+      } else {
+        const data = await response.json();
+        if (data && data.errors) {
+          const errorMessage = data.errors.map((error: any) => error.message).join(", ");
+          toast.error(`Erro: ${errorMessage}`, { id: loadingToast });
+        } else {
+          toast.error("Ops! Ocorreu um erro ao enviar. Tente novamente.", {
+            id: loadingToast,
+          });
+        }
+      }
+    } catch (error) {
+      toast.error("Erro de conexão. Verifique sua internet.", {
+        id: loadingToast,
+      });
+    } finally {
+      setIsSubmitting(false); // Libera o form independente do resultado
+    }
   };
 
   return (
     <Overlay onClick={onClose}>
       <ModalContent $accentColor={position.colorTheme} onClick={(e) => e.stopPropagation()}>
-        <CloseModalBtn onClick={onClose}>&times;</CloseModalBtn>
+        <CloseModalBtn onClick={onClose} disabled={isSubmitting}>&times;</CloseModalBtn>
         <SectionTitle style={{ fontSize: "2.4rem", marginBottom: "0.5rem" }}>
           Candidatar-se:<br />
           <span style={{ color: position.colorTheme }}>{position.title}</span>
@@ -419,21 +480,56 @@ const ApplicationModal = ({ position, onClose }: { position: any, onClose: () =>
         <Form onSubmit={handleSubmit}>
           <FormGroup $accentColor={position.colorTheme}>
             <label>Nome Completo</label>
-            <input type="text" name="name" value={formData.name} onChange={handleInputChange} required placeholder="Jarbas Sampaio" />
+            <input 
+              type="text" 
+              name="name" 
+              value={formData.name} 
+              onChange={handleInputChange} 
+              required 
+              placeholder="Ex: João Silva" 
+              disabled={isSubmitting}
+            />
           </FormGroup>
           <FormGroup $accentColor={position.colorTheme}>
             <label>Email Profissional</label>
-            <input type="email" name="email" value={formData.email} onChange={handleInputChange} required placeholder="dev@expert.com" />
+            <input 
+              type="email" 
+              name="email" 
+              value={formData.email} 
+              onChange={handleInputChange} 
+              required 
+              placeholder="dev@expert.com" 
+              disabled={isSubmitting}
+            />
           </FormGroup>
           <FormGroup $accentColor={position.colorTheme}>
             <label>WhatsApp (com DDD)</label>
-            <input type="tel" name="whatsapp" value={formData.whatsapp} onChange={handleInputChange} required placeholder="11 99999-9999" />
+            <input 
+              type="tel" 
+              name="whatsapp" 
+              value={formData.whatsapp} 
+              onChange={handleInputChange} 
+              required 
+              placeholder="11 99999-9999" 
+              disabled={isSubmitting}
+            />
           </FormGroup>
           <FormGroup $accentColor={position.colorTheme}>
             <label>Link do LinkedIn</label>
-            <input type="url" name="linkedin" value={formData.linkedin} onChange={handleInputChange} required placeholder="https://linkedin.com/in/jarbas" />
+            <input 
+              type="url" 
+              name="linkedin" 
+              value={formData.linkedin} 
+              onChange={handleInputChange} 
+              required 
+              placeholder="https://linkedin.com/in/perfil" 
+              disabled={isSubmitting}
+            />
           </FormGroup>
-          <SubmitButton $accentColor={position.colorTheme} type="submit">Enviar Perfil para Análise</SubmitButton>
+          
+          <SubmitButton $accentColor={position.colorTheme} type="submit" disabled={isSubmitting}>
+            {isSubmitting ? "Enviando perfil..." : "Enviar Perfil para Análise"}
+          </SubmitButton>
         </Form>
       </ModalContent>
     </Overlay>
@@ -486,6 +582,9 @@ export const Talents: React.FC = () => {
       )}
 
       <div style={{ paddingBottom: "10rem" }} />
+      
+      {/* Garantindo que o Toast sempre renderize por cima de tudo e no topo */}
+      <Toaster position="top-center" reverseOrder={false} />
     </TalentsContainer>
   );
 };

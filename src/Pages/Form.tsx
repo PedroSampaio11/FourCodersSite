@@ -7,19 +7,19 @@ export const Form = () => {
 
   const [formState, setFormState] = useState({
     name: "",
+    countryCode: "+55", // <-- Novo estado para o código do país (padrão Brasil)
     phone: "",
     email: "",
     projectType: "aplicação web",
     urgency: "o quanto antes",
     budget: "R$3.000 - R$10.000",
     projectFor: "Próprio",
-    consent: false, // <-- Adicionado o estado do checkbox
+    consent: false,
   });
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
-    // Adaptado para aceitar tanto input de texto quanto checkbox
     const target = e.target as HTMLInputElement;
     const value = target.type === "checkbox" ? target.checked : target.value;
     
@@ -30,6 +30,15 @@ export const Form = () => {
     e.preventDefault();
     const loadingToast = toast.loading("Enviando sua solicitação...");
 
+    // Concatena o código do país com o número antes de enviar para o Formspree
+    const fullPhone = `${formState.countryCode} ${formState.phone}`;
+
+    // Cria um payload específico para envio, mascarando o telefone completo no campo que importa
+    const payloadForFormspree = {
+      ...formState,
+      phone: fullPhone, // Substitui o 'phone' simples pelo número com DDI
+    };
+
     try {
       const response = await fetch(FORMSPREE_FORM_URL, {
         method: "POST",
@@ -37,23 +46,25 @@ export const Form = () => {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify(formState),
+        body: JSON.stringify(payloadForFormspree), // Envia o payload modificado
       });
 
       if (response.ok) {
         toast.success(
           "Proposta enviada! Nossa equipe entrará em contato em breve.",
-          { id: loadingToast },
+          { id: loadingToast }
         );
+        // Reseta o estado
         setFormState({
           name: "",
+          countryCode: "+55",
           phone: "",
           email: "",
           projectType: "aplicação web",
           urgency: "o quanto antes",
           budget: "R$3.000 - R$10.000",
           projectFor: "Próprio",
-          consent: false, // <-- Reseta o checkbox após enviar
+          consent: false,
         });
       } else {
         toast.error("Ops! Algo deu errado. Tente novamente.", {
@@ -104,18 +115,39 @@ export const Form = () => {
                 />
               </Field>
 
-              <Field>
+    <Field>
                 <Label htmlFor="phone">WhatsApp para contato *</Label>
-                <Input
-                  id="phone"
-                  name="phone"
-                  type="tel"
-                  maxLength={11}
-                  value={formState.phone}
-                  onChange={handleChange}
-                  required
-                  placeholder="(11) 99999-9999"
-                />
+                {/* Novo layout flex para o telefone. 
+                    Sugiro criar um styled.div chamado 'PhoneInputWrapper' 
+                    com display: flex, gap: 0.5rem e width: 100% 
+                */}
+                <div style={{ display: 'flex', gap: '0.8rem', width: '100%' }}>
+                  <Select
+                    id="countryCode"
+                    name="countryCode"
+                    value={formState.countryCode}
+                    onChange={handleChange}
+                    style={{ width: '35%', minWidth: '80px' }} // Ajuste visual do Select
+                  >
+                    <option value="+55">🇧🇷 +55</option>
+                    <option value="+1">🇺🇸 +1</option>
+                    <option value="+351">🇵🇹 +351</option>
+                    <option value="+44">🇬🇧 +44</option>
+                    {/* Adicione outros DDI comuns conforme o seu foco de clientes */}
+                    <option value="Outro">Outro</option>
+                  </Select>
+                  
+                  <Input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    value={formState.phone}
+                    onChange={handleChange}
+                    required
+                    style={{ flex: 1 }} // O input ocupa o restante do espaço
+                    placeholder="(11) 99999-9999"
+                  />
+                </div>
               </Field>
 
               <FieldFull>
@@ -327,8 +359,8 @@ const Description = styled.p`
 
   @media (max-width: 650px) {
     max-width: 100%;
-    font-size: 1.5rem;
-    line-height: 1.5;
+  font-size: 1.55rem; 
+  line-height: 1.5; 
   }
 `;
 

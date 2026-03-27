@@ -243,22 +243,22 @@ export const EmpresasContainer = styled.div`
 `;
 
 export const CarrouselText = styled.p`
-  font-size: 1.5rem;
+  font-size: 1.44rem;
   font-weight: 400;
-  max-width: 31%;
+  max-width: 100%;
+  line-height: 1.33;
   color: #a8a8c0;
   padding: 0;
   margin: 0;
 
-  @media (max-width: 900px) {
+  @media (max-width: 762px) {
     max-width: 100%;
     text-align: center;
-    font-size: 1.44rem;
-    display: none;
+    display: none !important;
   }
-  @media (min-width: 901px) and (max-width: 1200px) {
-    max-width: 50%;
-    font-size: 1.44rem;
+  @media (min-width: 763px) and (max-width: 1200px) {
+    max-width: 90%;
+    font-size: 1.6rem;
     padding: 0;
   }
 `;

@@ -93,7 +93,7 @@ export const Cards = () => {
     {
       title: "Inteligência Artificial & LLMs:",
       subtitle: "O Motor da Sua Vanguarda Tecnológica",
-      subtitle2: "Agentes autônomos • LLMs corporativos • IA sob medida • Redução de Custos",
+      subtitle2: "Agentes • LLMs corporativos • IA sob medida • Redução de Custos",
       image: "./icons/software.svg",
       hoverImage: "./images/cards/ai.avif", 
       bgColor: "linear-gradient(180deg, #120B2E 0%, #1A104A 100%)",
@@ -124,7 +124,7 @@ export const Cards = () => {
       textColor: "#FFF9F6",
       subTextColor: "rgba(255, 249, 246, 0.85)",
       bottomText:
-        "PDesenvolvemos ecossistemas de alta performance com React e TypeScript. Entregamos engenharia de ponta com código limpo, desenhada para suportar alto volume de transações e garantir a escalabilidade que o seu negócio exige.",
+        "Desenvolvemos ecossistemas de alta performance com React e TypeScript. Entregamos engenharia de ponta com código limpo, desenhada para suportar alto volume de transações e garantir a escalabilidade que o seu negócio exige.",
     },
     {
       title: "Consultoria & Estratégia Tech:",
@@ -305,11 +305,18 @@ const SubText2 = styled.p<{ color: string }>`
   display: inline-block;
   background-color: rgba(255, 255, 255, 0.05);
   margin: 0.5rem 0;
+ @media (max-width: 777px) {
+    font-size: 1.3rem;
+    width: 100%;
+    padding: 1rem 2rem;
+    margin: 0;
+  }
+
 `;
 
 const BottomText = styled.p<{ color: string }>`
-  font-size: 1.44rem;
-  line-height: 1.6;
+  font-size: 1.6rem;
+  line-height: 1.55;
   font-weight: 400;
   color: ${({ color }) => color};
   opacity: 0.88;
@@ -318,7 +325,7 @@ const BottomText = styled.p<{ color: string }>`
   margin-bottom: 2rem;
   
   @media (max-width: 777px) {
-    font-size: 1.3rem;
+    font-size: 1.5rem;
     width: 100%;
   }
 `;

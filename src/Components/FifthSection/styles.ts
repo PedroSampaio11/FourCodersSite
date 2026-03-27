@@ -59,7 +59,8 @@ export const FifthSubTitle = styled.p`
   @media (max-width: 1180px) {
     padding: 1rem 0 0 0; 
     width: 100%;
-    font-size: 1.7rem;
+font-size: 1.55rem; 
+  line-height: 1.5; 
   }
 `;
 export const Form = styled.div`

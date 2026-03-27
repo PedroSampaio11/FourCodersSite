@@ -238,7 +238,8 @@ const HeroSubtitle = styled.p`
   line-height: 1.33;
   color: rgba(255, 255, 255, 0.65);
   max-width: 700px;
-  @media (max-width: 768px) { font-size: 1.5rem; }
+  @media (max-width: 768px) { font-size: 1.55rem; 
+  line-height: 1.5;  }
 `;
 
 const ServicesSection = styled.section`

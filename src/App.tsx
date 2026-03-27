@@ -9,6 +9,7 @@ import { PageContainer } from "./Components/PageContainer";
 import { NewNavbar } from "./Components/NewNavbar";
 import { Footer } from "./Components/Footer";
 import SplashScreen from "./Components/Splash";
+import { TenthSection } from "./Components/TenthSection";
 
 // 2. IMPORTS PREGUIÇOSOS (Code Splitting - Só baixam quando a rota é acessada)
 // DICA SÊNIOR: Convertendo "Named Exports" para "Default" em tempo de execução para evitar quebra no React.lazy.
@@ -18,6 +19,7 @@ const Redirect = lazy(() => import("./Pages/Redirect").then(module => ({ default
 const Talents = lazy(() => import("./Pages/Talents").then(module => ({ default: module.Talents })));
 // --> NOVO: Importando a página de Serviços <--
 const Services = lazy(() => import("./Pages/Services").then(module => ({ default: module.Services }))); 
+const Newsletter = lazy(() => import("./Pages/Newsletter").then(module => ({ default: module.Newsletter })));
 
 // Estes já eram "Default Exports" originais no seu código, a sintaxe fica mais simples:
 const Case = lazy(() => import("./Pages/Case"));
@@ -98,6 +100,7 @@ export function App() {
                   </Helmet>
                   <NewNavbar />
                   <Services /> {/* Renderiza o novo componente aqui */}
+                  <TenthSection/>
                   <Footer />
                 </PageContainer>
               }
@@ -117,6 +120,7 @@ export function App() {
                   </Helmet>
                   <NewNavbar />
                   <Case />
+                  <TenthSection/>
                   <Footer />
                 </PageContainer>
               }
@@ -134,11 +138,35 @@ export function App() {
                   </Helmet>
                   <NewNavbar />
                   <Talents />
+                  <TenthSection/>
                   <Footer />
                 </PageContainer>
               }
             />
-
+<Route
+              path="/newsletter"
+              element={
+                <PageContainer>
+                  <Helmet>
+                    {/* Título focado em CTA (Call to Action) */}
+                    <title>Assine nossa Newsletter | FourCoders Studio</title>
+                    {/* Descrição focada em gatilhos de exclusividade e autoridade */}
+                    <meta name="description" content="Receba insights exclusivos sobre Engenharia de Software, UX/UI Design e Inteligência Artificial. Eleve o nível do seu produto digital com a FourCoders." />
+                    <link rel="canonical" href="https://fourcoders.com/newsletter" />
+                    
+                    {/* Open Graph para quando compartilharem o link no LinkedIn/WhatsApp */}
+                    <meta property="og:title" content="Newsletter Exclusiva | FourCoders Studio" />
+                    <meta property="og:description" content="Insights de alto nível sobre tecnologia, design e IA diretamente na sua caixa de entrada." />
+                    <meta property="og:url" content="https://fourcoders.com/newsletter" />
+                    <meta property="og:type" content="website" />
+                  </Helmet>
+                  <NewNavbar />
+                  <Newsletter />
+                  <TenthSection/>
+                  <Footer />
+                </PageContainer>
+              }
+            />
             {/* --- BLOG POST --- */}
             <Route path="/blog/:slug" element={<BlogPost />} />
 
